@@ -1,3 +1,4 @@
+import { CurrentForm } from "../product/CurrentForm";
 import { TestReminders } from "./TestReminders";
 import { TrainingPicker } from "./TrainingPicker";
 import { goalStep, trainingGoals } from "../profile/intent";
@@ -8,6 +9,9 @@ import {
   dailyTraining,
   mentalRecommendation,
   progressEvidence,
+  trainingReturn,
+  trainingAlternative,
+  createAlternativeSession,
 } from "../product/model";
 import {
   competitionTraining,
@@ -30,6 +34,8 @@ export function Today({ guide }: { guide?: ReactNode }) {
     mental = mentalRecommendation(state),
     dashboard = dashboardEvidence(state),
     lastTraining = lastRepeatableTraining(state);
+  const returning = trainingReturn(state);
+  const alternative = !competition ? trainingAlternative(state) : null;
   const physicalDraft =
     state.coaching?.practiceDraft?.kind === "physical"
       ? state.coaching.practiceDraft
@@ -50,6 +56,11 @@ export function Today({ guide }: { guide?: ReactNode }) {
     if (session && (await save({ ...state, draft: session })))
       navigate("/session");
   };
+  const startAlternative = async () => {
+    const session = createAlternativeSession(state);
+    if (session && (await save({ ...state, draft: session })))
+      navigate("/session");
+  };
   return (
     <div className="coach-page product-today">
       <div className="greeting">
@@ -62,21 +73,15 @@ export function Today({ guide }: { guide?: ReactNode }) {
           </p>
         </div>
       </div>
-      <TestReminders />
-      {physicalDraft && physicalModule && (
-        <section
-          className="notice practice-resume"
-          aria-label="Rozpoczęty moduł ruchowy"
+      {!state.draft && lastTraining && (
+        <button
+          className="secondary quick-repeat"
+          disabled={busy}
+          onClick={() => void repeat()}
         >
-          <p className="eyebrow">ROZPOCZĘTY MODUŁ</p>
-          <h2>Wznów: {physicalModule.category}</h2>
-          <p>
-            Krok {physicalDraft.step + 1}/{practiceSteps(physicalDraft).length}
-          </p>
-          <Link className="button" to="/coach/practice/session">
-            Wznów
-          </Link>
-        </section>
+          <RotateCcw size={18} /> Powtórz ostatni trening:{" "}
+          {drills.find((d) => d.id === lastTraining.drillId)?.name}
+        </button>
       )}
       {state.draft ? (
         <section className="coach-main">
@@ -97,15 +102,55 @@ export function Today({ guide }: { guide?: ReactNode }) {
       ) : (
         <TrainingPicker />
       )}
-      {!state.draft && lastTraining && (
-        <button
-          className="secondary"
-          disabled={busy}
-          onClick={() => void repeat()}
+      {returning && (
+        <section className="notice" aria-label="Powrót po przerwie">
+          <h2>Wracasz po przerwie</h2>
+          <p>
+            Ostatni pełny trening:{" "}
+            {new Date(returning.lastAt).toLocaleDateString("pl-PL")}. Wyniki
+            sprzed przerwy zostają punktem odniesienia. Wybierz znane warunki i
+            zapisz nową serię, aby sprawdzić obecną formę.
+          </p>
+        </section>
+      )}
+      {alternative && (
+        <section className="card" aria-label="Urozmaicenie treningu">
+          <h2>Chcesz zmienić zadanie?</h2>
+          <p>{alternative.reason}</p>
+          <p>
+            <b>
+              {drills.find((d) => d.id === alternative.drillId)?.name} ·{" "}
+              {alternative.distance} m
+            </b>
+          </p>
+          <button
+            className="secondary"
+            disabled={busy}
+            onClick={() => void startAlternative()}
+          >
+            Spróbuj innego wariantu
+          </button>
+          <p className="muted small">
+            Możesz też powtórzyć ostatnią serię lub wybrać dowolny trening i
+            dystans powyżej.
+          </p>
+        </section>
+      )}
+      <TestReminders />
+      {physicalDraft && physicalModule && (
+        <section
+          className="notice practice-resume"
+          aria-label="Rozpoczęty moduł ruchowy"
         >
-          <RotateCcw size={18} /> Powtórz ostatni trening:{" "}
-          {drills.find((d) => d.id === lastTraining.drillId)?.name}
-        </button>
+          <p className="eyebrow">ROZPOCZĘTY MODUŁ</p>
+          <h2>Wznów: {physicalModule.category}</h2>
+          <p>
+            Krok {physicalDraft.step + 1}/{practiceSteps(physicalDraft).length}
+          </p>
+          <Link className="button" to="/coach/practice/session">
+            Wznów
+          </Link>
+        </section>
       )}
       {!state.draft && (
         <details className="rules-notes card">
@@ -136,6 +181,7 @@ export function Today({ guide }: { guide?: ReactNode }) {
           </Link>
         </details>
       )}
+      <CurrentForm state={state} />
       <section className="card">
         <h2>Czy robię postęp?</h2>
         <p>{progressEvidence(state)}</p>
@@ -189,24 +235,31 @@ export function Today({ guide }: { guide?: ReactNode }) {
         ) : (
           <p>Zapisz trening, aby zobaczyć wyniki.</p>
         )}
-        <h3>Mocniejszy obszar</h3>
-        <p>
-          {dashboard.strongest
-            ? `${modeNames[dashboard.strongest.mode]} ${dashboard.strongest.distance} m: ${dashboard.strongest.rate}% · ${dashboard.strongest.count} prób`
-            : "Potrzeba 20 prób z dwóch sesji w tych samych warunkach."}
-        </p>
-        <h3>Do poprawy</h3>
-        <p>
-          {dashboard.weakest
-            ? `${modeNames[dashboard.weakest.mode]} ${dashboard.weakest.distance} m: ${dashboard.weakest.rate}% · ${dashboard.weakest.count} prób`
-            : "Po treningu drugiego wariantu porównamy obszary."}
-        </p>
-        <h3>Największy progres</h3>
-        <p>
-          {dashboard.progress
-            ? `${modeNames[dashboard.progress.mode]} ${dashboard.progress.distance} m: +${dashboard.progress.trend!.delta} pp`
-            : "Trend wymaga 5 + 5 porównywalnych sesji; pokażemy tylko rzeczywistą poprawę."}
-        </p>
+        <details className="rules-notes">
+          <summary>Porównanie obszarów · ostatnie maksymalnie 12 sesji</summary>
+          <h3>
+            {dashboard.areaCount > 1
+              ? "Mocniejszy obszar"
+              : "Twój punkt odniesienia"}
+          </h3>
+          <p>
+            {dashboard.strongest
+              ? `${modeNames[dashboard.strongest.mode]} ${dashboard.strongest.distance} m: ${dashboard.strongest.rate}% · ${dashboard.strongest.count} prób`
+              : "Potrzeba 20 prób z dwóch sesji w tych samych warunkach."}
+          </p>
+          <h3>Do poprawy</h3>
+          <p>
+            {dashboard.weakest
+              ? `${modeNames[dashboard.weakest.mode]} ${dashboard.weakest.distance} m: ${dashboard.weakest.rate}% · ${dashboard.weakest.count} prób`
+              : "Po treningu drugiego wariantu porównamy obszary."}
+          </p>
+          <h3>Największy progres</h3>
+          <p>
+            {dashboard.progress
+              ? `${modeNames[dashboard.progress.mode]} ${dashboard.progress.distance} m: +${dashboard.progress.trend!.delta} pp`
+              : "Trend wymaga 5 + 5 porównywalnych sesji; pokażemy tylko rzeczywistą poprawę."}
+          </p>
+        </details>
       </section>
       <section className="card product-optional">
         <p className="eyebrow">KRÓTKIE ZADANIE · OPCJONALNE</p>
@@ -244,7 +297,9 @@ export function Today({ guide }: { guide?: ReactNode }) {
         <summary>Poznaj pozostałe możliwości</summary>
         <div className="coach-links">
           <Link to="/adventure">Misje i taktyka</Link>
-          <Link to="/coach/development">Mój rozwój</Link>
+          <Link to="/coach/development">
+            Mój rozwój · poziomy techniczne z testów
+          </Link>
           <Link to="/coach/match">Tryb meczowy</Link>
         </div>
         {guide}

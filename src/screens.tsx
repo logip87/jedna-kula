@@ -30,8 +30,14 @@ import { challengePassed } from "./features/situations/model";
 import React, { useEffect, useRef, useState } from "react";
 import { LobSetup } from "./LobSetup";
 import { ScenarioBoard } from "./features/situations/ScenarioBoard";
+import { CurrentForm } from "./features/product/CurrentForm";
 import { ProgressionInfo } from "./features/product/ProgressionInfo";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -91,8 +97,8 @@ import {
 } from "./features/coaching/model";
 import {
   comparableBaseline,
-  dashboardEvidence,
   historySessions,
+  historyMonths,
   progressEvidence,
   progressResults,
   sessionOutcome,
@@ -103,7 +109,11 @@ import { DirectionPicker } from "./features/adventure/ui";
 import { missionCompleted, type Direction } from "./features/adventure/model";
 import { trackEvent } from "./features/product/analytics";
 const date = (s: string) =>
-  new Date(s).toLocaleDateString("pl-PL", { day: "numeric", month: "long" });
+  new Date(s).toLocaleDateString("pl-PL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 const iconMap: Record<string, typeof Target> = {
   Puenta: CircleDot,
   Strzał: Crosshair,
@@ -563,7 +573,12 @@ export function Library() {
         </div>
         <Link
           className="secondary"
-          onClick={() => trackEvent("recommendation_click", { module: "training", source: "recommendation" })}
+          onClick={() =>
+            trackEvent("recommendation_click", {
+              module: "training",
+              source: "recommendation",
+            })
+          }
           to={
             primaryRecommendation
               ? trainingHref(primaryRecommendation.drillId)
@@ -601,7 +616,12 @@ export function Library() {
                 key={`${item.drillId}:${item.mode}:${item.distance}`}
                 className={`card drill-card recommendation-card ${drill.mode === "shoot" ? "shoot-card" : drill.mode === "lob" ? "lob-card" : drill.mixed ? "mixed-card" : ""}`}
                 to={trainingHref(drill.id)}
-                onClick={() => trackEvent("recommendation_click", { module: "training", source: "recommendation" })}
+                onClick={() =>
+                  trackEvent("recommendation_click", {
+                    module: "training",
+                    source: "recommendation",
+                  })
+                }
               >
                 <div className="drill-top">
                   <div className="icon-box">
@@ -1559,11 +1579,13 @@ function Result({
   const isCurrentSession = () =>
     mountedSession.current === session.id &&
     window.location.pathname === "/summary";
-  const [stress, setStress] = useState(session.stressLevel ?? "normalnie");
+  const [stress, setStress] = useState<string | undefined>(session.stressLevel);
   const [routine, setRoutine] = useState<boolean | undefined>(
     session.routineUsed,
   );
-  const [recovery, setRecovery] = useState(session.recovery ?? "czasami");
+  const [recovery, setRecovery] = useState<string | undefined>(
+    session.recovery,
+  );
   const [lessonReflection, setLessonReflection] = useState<
     Session["lessonReflection"]
   >(session.lessonReflection);
@@ -1785,7 +1807,7 @@ function Result({
         <>
           <details className="card">
             <summary>Twoja głowa podczas treningu</summary>
-            <p>Samopoczucie: {session.stressLevel}</p>
+            <p>Samopoczucie: {session.stressLevel ?? "brak odpowiedzi"}</p>
             <p>
               Rutyna:{" "}
               {session.routineUsed === undefined
@@ -1794,7 +1816,7 @@ function Result({
                   ? "tak"
                   : "nie"}
             </p>
-            <p>Powrót po błędzie: {session.recovery}</p>
+            <p>Powrót po błędzie: {session.recovery ?? "brak odpowiedzi"}</p>
             {session.mentalExerciseDone && <p>Ćwiczenie mentalne: zaliczone</p>}
           </details>
           <details className="card">
@@ -1844,48 +1866,6 @@ function Result({
               </button>
             )
           )}
-          <h2>Jak czułeś się podczas treningu?</h2>
-          <div className="filters">
-            {[
-              "spokojnie",
-              "normalnie",
-              "zestresowany",
-              "bardzo zestresowany",
-            ].map((x) => (
-              <button
-                key={x}
-                className={stress === x ? "selected" : ""}
-                onClick={() => setStress(x)}
-              >
-                {x}
-              </button>
-            ))}
-          </div>
-          <label>
-            Po błędzie wracałem do następnej kuli
-            <select
-              value={recovery}
-              onChange={(e) => setRecovery(e.target.value)}
-            >
-              {["tak", "czasami", "nie"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          </label>
-          <p id="routine-help">
-            Rutyna to wybór celu, spokojny wydech, rzut i reset: po wyniku
-            nazwij jeden fakt i przygotuj następną kulę. Zaznacz poniżej, jeśli
-            świadomie stosowałeś te kroki. Brak zaznaczenia nie zmienia punktów.
-          </p>
-          <label className="checkbox">
-            <input
-              type="checkbox"
-              aria-describedby="routine-help"
-              checked={routine ?? false}
-              onChange={(e) => setRoutine(e.target.checked)}
-            />{" "}
-            Używałem rutyny Plan · Oddech · Wykonanie · Reset
-          </label>
           <button
             className="button"
             disabled={busy}
@@ -1893,6 +1873,66 @@ function Result({
           >
             Zapisz wynik <Check size={20} />
           </button>
+          <details className="optional-assessment">
+            <summary>Samoocena · opcjonalnie</summary>
+            <p className="muted small">
+              Możesz zapisać wynik bez odpowiadania na te pytania.
+            </p>
+            <h3>Jak czułeś się podczas treningu?</h3>
+            <div className="filters">
+              {[
+                "spokojnie",
+                "normalnie",
+                "zestresowany",
+                "bardzo zestresowany",
+              ].map((x) => (
+                <button
+                  key={x}
+                  aria-pressed={stress === x}
+                  className={stress === x ? "selected" : ""}
+                  onClick={() => setStress(stress === x ? undefined : x)}
+                >
+                  {x}
+                </button>
+              ))}
+            </div>
+            <label>
+              Po błędzie wracałem do następnej kuli
+              <select
+                value={recovery ?? ""}
+                onChange={(e) => setRecovery(e.target.value || undefined)}
+              >
+                <option value="">Bez odpowiedzi</option>
+                {["tak", "czasami", "nie"].map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+            </label>
+            <p id="routine-help">
+              Rutyna to wybór celu, spokojny wydech, rzut i reset: po wyniku
+              nazwij jeden fakt i przygotuj następną kulę. Oceń poniżej, czy
+              świadomie stosowałeś te kroki. Brak odpowiedzi nie zmienia
+              punktów.
+            </p>
+            <label>
+              Używałem rutyny Plan · Oddech · Wykonanie · Reset
+              <select
+                aria-describedby="routine-help"
+                value={routine === undefined ? "" : routine ? "tak" : "nie"}
+                onChange={(e) =>
+                  setRoutine(
+                    e.target.value === ""
+                      ? undefined
+                      : e.target.value === "tak",
+                  )
+                }
+              >
+                <option value="">Bez odpowiedzi</option>
+                <option value="tak">Tak</option>
+                <option value="nie">Nie</option>
+              </select>
+            </label>
+          </details>
         </section>
       )}
       <ProgressionInfo session={session} />
@@ -1910,6 +1950,11 @@ export function Summary() {
 export function HistoryPage() {
   const { state } = useApp();
   const sessions = historySessions(state);
+  const [params, setParams] = useSearchParams();
+  const requested = Number(params.get("limit"));
+  const limit = Number.isInteger(requested) && requested >= 20 ? requested : 20;
+  const visible = sessions.slice(0, limit);
+  const months = historyMonths(visible);
   return (
     <>
       <Heading eyebrow="KAŻDY TRENING SIĘ LICZY" title="Historia treningów">
@@ -1925,46 +1970,79 @@ export function HistoryPage() {
           </Link>
         </div>
       ) : (
-        <div className="history-list">
-          {sessions.map((s) => {
-            const outcome = sessionOutcome(s);
-            const baseline = comparableBaseline(s, sessions);
-            const delta = baseline === null ? null : outcome.rate - baseline;
-            return (
-              <Link
-                key={s.id}
-                className="card history-item"
-                to={`/history/${s.id}`}
+        <>
+          <p role="status">
+            Pokazano {visible.length} z {sessions.length} zapisów.
+          </p>
+          <div className="history-list">
+            {months.map((month) => (
+              <section
+                key={month.key}
+                aria-label={month.label}
+                className="history-month"
               >
-                <div className="icon-box">
-                  <CategoryIcon
-                    category={drills.find((d) => d.id === s.drillId)!.category}
-                  />
-                </div>
-                <div>
-                  <h3>{drills.find((d) => d.id === s.drillId)!.name}</h3>
-                  <p className="muted">
-                    {date(s.completedAt!)} · {outcome.distances} ·{" "}
-                    {s.kind === "test" ? "TEST" : "TRENING"}
-                  </p>
-                  <p>
-                    {outcome.hits}/{s.results.length} {outcome.metric} ·{" "}
-                    {outcome.rate}% skuteczności
-                  </p>
-                  {delta !== null && (
-                    <p className="muted small">
-                      {delta > 0 ? "+" : ""}
-                      {delta} pp względem wcześniejszych porównywalnych sesji (
-                      {baseline}%).
-                    </p>
-                  )}
-                </div>
-                <b>{s.score} pkt</b>
-                <ChevronRight size={20} />
-              </Link>
-            );
-          })}
-        </div>
+                <h2>{month.label}</h2>
+                {month.sessions.map((s) => {
+                  const outcome = sessionOutcome(s);
+                  const baseline = comparableBaseline(s, sessions);
+                  const delta =
+                    baseline === null ? null : outcome.rate - baseline;
+                  return (
+                    <Link
+                      key={s.id}
+                      className="card history-item"
+                      to={`/history/${s.id}`}
+                    >
+                      <div className="icon-box">
+                        <CategoryIcon
+                          category={
+                            drills.find((d) => d.id === s.drillId)!.category
+                          }
+                        />
+                      </div>
+                      <div>
+                        <h3>{drills.find((d) => d.id === s.drillId)!.name}</h3>
+                        <p className="muted">
+                          {date(s.completedAt!)} · {outcome.distances} ·{" "}
+                          {s.kind === "test" ? "TEST" : "TRENING"}
+                          {s.results.length !== s.plan.length
+                            ? ` · NIEPEŁNA SERIA ${s.results.length}/${s.plan.length}`
+                            : ""}
+                        </p>
+                        <p>
+                          {outcome.hits}/{s.results.length} {outcome.metric} ·{" "}
+                          {outcome.rate}% skuteczności
+                        </p>
+                        {delta !== null && (
+                          <p className="muted small">
+                            {delta > 0 ? "+" : ""}
+                            {delta} pp względem wcześniejszych porównywalnych
+                            sesji ({baseline}%).
+                          </p>
+                        )}
+                      </div>
+                      <b>{s.score} pkt</b>
+                      <ChevronRight size={20} />
+                    </Link>
+                  );
+                })}
+              </section>
+            ))}
+          </div>
+          {visible.length < sessions.length && (
+            <button
+              className="secondary history-more"
+              onClick={() => {
+                const next = new URLSearchParams(params);
+                next.set("limit", String(limit + 20));
+                setParams(next, { replace: true, preventScrollReset: true });
+              }}
+            >
+              Pokaż kolejne {Math.min(20, sessions.length - visible.length)}{" "}
+              zapisów
+            </button>
+          )}
+        </>
       )}
     </>
   );
@@ -2060,32 +2138,19 @@ export function ProgressPage() {
   const { state } = useApp();
   const st = stats(state);
   const results = progressResults(state);
-  const evidence = dashboardEvidence(state);
   const next = recommendation(state);
+  const awards = achievements(state);
   return (
     <>
       <Heading eyebrow="TWÓJ WŁASNY RYTM" title="Twój postęp">
         Sprawdź, co zmienia się w Twoich wynikach i co trenować dalej.
       </Heading>
+      <CurrentForm state={state} />
       {st.count ? (
         <>
           <section className="card">
             <h2>Czy robię postęp?</h2>
             <p>{progressEvidence(state)}</p>
-            {evidence.strongest && (
-              <p>
-                <b>Mocniejszy obszar:</b> {modeNames[evidence.strongest.mode]}{" "}
-                {evidence.strongest.distance} m · {evidence.strongest.rate}% ·{" "}
-                {evidence.strongest.count} prób.
-              </p>
-            )}
-            {evidence.weakest && (
-              <p>
-                <b>Do poprawy:</b> {modeNames[evidence.weakest.mode]}{" "}
-                {evidence.weakest.distance} m · {evidence.weakest.rate}% ·{" "}
-                {evidence.weakest.count} prób.
-              </p>
-            )}
           </section>
           <section className="card">
             <h2>Następny trening</h2>
@@ -2127,78 +2192,97 @@ export function ProgressPage() {
         Testy kontrolne
       </Link>
       <div className="metric-grid">
-        <Metric label="Treningów" value={st.count} />
+        <Metric label="Pełnych treningów" value={st.count} />
+        {st.partialCount > 0 && (
+          <Metric label="Krótkich i niepełnych serii" value={st.partialCount} />
+        )}
         <Metric
           label="Tygodni regularności"
           value={weeklyProgress(state).streak}
         />
-        {[
-          { label: "Celność puenty", value: st.point, count: st.pointAttempts },
-          {
-            label: "Celność strzału",
-            value: st.shoot,
-            count: st.shootAttempts,
-          },
-          {
-            label: "Carreaux / strzały",
-            value: st.carreau,
-            count: st.shootAttempts,
-          },
-        ].map((metric) =>
-          metric.count ? (
-            <Metric
-              key={metric.label}
-              label={metric.label}
-              value={metric.value}
-              suffix="%"
-            />
-          ) : (
-            <div className="card metric" key={metric.label}>
-              <strong aria-label="Brak prób">—</strong>
-              <span>{metric.label}</span>
-              <span>Brak prób</span>
-            </div>
-          ),
-        )}
         <Metric
           label="Lekcje mentalne"
           value={completedMentalLessons(state.lessons)}
           suffix={` / ${lessons.length}`}
         />
       </div>
-      {results.areas.length > 0 && (
-        <section className="card">
-          <h2>Skuteczność według ćwiczenia i dystansu</h2>
-          <p className="muted small">
-            Trafienia / próby. Puenta do 60 cm, strzał z usunięciem celu,
-            precyzja w kole, lob: pierwsze lądowanie. Wyniki różnych ćwiczeń są
-            rozdzielone; ocenę zmiany powyżej liczymy tylko dla porównywalnych
-            sesji.
-          </p>
-          {[...new Set(results.areas.map((area) => area.mode))].map((mode) => (
-            <div key={mode}>
-              <h3>{modeNames[mode]}</h3>
-              {results.areas
-                .filter((area) => area.mode === mode)
-                .map((area) => (
-                  <div className="stat-row" key={area.key}>
-                    <b>
-                      {drills.find((d) => d.id === area.drillId)?.name ??
-                        modeNames[area.mode]}{" "}
-                      · {area.distance} m
-                    </b>
-                    <div className="bar">
-                      <span style={{ width: `${area.rate}%` }} />
-                    </div>
-                    <span>
-                      {area.rate}% · {area.hits}/{area.count} prób
-                    </span>
-                  </div>
-                ))}
-            </div>
-          ))}
-        </section>
-      )}
+      <details className="card lifetime-results">
+        <summary>Średnie całej historii · zwykłe treningi</summary>
+        <p className="muted small">
+          Wszystkie zapisane próby ze zwykłych treningów, także niepełnych. To
+          średnie historyczne; aktualną formę pokazujemy powyżej dla
+          porównywalnych pełnych sesji.
+        </p>
+        <div className="metric-grid">
+          {[
+            {
+              label: "Celność puenty",
+              value: st.point,
+              count: st.pointAttempts,
+            },
+            {
+              label: "Celność strzału",
+              value: st.shoot,
+              count: st.shootAttempts,
+            },
+            {
+              label: "Carreaux / strzały",
+              value: st.carreau,
+              count: st.shootAttempts,
+            },
+          ].map((metric) =>
+            metric.count ? (
+              <Metric
+                key={metric.label}
+                label={metric.label}
+                value={metric.value}
+                suffix="%"
+              />
+            ) : (
+              <div className="card metric" key={metric.label}>
+                <strong aria-label="Brak prób">—</strong>
+                <span>{metric.label}</span>
+                <span>Brak prób</span>
+              </div>
+            ),
+          )}
+        </div>
+        {results.areas.length > 0 && (
+          <section className="card">
+            <h3>Skuteczność według ćwiczenia i dystansu</h3>
+            <p className="muted small">
+              Pełne treningi z całej historii. Trafienia / próby. Puenta do 60
+              cm, strzał z usunięciem celu, precyzja w kole, lob: pierwsze
+              lądowanie. Wyniki różnych ćwiczeń są rozdzielone; ocenę zmiany
+              powyżej liczymy tylko dla porównywalnych sesji.
+            </p>
+            {[...new Set(results.areas.map((area) => area.mode))].map(
+              (mode) => (
+                <div key={mode}>
+                  <h3>{modeNames[mode]}</h3>
+                  {results.areas
+                    .filter((area) => area.mode === mode)
+                    .map((area) => (
+                      <div className="stat-row" key={area.key}>
+                        <b>
+                          {drills.find((d) => d.id === area.drillId)?.name ??
+                            modeNames[area.mode]}{" "}
+                          · {area.distance} m
+                        </b>
+                        <div className="bar">
+                          <span style={{ width: `${area.rate}%` }} />
+                        </div>
+                        <span>
+                          {area.rate}% · {area.hits}/{area.count} prób
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              ),
+            )}
+          </section>
+        )}
+      </details>
       {results.recent.length > 0 && (
         <section className="card">
           <h2>Ostatnie wyniki</h2>
@@ -2260,23 +2344,33 @@ export function ProgressPage() {
         </Link>
       </section>
       <Link className="secondary" to="/coach/development">
-        Skill Tree i mój rozwój
+        Skill Tree · poziomy techniczne z testów
       </Link>
-      <div className="section-title">
-        <h2>Osiągnięcia treningowe</h2>
-      </div>
-      <div className="achievement-grid">
-        {achievements(state).map((a) => (
-          <div
-            className={`achievement ${a.unlocked ? "unlocked" : ""}`}
-            key={a.name}
-          >
-            <Trophy size={22} />
-            <span>{a.name}</span>
-            {a.unlocked && <Check size={17} />}
-          </div>
-        ))}
-      </div>
+      <p className="muted small">
+        Poziomy puenty, strzału i lobu wymagają 2 pełnych testów kontrolnych w
+        tych samych warunkach. XP pokazuje aktywność.
+      </p>
+      <details
+        className="card rules-notes training-achievements"
+        open={st.count < 10}
+      >
+        <summary>
+          Osiągnięcia treningowe · zdobyte{" "}
+          {awards.filter((a) => a.unlocked).length}/{awards.length}
+        </summary>
+        <div className="achievement-grid">
+          {awards.map((a) => (
+            <div
+              className={`achievement ${a.unlocked ? "unlocked" : ""}`}
+              key={a.name}
+            >
+              <Trophy size={22} />
+              <span>{a.name}</span>
+              {a.unlocked && <Check size={17} />}
+            </div>
+          ))}
+        </div>
+      </details>
       <Link className="secondary" to="/history">
         Zobacz historię treningów
       </Link>
@@ -2447,7 +2541,7 @@ export function More() {
             "/coach/development",
             Trophy,
             "Mój rozwój",
-            "Umiejętności, tydzień, mental i ciało",
+            "Poziomy techniczne z testów kontrolnych · XP za aktywność",
           ],
           [
             "/coach/competition",

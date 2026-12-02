@@ -6,6 +6,7 @@ import {
   percent,
   successfulAttempt,
   isCompleteSession,
+  isCompletedTraining,
   type Session,
   type State,
   type Mode,
@@ -82,10 +83,7 @@ export function skillScores(state: State, now = new Date()): SkillScore[] {
       attempts = group?.flatMap((s) => s.results) ?? [];
     const rate =
       attempts.length >= 40
-        ? percent(
-            attempts.filter(successfulAttempt).length,
-            attempts.length,
-          )
+        ? percent(attempts.filter(successfulAttempt).length, attempts.length)
         : null;
     return {
       id,
@@ -372,7 +370,7 @@ export function awardDevelopment(
   };
   for (const s of next.sessions.filter(
     (s) =>
-      fullSession(s) &&
+      isCompletedTraining(s) &&
       !previous.sessions.some((p) => p.id === s.id && p.completedAt),
   )) {
     if (Date.parse(s.completedAt!) > now.getTime() || s.results.length < 6)

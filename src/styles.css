@@ -4206,7 +4206,7 @@ summary {
 }
 .training-choice-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 .training-choice {
@@ -4283,7 +4283,89 @@ summary {
 .training-setup .button {
   width: 100%;
 }
+.training-extra-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.quick-repeat {
+  justify-content: flex-start;
+  text-align: left;
+}
+.current-form-area {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.current-form-area:last-child {
+  border-bottom: 0;
+}
+.current-form-rate {
+  font-size: 28px;
+}
+.current-form-area p {
+  margin-top: 6px;
+}
+.history-month {
+  display: grid;
+  gap: 12px;
+}
+.history-month h2 {
+  text-transform: capitalize;
+  font-size: 20px;
+}
+.history-more {
+  margin-top: 20px;
+}
+.lifetime-results > summary,
+.optional-assessment > summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  align-content: center;
+}
+.optional-assessment[open] {
+  display: grid;
+  gap: 16px;
+}
+.lifetime-results .metric-grid {
+  margin-top: 16px;
+}
 @media (max-width: 700px) {
+  .product-today .greeting .muted {
+    max-width: none;
+    margin-top: 4px;
+  }
+  .training-picker {
+    padding: 16px;
+    gap: 12px;
+  }
+  .training-picker h2 {
+    font-size: 22px;
+  }
+  .training-picker .training-setup {
+    gap: 10px;
+    padding-top: 12px;
+  }
+  .training-picker .training-setup h3 {
+    font-size: 18px;
+  }
+  .training-picker .training-fields {
+    gap: 10px;
+  }
+  .training-picker .training-fields label {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .training-picker .training-fields select {
+    min-height: 44px;
+    padding: 8px;
+  }
+  .training-extra-links .training-choice {
+    padding: 10px;
+  }
+  .training-extra-links .training-choice b {
+    font-size: 14px;
+  }
   .training-choice-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

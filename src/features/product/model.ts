@@ -12,6 +12,7 @@ import {
   conditionDrillId,
   conditionKey,
   createRecommendedSession,
+  drillForMode,
   modeNames,
   personalBest,
   recommendation,
@@ -22,6 +23,70 @@ export const historySessions = (state: State) =>
   state.sessions
     .filter((s) => s.completedAt)
     .sort((a, b) => Date.parse(b.completedAt!) - Date.parse(a.completedAt!));
+
+export function historyMonths(sessions: Session[]) {
+  const groups = new Map<
+    string,
+    { key: string; label: string; sessions: Session[] }
+  >();
+  for (const session of sessions) {
+    const date = new Date(session.completedAt!);
+    const key = `${date.getFullYear()}-${date.getMonth() + 1}`;
+    const group = groups.get(key) ?? {
+      key,
+      label: date.toLocaleDateString("pl-PL", {
+        month: "long",
+        year: "numeric",
+      }),
+      sessions: [],
+    };
+    group.sessions.push(session);
+    groups.set(key, group);
+  }
+  return [...groups.values()];
+}
+
+// Reuse the recommendation evidence boundary, keeping each set of conditions
+// separate. Show the actual pooled accuracy and size of the latest five series,
+// rather than presenting a lifetime average as the player's current form.
+export function currentForm(state: State, now = new Date()) {
+  return weaknesses(state, now)
+    .filter((area) => area.session.kind !== "test")
+    .map((area) => {
+      const sessions = area.sessions.slice(-5);
+      const attempts = sessions.flatMap((session) =>
+        session.results.filter(
+          (a) => a.mode === area.mode && a.distance === area.distance,
+        ),
+      );
+      const firstAt = sessions[0].completedAt!;
+      const lastAt = sessions.at(-1)!.completedAt!;
+      return {
+        key: area.key,
+        drillId: conditionDrillId(area.session, area.mode),
+        mode: area.mode,
+        distance: area.distance,
+        difficulty: area.session.difficulty,
+        targetSize: area.session.targetSize,
+        boundary: area.session.boundary,
+        count: attempts.length,
+        sessions: sessions.length,
+        rate: percent(
+          attempts.filter(successfulAttempt).length,
+          attempts.length,
+        ),
+        firstAt,
+        lastAt,
+        stale: now.getTime() - Date.parse(lastAt) >= 30 * 86400000,
+      };
+    })
+    .filter((area) => area.count >= 20 && area.sessions >= 2)
+    .sort(
+      (a, b) =>
+        Date.parse(b.lastAt) - Date.parse(a.lastAt) ||
+        a.key.localeCompare(b.key),
+    );
+}
 export function sessionOutcome(session: Session) {
   const hits = session.results.filter(successfulAttempt).length;
   const distances = [
@@ -325,14 +390,128 @@ export function summaryEvidence(session: Session, state: State) {
 }
 export function progressEvidence(state: State, now = new Date()) {
   const r = recommendation(state, now);
-  if (!r.session)
+  if (!r.session) {
+    const latest = technicalSessions(state, now)
+      .filter((s) => s.kind !== "test")
+      .at(-1);
+    const sample =
+      latest &&
+      weaknesses(state, now, [latest])
+        .filter((area) =>
+          latest.plan.some(
+            (a) => conditionKey(latest, a.mode, a.distance) === area.key,
+          ),
+        )
+        .sort((a, b) => b.count - a.count)[0];
+    if (sample)
+      return `Zbieramy punkt odniesienia: ${modeNames[sample.mode]} ${sample.distance} m · ${sample.sessions.length} porównywalnych sesji · ${sample.count}/20 prób. Potrzeba co najmniej 2 pełnych sesji i 20 prób w tych samych warunkach.`;
     return "Po pierwszych porównywalnych sesjach pokażemy, co się zmienia.";
+  }
   const w = weaknesses(state, now).find(
     (w) => w.key === conditionKey(r.session!, r.mode, r.distance),
   );
-  return w?.trend
-    ? `${modeNames[r.mode]} ${r.distance} m: ${w.trend.previous}% → ${w.trend.recent}% (${w.trend.delta > 0 ? "+" : ""}${w.trend.delta} pp).`
-    : `Punkt odniesienia: ${modeNames[r.mode]} ${r.distance} m · ${r.rate}% z ${r.count} prób. Na trend potrzeba 5 + 5 porównywalnych sesji.`;
+  const dateNote =
+    now.getTime() - Date.parse(r.session.completedAt!) >= 30 * 86400000
+      ? `Wynik sprzed przerwy · ostatnia seria ${new Date(r.session.completedAt!).toLocaleDateString("pl-PL")}. `
+      : "";
+  return (
+    dateNote +
+    (w?.trend
+      ? `${modeNames[r.mode]} ${r.distance} m: ${w.trend.previous}% → ${w.trend.recent}% (${w.trend.delta > 0 ? "+" : ""}${w.trend.delta} pp).`
+      : `Punkt odniesienia: ${modeNames[r.mode]} ${r.distance} m · ${r.rate}% z ${r.count} prób · ${w?.sessions.length ?? 0} porównywalnych sesji. Na trend potrzeba 5 + 5 porównywalnych sesji i co najmniej 20 prób w każdej piątce.`)
+  );
+}
+
+export function trainingReturn(state: State, now = new Date()) {
+  const last = technicalSessions(state, now).at(-1);
+  if (!last || now.getTime() - Date.parse(last.completedAt!) < 30 * 86400000)
+    return null;
+  return { lastAt: last.completedAt! };
+}
+
+// Offer variety only after five repeated, flat series. A different technique,
+// improving results or a break should not be mistaken for a monotonous loop.
+export function trainingAlternative(state: State, now = new Date()) {
+  if (state.draft || trainingReturn(state, now)) return null;
+  const r = recommendation(state, now);
+  if (!r.session || r.session.kind === "test") return null;
+  const key = conditionKey(r.session, r.mode, r.distance);
+  const recent = technicalSessions(state, now)
+    .filter((s) => s.kind !== "test")
+    .slice(-5);
+  if (
+    recent.length < 5 ||
+    !recent.every(
+      (s) =>
+        s.results.length >= 6 &&
+        s.plan.every(
+          (a) =>
+            a.mode === r.mode &&
+            a.distance === r.distance &&
+            conditionKey(s, a.mode, a.distance) === key,
+        ),
+    )
+  )
+    return null;
+  const rates = recent.map((s) =>
+    percent(s.results.filter(successfulAttempt).length, s.results.length),
+  );
+  const trend = weaknesses(state, now).find((area) => area.key === key)?.trend;
+  if (
+    Math.max(...rates) - Math.min(...rates) > 10 ||
+    Math.max(...rates) > 75 ||
+    (trend && trend.delta > 5)
+  )
+    return null;
+  // Reuse catalogue exercises that really keep the distance: random and
+  // sequenced drills would silently replace the player's chosen distance.
+  const preferred: Partial<Record<Mode, string>> = {
+    point: "point-behind",
+    shoot: "shoot-series",
+    lob: "lob-obstacle",
+    target: "point-corridor",
+  };
+  const candidates = [preferred[r.mode], drillForMode[r.mode]];
+  const drill = candidates
+    .map((id) => drills.find((d) => d.id === id))
+    .find(
+      (d) =>
+        d &&
+        d.id !== conditionDrillId(r.session!, r.mode) &&
+        d.mode === r.mode &&
+        !d.random &&
+        !d.sequence &&
+        !d.mixed &&
+        !d.timed &&
+        !d.pressure &&
+        !d.test &&
+        d.distances.includes(r.distance),
+    );
+  return drill
+    ? {
+        drillId: drill.id,
+        distance: r.distance,
+        reason:
+          "Pięć ostatnich serii w tych samych warunkach ma zbliżony wynik. Jeśli chcesz urozmaicenia, zmień zadanie, zachowując dystans.",
+      }
+    : null;
+}
+
+export function createAlternativeSession(
+  state: State,
+  now = new Date(),
+): Session | null {
+  const alternative = trainingAlternative(state, now);
+  if (!alternative) return null;
+  const drill = drills.find((d) => d.id === alternative.drillId)!;
+  return {
+    ...createRecommendedSession(state, now),
+    drillId: drill.id,
+    plan: Array.from({ length: drill.attempts }, () => ({
+      mode: drill.mode,
+      distance: alternative.distance,
+    })),
+  };
 }
 
 export function dashboardEvidence(state: State, now = new Date()) {
@@ -353,6 +532,7 @@ export function dashboardEvidence(state: State, now = new Date()) {
     );
   return {
     recent: sessions.slice(0, 3),
+    areaCount: areas.length,
     strongest: areas[0] ?? null,
     weakest:
       areas.length > 1 && areas.at(-1)!.rate < areas[0].rate

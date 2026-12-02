@@ -10,6 +10,7 @@ import {
   type Session,
 } from "../../src/domain";
 import { drills, lessons } from "../../src/data";
+import { trainingSeries } from "../support/long-term";
 const session = (completedAt = "2026-10-06T12:00:00"): Session => ({
   id: "1",
   drillId: "point-basic",
@@ -150,7 +151,17 @@ describe("training plans", () => {
 it("keeps earned achievements and their first unlock date", async () => {
   const { awardAchievements } = await import("../../src/domain");
   const earned = awardAchievements(
-    { ...emptyState, sessions: [session()] },
+    {
+      ...emptyState,
+      sessions: [
+        trainingSeries(1, {
+          mode: "point",
+          attempts: 6,
+          hits: 6,
+          completedAt: "2026-10-06T12:00:00",
+        }),
+      ],
+    },
     "2026-10-06",
   );
   const later = awardAchievements({ ...earned, sessions: [] }, "2026-10-07");

@@ -86,7 +86,7 @@ export function Development() {
     <div className="coach-page">
       <PageTitle
         title="Mój rozwój"
-        caption="Umiejętności z wyników. Motywacja z wykonanej pracy."
+        caption="Poziomy techniczne z testów kontrolnych. XP za wykonaną pracę."
       />
       <section className="card development-xp">
         <p className="eyebrow">POZIOM AKTYWNOŚCI · {level.name}</p>
@@ -131,8 +131,9 @@ export function Development() {
       <section>
         <h2>Skill Tree</h2>
         <p className="muted">
-          Każdy obszar rozwija się osobno. Kreska oznacza brak wystarczających
-          danych.
+          Poziomy puenty, strzału i lobu wymagają 2 pełnych testów kontrolnych w
+          tych samych warunkach. Zwykłe treningi zapisują wyniki i XP, ale nie
+          zastępują testów. Kreska oznacza brak wystarczających danych.
         </p>
         <div className="development-skills">
           {scores.map((s) => (

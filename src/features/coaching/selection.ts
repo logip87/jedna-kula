@@ -1,5 +1,6 @@
 import { drills } from "../../data";
 import { boundaryDistance, type Session, type State } from "../../domain";
+import { preferredTrainingFocus } from "./model";
 
 export const trainingChoices = [
   {
@@ -68,7 +69,10 @@ export function trainingSelection(
   const selected =
     drillId ??
     (previous?.drillId as TrainingChoice | undefined) ??
-    "point-basic";
+    (preferredTrainingFocus(state) === "strzał" ||
+    preferredTrainingFocus(state) === "presja"
+      ? "shoot-basic"
+      : "point-basic");
   const drill = drills.find((d) => d.id === selected)!;
   return {
     drillId: selected,

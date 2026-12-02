@@ -69,6 +69,28 @@ function series(
 }
 
 describe("consistent result evidence", () => {
+  it("only enables an area comparison with two independently supported variants", () => {
+    const point = [series("point", 3, 10, 1), series("point", 3, 10, 2)];
+    expect(dashboardEvidence(emptyState, now).areaCount).toBe(0);
+    expect(
+      dashboardEvidence({ ...emptyState, sessions: point }, now).areaCount,
+    ).toBe(1);
+    const undersampled = [series("shoot", 3, 6, 3), series("shoot", 3, 6, 4)];
+    expect(
+      dashboardEvidence(
+        { ...emptyState, sessions: [...point, ...undersampled] },
+        now,
+      ).areaCount,
+    ).toBe(1);
+    const shoot = [series("shoot", 8, 10, 3), series("shoot", 8, 10, 4)];
+    const compared = dashboardEvidence(
+      { ...emptyState, sessions: [...point, ...shoot] },
+      now,
+    );
+    expect(compared.areaCount).toBe(2);
+    expect(compared.strongest?.mode).toBe("shoot");
+    expect(compared.weakest?.mode).toBe("point");
+  });
   it("keeps six successful 31–60 cm throws at 100% accuracy and 67% points", () => {
     const session = series();
     expect(summarize(session).percentage).toBe(67);

@@ -4,6 +4,7 @@ import {
   percent,
   successfulAttempt,
   isCompleteSession,
+  isCompletedTraining,
   type Mode,
   type Session,
   type State,
@@ -40,15 +41,8 @@ export function weeklyProgress(state: State, now = new Date()) {
   const week = weekStart(now);
   const counts = new Map<string, number>();
   for (const s of state.sessions) {
-    if (
-      !s.completedAt ||
-      s.results.length < 6 ||
-      (s.results.length !== s.plan.length &&
-        !(s.timedPhase === 3 && s.mentalExerciseDone)) ||
-      new Date(s.completedAt) > now
-    )
-      continue;
-    const key = weekStart(new Date(s.completedAt));
+    if (!isCompletedTraining(s) || new Date(s.completedAt!) > now) continue;
+    const key = weekStart(new Date(s.completedAt!));
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
   const goals = [...(state.coaching?.weeklyGoals ?? [])].sort((a, b) =>
@@ -375,9 +369,10 @@ function starterRecommendations(
   state: State,
   now: Date,
 ): TrainingRecommendation[] {
-  const ids = preferredStarterMode(state) === "shoot"
-    ? ["shoot-basic", "point-basic", "lob"]
-    : ["point-basic", "shoot-basic", "lob"];
+  const ids =
+    preferredStarterMode(state) === "shoot"
+      ? ["shoot-basic", "point-basic", "lob"]
+      : ["point-basic", "shoot-basic", "lob"];
   const reason = hasCompletedTraining(state, now)
     ? "Mamy jeszcze za mało danych, żeby ocenić ten wariant."
     : "Dobry trening na początek.";
@@ -508,9 +503,7 @@ export function recommendation(
     const hasHistory = evidenceSessions(state).some(
       (s) => Date.parse(s.completedAt!) <= now.getTime(),
     );
-    const mode: Mode =
-      preferredMode ??
-      preferredStarterMode(state);
+    const mode: Mode = preferredMode ?? preferredStarterMode(state);
     const firstTask = {
       point: "puenty",
       shoot: "strzału",
@@ -534,8 +527,9 @@ export function recommendation(
     Math.abs(weak.stableRate - weak.rate) >= 15
       ? `Stabilny poziom z ostatnich pełnych serii: ${weak.stableRate}%. Łącznie: ${weak.rate}% z ${weak.count} prób w ${weak.sessions.length} sesji w tych samych warunkach.`
       : `${weak.rate}% skuteczności na ${weak.distance} m (${weak.count} prób z ${weak.sessions.length} sesji w tych samych warunkach).`;
-  const explanation =
-    weak.trend && weak.trend.delta > 5
+  const explanation = afterBreak
+    ? "To wynik historyczny, nie ocena obecnej formy. Zacznij spokojnie na znanym dystansie i zapisz nową serię."
+    : weak.trend && weak.trend.delta > 5
       ? `Ostatnie porównywalne serie: ${weak.trend.recent}%. Utrwal widoczną poprawę.`
       : weak.rate < 35
         ? "Budujemy podstawę; ten wariant jest jeszcze bardzo trudny."
@@ -545,7 +539,7 @@ export function recommendation(
   return {
     ...weak,
     target: Math.min(100, (weak.trend?.recent ?? weak.rate) + 7),
-    reason: `${headline} ${afterBreak ? "Dawno nie trenowałeś tego wariantu. Wróć do znanych warunków. " : ""}${explanation}${weak.direction ? ` W ${weak.direction.rate}% oznaczonych nietrafionych prób dominują ${weak.direction.id === "short" ? "rzuty za krótkie" : weak.direction.id === "long" ? "rzuty za długie" : weak.direction.id === "left" ? "pudła w lewo" : "pudła w prawo"}.` : ""}`,
+    reason: `${afterBreak ? `Wyniki sprzed przerwy · ostatnia seria ${new Date(weak.session.completedAt!).toLocaleDateString("pl-PL")}. ` : ""}${headline} ${afterBreak ? "Dawno nie trenowałeś tego wariantu. Wróć do znanych warunków. " : ""}${explanation}${weak.direction ? ` W ${weak.direction.rate}% oznaczonych nietrafionych prób dominują ${weak.direction.id === "short" ? "rzuty za krótkie" : weak.direction.id === "long" ? "rzuty za długie" : weak.direction.id === "left" ? "pudła w lewo" : "pudła w prawo"}.` : ""}`,
   };
 }
 export function createRecommendedSession(

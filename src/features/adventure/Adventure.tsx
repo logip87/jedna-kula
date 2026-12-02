@@ -38,6 +38,7 @@ export function AdventureHome() {
     .filter((_, i) => missionCompleted(state, missionKey(config, i))).length;
   const [audience, setAudience] = useState(config.audience);
   const [length, setLength] = useState(config.length);
+  const [savedChoice, setSavedChoice] = useState("");
   const nextMission = missions
     .slice(0, config.length)
     .findIndex((_, i) => !missionCompleted(state, missionKey(config, i)));
@@ -100,7 +101,12 @@ export function AdventureHome() {
         </p>
         <Link
           className="primary"
-          onClick={() => trackEvent("adventure_start", { module: "adventure", source: "adventure" })}
+          onClick={() =>
+            trackEvent("adventure_start", {
+              module: "adventure",
+              source: "adventure",
+            })
+          }
           to={
             hasPersonalRecommendation
               ? "/adventure/next"
@@ -159,7 +165,10 @@ export function AdventureHome() {
             <button
               key={a}
               aria-pressed={audience === a}
-              onClick={() => setAudience(a)}
+              onClick={() => {
+                setAudience(a);
+                setSavedChoice("");
+              }}
             >
               {a === "junior" ? "Krótka seria" : "Standardowa seria"}
             </button>
@@ -171,7 +180,10 @@ export function AdventureHome() {
             <button
               key={n}
               aria-pressed={length === n}
-              onClick={() => setLength(n)}
+              onClick={() => {
+                setLength(n);
+                setSavedChoice("");
+              }}
             >
               {n} treningów
             </button>
@@ -180,12 +192,18 @@ export function AdventureHome() {
         <button
           className="primary"
           disabled={busy}
-          onClick={() =>
-            save({
-              ...state,
-              adventure: { ...state.adventure, config: { audience, length } },
-            })
-          }
+          onClick={async () => {
+            setSavedChoice("");
+            if (
+              await save({
+                ...state,
+                adventure: { ...state.adventure, config: { audience, length } },
+              })
+            )
+              setSavedChoice(
+                `Zapisano ścieżkę: ${length} treningów · ${audience === "junior" ? "6" : "12"} prób.`,
+              );
+          }}
         >
           Zapisz wybór ścieżki
         </button>
@@ -195,6 +213,11 @@ export function AdventureHome() {
           trafień.
         </p>
       </details>
+      {savedChoice && (
+        <p className="notice" role="status">
+          {savedChoice}
+        </p>
+      )}
       <details className="rules-notes">
         <summary>Dodatkowe sprawdziany</summary>
         <p>

@@ -40,7 +40,6 @@ export function TrainingPicker() {
   const drill = drills.find((d) => d.id === selection.drillId)!;
   return (
     <section className="card training-picker" aria-label="Wybór treningu">
-      <p className="eyebrow">WYBIERZ TRENING</p>
       <h2>Co dziś trenujesz?</h2>
       <div
         className="training-choice-grid"
@@ -66,28 +65,6 @@ export function TrainingPicker() {
             </button>
           );
         })}
-        <Link
-          className="training-choice"
-          to="/adventure/tactics"
-          aria-label="Taktyka"
-        >
-          <Route size={24} aria-hidden="true" />
-          <span>
-            <b>Taktyka</b>
-            <small>Decyzje w sytuacjach meczowych.</small>
-          </span>
-        </Link>
-        <Link
-          className="training-choice"
-          to="/coach/practice/mental"
-          aria-label="Trening mentalny"
-        >
-          <Brain size={24} aria-hidden="true" />
-          <span>
-            <b>Trening mentalny</b>
-            <small>Rutyna, koncentracja i praca z presją.</small>
-          </span>
-        </Link>
       </div>
       <form
         className="training-setup"
@@ -110,6 +87,7 @@ export function TrainingPicker() {
           <label>
             Odległość
             <select
+              aria-label="Odległość"
               value={selection.distance}
               onChange={(e) =>
                 setSelection({ ...selection, distance: Number(e.target.value) })
@@ -125,6 +103,7 @@ export function TrainingPicker() {
           <label>
             Liczba rzutów
             <select
+              aria-label="Liczba rzutów"
               value={selection.attempts}
               onChange={(e) =>
                 setSelection({
@@ -141,6 +120,14 @@ export function TrainingPicker() {
             </select>
           </label>
         </div>
+        {(state.player?.audience ?? state.adventure?.config?.audience) ===
+          "junior" &&
+          selection.distance > 7 && (
+            <p className="notice small">
+              Ten dystans zapiszesz w historii. Rekomendacje w tym profilu
+              obejmują 6–7 m, więc ta seria nie wpłynie na ich wybór.
+            </p>
+          )}
         <button className="button" disabled={busy}>
           ZACZNIJ TRENING <ArrowRight size={22} aria-hidden="true" />
         </button>
@@ -173,10 +160,38 @@ export function TrainingPicker() {
             Zapisuj kierunek nietrafionych rzutów
           </label>
           <p className="muted small">
-            Wyniki porównujemy dla tego samego rodzaju treningu, dystansu i ustawienia celu.
+            Wyniki porównujemy dla tego samego rodzaju treningu, dystansu i
+            ustawienia celu.
           </p>
         </details>
       </form>
+      <div
+        className="training-extra-links"
+        aria-label="Pozostałe rodzaje treningu"
+      >
+        <Link
+          className="training-choice"
+          to="/adventure/tactics"
+          aria-label="Taktyka"
+        >
+          <Route size={24} aria-hidden="true" />
+          <span>
+            <b>Taktyka</b>
+            <small>Decyzje w sytuacjach meczowych.</small>
+          </span>
+        </Link>
+        <Link
+          className="training-choice"
+          to="/coach/practice/mental"
+          aria-label="Trening mentalny"
+        >
+          <Brain size={24} aria-hidden="true" />
+          <span>
+            <b>Trening mentalny</b>
+            <small>Rutyna, koncentracja i praca z presją.</small>
+          </span>
+        </Link>
+      </div>
     </section>
   );
 }

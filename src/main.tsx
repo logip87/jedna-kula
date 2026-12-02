@@ -277,8 +277,6 @@ function App() {
             </div>
           )}
           <main id="main-content" tabIndex={-1}>
-            <AnalyticsConsent />
-            <ProfilePrompt key={route.pathname} />
             <ScreenBoundary key={route.pathname}>
               <Suspense fallback={<p role="status">Wczytywanie ekranu…</p>}>
                 <Routes>
@@ -350,6 +348,8 @@ function App() {
                 </Routes>
               </Suspense>
             </ScreenBoundary>
+            <AnalyticsConsent />
+            <ProfilePrompt key={`profile-${route.pathname}`} />
           </main>
           <footer className="desktop-footer">
             Plan. Oddech. Wykonanie. Reset.{" "}

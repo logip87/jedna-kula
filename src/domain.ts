@@ -230,7 +230,22 @@ export function successfulAttempt(a: Attempt): boolean {
 // A saved partial series is useful history, but it is not comparable evidence.
 // Keep this definition shared by every analysis that needs a full session.
 export function isCompleteSession(s: Session): boolean {
-  return !!s.completedAt && s.plan.length > 0 && s.results.length === s.plan.length;
+  return (
+    !!s.completedAt && s.plan.length > 0 && s.results.length === s.plan.length
+  );
+}
+
+// Completed timed training can have a variable throw count; regular series
+// must include the entire plan. Share this rule for counters, goals and XP.
+export function isCompletedTraining(s: Session): boolean {
+  return (
+    !!s.completedAt &&
+    s.results.length >= 6 &&
+    (isCompleteSession(s) ||
+      (s.drillId === "complete" &&
+        s.timedPhase === 3 &&
+        s.mentalExerciseDone === true))
+  );
 }
 export function makePlan(
   drill: Drill,
@@ -341,31 +356,33 @@ export function streak(sessions: Session[], now = new Date()) {
 }
 export function stats(state: State) {
   const sessions = state.sessions.filter(
-    (s) => s.kind !== "test" && !s.mastery && !s.challenge,
+    (s) => !!s.completedAt && s.kind !== "test" && !s.mastery && !s.challenge,
   );
+  const completed = sessions.filter(isCompletedTraining);
   const attempts = sessions.flatMap((s) => s.results);
   const point = attempts.filter(
     (a) => a.mode === "point" || a.mode === "boundary" || a.mode === "target",
   );
   const shoot = attempts.filter((a) => a.mode === "shoot");
-  const routineResponses = sessions.filter(
+  const routineResponses = completed.filter(
     (s) => typeof s.routineUsed === "boolean",
   );
   const routineUsed = routineResponses.filter((s) => s.routineUsed).length;
   return {
-    count: sessions.length,
+    count: completed.length,
+    partialCount: sessions.length - completed.length,
     pointAttempts: point.length,
     shootAttempts: shoot.length,
     point: percent(point.filter(successfulAttempt).length, point.length),
     shoot: percent(shoot.filter(successfulAttempt).length, shoot.length),
     carreau: percent(shoot.filter((a) => a.carreau).length, shoot.length),
-    streak: streak(sessions),
+    streak: streak(completed),
     routine: routineResponses.length
       ? percent(routineUsed, routineResponses.length)
       : null,
     routineResponses: routineResponses.length,
     routineUsed,
-    mental: sessions.filter((s) => s.mentalExerciseDone).length,
+    mental: completed.filter((s) => s.mentalExerciseDone).length,
     mentalModules:
       state.coaching?.practiceHistory?.filter(
         (p) => p.kind === "mental" && !!p.completedAt,
