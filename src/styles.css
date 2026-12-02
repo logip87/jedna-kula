@@ -1936,7 +1936,7 @@ summary {
   }
   .bottom-nav a {
     display: grid;
-    grid-template-rows: 24px 16px;
+    grid-template-rows: 24px 24px;
     justify-items: center;
     align-content: center;
     align-items: center;
@@ -1944,7 +1944,7 @@ summary {
     min-width: 0;
     height: 56px;
     margin: 0;
-    padding: 6px 2px;
+    padding: 2px 2px;
     color: #534a3b;
     font-size: 11px;
     font-weight: 600;
@@ -1965,11 +1965,14 @@ summary {
     height: 21px;
   }
   .bottom-nav-label {
+    display: grid;
+    place-items: center;
     width: 100%;
     min-width: 0;
-    line-height: 16px;
+    height: 24px;
+    line-height: 12px;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
   }
   .bottom-nav a.active {
     color: var(--ink);

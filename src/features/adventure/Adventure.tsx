@@ -76,7 +76,7 @@ export function AdventureHome() {
     },
     {
       to: "duel",
-      title: "We dwoje",
+      title: "Trening w parze",
       description: "Pojedynek albo wspólny cel na jednym telefonie.",
       icon: Users,
     },
@@ -147,8 +147,8 @@ export function AdventureHome() {
           nad czym warto pracować.
         </p>
         <p className="muted small">
-          Rekomendacje korzystają ze zwykłych zapisanych serii. Sprawdzian, gra
-          we dwoje i scenariusze taktyczne mają własną historię.
+          Rekomendacje korzystają ze zwykłych zapisanych serii. Sprawdzian,
+          trening w parze i scenariusze taktyczne mają własną historię.
         </p>
       </section>
       <details className="rules-notes" open={!state.adventure?.config}>
@@ -229,7 +229,7 @@ export function AdventureHome() {
         </Link>
       </details>
       <Link className="secondary" to="/coach/match">
-        Tryb meczowy
+        Trening decyzji
       </Link>
       <h2>Inne sposoby treningu</h2>
       <div className="adventure-modules">
@@ -860,7 +860,7 @@ export function Tactics() {
         </>
       )}
       <Link className="button" to="/coach/match">
-        Zagraj trening meczowy
+        Rozpocznij trening decyzji
       </Link>
       <p className="muted small">
         Wykonane scenariusze decyzyjne:{" "}

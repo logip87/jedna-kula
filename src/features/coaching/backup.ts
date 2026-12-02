@@ -612,35 +612,35 @@ export function parseBackup(raw: string): State {
       m.ends.length > 6 ||
       (m.choice !== undefined && m.ends.length >= 6)
     )
-      fail("trening meczowy");
+      fail("trening decyzji");
     m.ends.forEach((e, i) => {
       if (
         e.scenarioId !== m.scenarios[i] ||
         !tacticCases.find((c) => c.id === e.scenarioId)?.options[e.choice] ||
         (e.ownPoints > 0 && e.opponentPoints > 0)
       )
-        fail("rozgrywka meczu");
+        fail("rozgrywka treningu decyzji");
       const before: MatchTraining = { ...m, ends: m.ends.slice(0, i) };
       if (matchScore(before).some((n) => n >= 13))
-        fail("rozgrywka po zakończeniu meczu");
+        fail("rozgrywka po zakończeniu treningu decyzji");
     });
     const finished = m.ends.length === 6 || matchScore(m).some((n) => n >= 13);
     if (
       !!m.completedAt !== finished ||
       (m.completedAt && m.choice !== undefined)
     )
-      fail("zakończenie meczu");
+      fail("zakończenie treningu decyzji");
   }
   if (
     state.situations?.matchHistory?.some((m) => !m.completedAt) ||
     state.situations?.matchDraft?.completedAt
   )
-    fail("historia meczów");
+    fail("historia treningów decyzji");
   if (
     new Set(state.situations?.matchHistory?.map((m) => m.id)).size !==
     (state.situations?.matchHistory?.length ?? 0)
   )
-    fail("identyfikatory meczów");
+    fail("identyfikatory treningów decyzji");
   if (
     new Set(state.situations?.dailyResults?.map((r) => r.day)).size !==
       (state.situations?.dailyResults?.length ?? 0) ||

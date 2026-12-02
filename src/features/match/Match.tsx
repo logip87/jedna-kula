@@ -103,7 +103,7 @@ export function Match() {
     <div className="match-page">
       <div className="page-heading">
         <p className="eyebrow">NA BOISKU</p>
-        <h1>Mecz</h1>
+        <h1>Licznik meczu</h1>
         <p className="muted">
           Po rozdaniu dotknij liczby zdobytych punktów. Skup się na grze.
         </p>

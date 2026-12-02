@@ -56,7 +56,7 @@ export function FieldTaskAction({ lessonId }: { lessonId: string }) {
             className="secondary"
             to={`/coach/match?case=${lesson.scenarioId}&lesson=${lesson.id}`}
           >
-            Ćwicz tę decyzję w trybie meczowym
+            Przejdź do treningu decyzji
           </Link>
         </>
       )}

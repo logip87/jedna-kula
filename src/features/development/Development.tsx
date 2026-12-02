@@ -171,7 +171,7 @@ export function Development() {
           ["/coach/practice/mental", "Mental", Wind],
           ["/coach/practice/physical", "Ciało do gry", Activity],
           ["/coach/competition", "Mam zawody", CalendarDays],
-          ["/coach/match", "Tryb meczowy", Target],
+          ["/coach/match", "Trening decyzji", Target],
           ["/coach/boss", "Sprawdziany rozdziałów", Trophy],
           ["/coach/extras", "Wyzwania własne", Target],
         ].map(([path, title, Icon]) => {

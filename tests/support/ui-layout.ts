@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
-const tabs = ["Dzisiaj", "Trening", "Mecz", "Postęp", "Więcej"];
+const tabs = ["Dzisiaj", "Trening", "Licznik meczu", "Postęp", "Więcej"];
 
 export async function geometry(navigation: Locator) {
   return navigation.evaluate((nav) => {

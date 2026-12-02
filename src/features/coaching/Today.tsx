@@ -300,7 +300,7 @@ export function Today({ guide }: { guide?: ReactNode }) {
           <Link to="/coach/development">
             Mój rozwój · poziomy techniczne z testów
           </Link>
-          <Link to="/coach/match">Tryb meczowy</Link>
+          <Link to="/coach/match">Trening decyzji</Link>
         </div>
         {guide}
       </details>

@@ -40,7 +40,7 @@ Mecz wymaga wyboru. Rywal ma punkt. W punkcie stoją dwie jego kule. Tobie zosta
 
 Trening sytuacyjny oferuje **siedem sytuacji meczowych**. Oglądasz opis, ustawiasz układ na boisku, wybierasz decyzję i wykonujesz rzut. Potem możesz ocenić swój plan niezależnie od tego, czy kula trafiła.
 
-Do dyspozycji masz również **12 plansz taktycznych** z korzyściami, ryzykiem i alternatywami oraz tryb meczowy do sześciu men lub 13 punktów. Ćwiczysz uzasadnianie decyzji i czytanie sytuacji. Aplikacja nie przyznaje automatycznie ocen taktycznych — wynik rozgrywki deklarujesz samodzielnie.
+Do dyspozycji masz również **12 plansz taktycznych** z korzyściami, ryzykiem i alternatywami oraz Trening decyzji do sześciu men lub 13 punktów. Ćwiczysz uzasadnianie decyzji i czytanie sytuacji. Aplikacja nie przyznaje automatycznie ocen taktycznych — wynik rozgrywki deklarujesz samodzielnie.
 
 ## Wytrenuj przygotowanie równie świadomie jak ruch
 
@@ -78,7 +78,7 @@ Wybierz plan na **10, 15 lub 20 sesji**, ustal cel tygodnia albo pracuj nad wła
 
 Przed zawodami możesz zapisać termin i otrzymać propozycję krótszego przygotowania opartego na jakości oraz rutynie. Pięć modułów ruchowych pomaga uporządkować przygotowanie ciała do gry.
 
-Chcesz urozmaicić sesję? Wykonaj serię **20 strzałów precyzyjnych MPSP**, wybierz wyzwanie własne lub zagraj we dwoje na jednym telefonie — w pojedynku albo o wspólny cel.
+Chcesz urozmaicić sesję? Wykonaj serię **20 strzałów precyzyjnych MPSP**, wybierz wyzwanie własne lub Trening w parze na jednym telefonie — w pojedynku albo o wspólny cel.
 
 ## Trenuj tam, gdzie grasz
 

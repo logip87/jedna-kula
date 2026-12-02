@@ -41,13 +41,13 @@ export function MatchMode() {
     <div className="adventure-page">
       <Back />
       <AdventureHeading
-        title="Tryb meczowy"
+        title="Trening decyzji"
         subtitle="Policz kule, uwzględnij wynik, porównaj korzyść, ryzyko i alternatywę. Przećwicz sposób analizy przed kolejnym meczem."
       />
       {m && params.has("case") && (
         <p className="notice">
-          Kontynuujesz zapisany mecz. Powiązaną sytuację możesz wybrać przy
-          kolejnym starcie.
+          Kontynuujesz zapisany trening decyzji. Powiązaną sytuację możesz
+          wybrać przy kolejnym starcie.
         </p>
       )}
       {!m && (
@@ -94,7 +94,7 @@ export function MatchMode() {
                 )
               }
             >
-              Zacznij trening meczowy
+              Zacznij trening decyzji
             </button>
           </section>
         </>
@@ -191,7 +191,7 @@ export function MatchMode() {
             Przerwa — postęp jest zapisany
           </Link>
           <button className="secondary" onClick={() => setConfirm(true)}>
-            Przerwij trening meczowy
+            Przerwij trening decyzji
           </button>
           {confirm && (
             <section className="notice">
@@ -216,7 +216,7 @@ export function MatchMode() {
                   Tak, przerwij
                 </button>
                 <button className="secondary" onClick={() => setConfirm(false)}>
-                  Wróć do meczu
+                  Wróć do treningu decyzji
                 </button>
               </div>
             </section>
@@ -238,7 +238,7 @@ export function MatchMode() {
       )}
       <details className="rules-notes">
         <summary>
-          Historia treningów meczowych (
+          Historia treningów decyzji (
           {state.situations?.matchHistory?.length ?? 0})
         </summary>
         {[...(state.situations?.matchHistory ?? [])].reverse().map((m) => (

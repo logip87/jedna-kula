@@ -1,3 +1,4 @@
+import { usesSimpleTrainingPresentation } from "./presentation";
 import { TestSummary } from "../coaching/TestSummary";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -41,6 +42,7 @@ export function TrainingSummary({ session }: { session: Session }) {
 function PracticeSummary({ session }: { session: Session }) {
   const { state } = useApp(),
     e = summaryEvidence(session, state);
+  const simplePresentation = usesSimpleTrainingPresentation(session);
   useEffect(() => {
     if (e.record) recordEvent("personal_best_view");
   }, [session.id, !!e.record]);
@@ -79,23 +81,25 @@ function PracticeSummary({ session }: { session: Session }) {
             </p>
           )}
         </section>
-        {e.best && (
-          <section className="card">
-            <h2>Najlepiej</h2>
-            <p>
-              {e.best.label} · {e.best.rate}% · {e.best.samples} prób
-            </p>
-            {e.weakest && (
-              <>
-                <h3>Do poprawy</h3>
-                <p>
-                  {e.weakest.label} · {e.weakest.rate}% · {e.weakest.samples}{" "}
-                  prób
-                </p>
-              </>
-            )}
-          </section>
-        )}
+        {e.best &&
+          (!simplePresentation ||
+            e.best.samples !== session.results.length) && (
+            <section className="card">
+              <h2>Najlepiej</h2>
+              <p>
+                {e.best.label} · {e.best.rate}% · {e.best.samples} prób
+              </p>
+              {e.weakest && (
+                <>
+                  <h3>Do poprawy</h3>
+                  <p>
+                    {e.weakest.label} · {e.weakest.rate}% · {e.weakest.samples}{" "}
+                    prób
+                  </p>
+                </>
+              )}
+            </section>
+          )}
       </div>
       {e.self && session.results.length === session.plan.length && (
         <section className="notice">
@@ -115,7 +119,12 @@ function PracticeSummary({ session }: { session: Session }) {
           <b>Personal Best</b>
           <span>
             {e.record.records[0].label}: {e.record.records[0].previous} →{" "}
-            {e.record.records[0].value}. Szczegóły poniżej.
+            {e.record.records[0].value}.
+            {!simplePresentation
+              ? " Szczegóły poniżej."
+              : e.record.records.length > 1
+                ? " Pozostałe rekordy w szczegółach."
+                : ""}
           </span>
         </section>
       )}

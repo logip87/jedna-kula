@@ -26,7 +26,7 @@ export function ProgressionInfo({
         {fixedPlan === "precision"
           ? "Strzał precyzyjny ma ustaloną kolejność figur i odległości 6–9 m. Kolejny dystans wynika z planu, bez progu skuteczności. Wyniki tego trybu nie uruchamiają awansu w zwykłym treningu."
           : fixedPlan === "duel"
-            ? "W grze we dwoje sami wybieracie odległość przed rozpoczęciem. Wynik pojedynku lub wspólny cel nie uruchamia automatycznej propozycji awansu."
+            ? "W treningu w parze sami wybieracie odległość przed rozpoczęciem. Wynik pojedynku lub wspólny cel nie uruchamia automatycznej propozycji awansu."
             : session?.mastery
               ? `Poziom ${session.mastery.tier === "mastery" ? "Mastery" : "Legendary"}: minimum 8 trafień na 10 prób (80%). Po zaliczeniu Mastery odblokujesz Legendary.`
               : session?.challenge

@@ -190,7 +190,7 @@ function App() {
   const nav = [
     ["/", Home, "Dzisiaj"],
     ["/training", Target, "Trening"],
-    ["/match", Trophy, "Mecz"],
+    ["/match", Trophy, "Licznik meczu"],
     ["/progress", ChartNoAxesCombined, "Postęp"],
     ["/more", Ellipsis, "Więcej"],
   ] as const;

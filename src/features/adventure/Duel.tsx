@@ -49,13 +49,13 @@ export function DuelTraining() {
       <div className="adventure-page">
         <AdventureBack />
         <AdventureHeading
-          title="We dwoje"
+          title="Trening w parze"
           subtitle="Jeden telefon, dwie osoby. Zmierzcie się albo zagrajcie do wspólnego celu."
         />
         {last && (
           <section className="duel-result">
             <Trophy size={32} />
-            <p className="eyebrow">WYZWANIE ZAPISANE</p>
+            <p className="eyebrow">TRENING W PARZE ZAPISANY</p>
             <h2>
               {last.kind === "team"
                 ? totals(last).reduce((a, b) => a + b, 0) >= last.target
@@ -76,7 +76,7 @@ export function DuelTraining() {
         )}
         <section className="card">
           <Users size={28} />
-          <h2>Ustaw wyzwanie</h2>
+          <h2>Ustaw trening w parze</h2>
           <div className="two-col">
             <label>
               Pierwsza osoba
@@ -172,11 +172,11 @@ export function DuelTraining() {
             }
             onClick={start}
           >
-            Rozpocznij wyzwanie
+            Rozpocznij trening w parze
           </button>
         </section>
         <details className="rules-notes">
-          <summary>Historia wyzwań ({history.length})</summary>
+          <summary>Historia treningów w parze ({history.length})</summary>
           {history.length ? (
             history
               .slice()
@@ -189,7 +189,7 @@ export function DuelTraining() {
                 </p>
               ))
           ) : (
-            <p>Pierwsze zakończone wyzwanie pojawi się tutaj.</p>
+            <p>Pierwszy zakończony trening w parze pojawi się tutaj.</p>
           )}
         </details>
         <ProgressionInfo fixedPlan="duel" />
@@ -219,7 +219,7 @@ export function DuelTraining() {
       <progress
         value={draft.scores.length}
         max={draft.rounds * 2}
-        aria-label="Postęp wyzwania"
+        aria-label="Postęp treningu w parze"
       />
       <div className="duel-scoreboard">
         {draft.names.map((name, i) => (

@@ -1,6 +1,6 @@
 # Trener osobisty — P2
 
-## Tryb meczowy
+## Trening decyzji
 
 `/coach/match` prowadzi trening decyzji w singlu: maksymalnie sześć rozgrywek albo do osiągnięcia 13 punktów. Można zacząć od wyniku 0–12 dla każdej strony. Sześć różnych plansz losuje się raz; kolejność, decyzja i punkty zapisują się lokalnie.
 
@@ -12,7 +12,7 @@ Ukończony zestaw zachowuje wynik i wszystkie decyzje w osobnej historii. Przerw
 
 ## Plansze taktyczne
 
-Biblioteka `/adventure/tactics` ma 12 plansz: zachowano cztery wcześniejsze i dodano dwie kule w osi, świnkę przy linii, dwie próby bez odpowiedzi rywala, zasłonięte wejście, piłkę meczową, własną przeszkodę, brak własnych kul i teren odprowadzający kulę. Nowe plansze jawnie podają korzyści, ryzyko i alternatywę; wcześniejsze zachowują swoje opisowe uzasadnienia z ryzykiem. Diagram i analiza są współdzielone z trybem meczowym.
+Biblioteka `/adventure/tactics` ma 12 plansz: zachowano cztery wcześniejsze i dodano dwie kule w osi, świnkę przy linii, dwie próby bez odpowiedzi rywala, zasłonięte wejście, piłkę meczową, własną przeszkodę, brak własnych kul i teren odprowadzający kulę. Nowe plansze jawnie podają korzyści, ryzyko i alternatywę; wcześniejsze zachowują swoje opisowe uzasadnienia z ryzykiem. Diagram i analiza są współdzielone z Treningiem decyzji.
 
 ## Boss Tests juniora
 

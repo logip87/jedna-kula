@@ -14,7 +14,8 @@ Wyniki i szkice zostają na urządzeniu. Po przygotowaniu cache aplikacja dział
 - **Pomaga wybrać następny krok.** Po zapisanych seriach pokazuje rekomendacje oparte na porównywalnych wynikach, trendzie i czasie od ostatniego treningu. Bez historii proponuje spokojny punkt startowy, a pełna biblioteka pozostaje zawsze dostępna.
 - **Układa naukę w ścieżkę.** Przygoda z pétanque prowadzi przez misje treningowe i pokazuje aktualne zadanie, najbliższe etapy oraz postęp. Misje budują bazę, a rekomendacje korzystają ze zwykłych zapisanych serii.
 - **Rozwija także poza samym rzutem.** Moduły mentalne, krótkie ćwiczenia praktyczne i „Ciało do gry” wspierają rutynę, koncentrację oraz spokojne przygotowanie ruchowe. Rozpoczęte moduły można wznowić, a fizyczny trening ma historię i propozycję na dziś.
-- **Ćwiczy decyzje meczowe.** Plansze taktyczne i tryb meczowy pozwalają przeanalizować sytuację, wybrać zagranie oraz zachować własną decyzję i wynik rozgrywki.
+- **Ćwiczy decyzje meczowe.** Plansze taktyczne i Trening decyzji pozwalają przeanalizować sytuację, wybrać zagranie oraz zachować własną decyzję i wynik rozgrywki.
+- **Rozróżnia trzy sposoby pracy z grą.** Licznik meczu (`/match`) zapisuje wynik rzeczywistego meczu, Trening decyzji (`/coach/match`) prowadzi analizę sytuacji, a Trening w parze (`/adventure/duel`) pozwala ćwiczyć na jednym telefonie.
 - **Pokazuje postęp bez konta.** Historia, statystyki, rekordy i kopie JSON działają lokalnie na urządzeniu; po przygotowaniu cache aplikacja jest dostępna offline.
 
 ## Testy i automatyczna kontrola jakości

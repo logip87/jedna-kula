@@ -1,3 +1,4 @@
+import { usesSimpleTrainingPresentation } from "./features/product/presentation";
 import { BeginnerGuide } from "./BeginnerGuide";
 import { ResultInsights } from "./features/coaching/ResultInsights";
 import { IntentFields } from "./features/profile/TrainingIntent";
@@ -1120,6 +1121,15 @@ export function Active() {
     modeOverride ??
     item?.mode ??
     "point";
+  const singleFocus = usesSimpleTrainingPresentation(s);
+  const mentalFocus = mentalCueText(s.mentalCueLessonId);
+  const technicalCue = technicalMentalCue(
+    mode,
+    s.results.at(-1),
+    !!d.pressure ||
+      s.challenge?.kind === "pressure" ||
+      block?.title.includes("Presja"),
+  );
   const ready =
     (!situation || !!decision) &&
     (!middle || !!modeOverride) &&
@@ -1326,28 +1336,68 @@ export function Active() {
               <small> m</small>
             </strong>
           </div>
-          <div className="cue">
-            „
-            {technicalMentalCue(
-              mode,
-              s.results.at(-1),
-              !!d.pressure ||
-                s.challenge?.kind === "pressure" ||
-                block?.title.includes("Presja"),
-            )}
-            ”
-          </div>
-          {s.results.length > 0 && (
-            <p className="muted">
-              Następny plan: {technicalMentalCue(mode, undefined, !!d.pressure)}
-            </p>
-          )}
-          {mentalCueText(s.mentalCueLessonId) && (
-            <p className="notice" aria-label="Twoja wskazówka mentalna">
-              Twój fokus: „{mentalCueText(s.mentalCueLessonId)}”
-              <br />
-              {lessons.find((l) => l.id === s.mentalCueLessonId)?.exercise}
-            </p>
+          {singleFocus ? (
+            <>
+              <div
+                className="cue"
+                role="note"
+                aria-label={
+                  mentalFocus ? "Twoja wskazówka mentalna" : "Główna wskazówka"
+                }
+              >
+                {mentalFocus && "Twój fokus: "}„{mentalFocus ?? technicalCue}”
+              </div>
+              <details className="scoring-details">
+                <summary>Pozostałe wskazówki</summary>
+                {mentalFocus && (
+                  <>
+                    <p>
+                      {
+                        lessons.find((l) => l.id === s.mentalCueLessonId)
+                          ?.exercise
+                      }
+                    </p>
+                    <p className="muted">
+                      Wskazówka techniczna: „{technicalCue}”
+                    </p>
+                  </>
+                )}
+                {s.results.length > 0 && (
+                  <p className="muted">
+                    Następny plan:{" "}
+                    {technicalMentalCue(mode, undefined, !!d.pressure)}
+                  </p>
+                )}
+                <Routine />
+              </details>
+            </>
+          ) : (
+            <>
+              <div className="cue">
+                „
+                {technicalMentalCue(
+                  mode,
+                  s.results.at(-1),
+                  !!d.pressure ||
+                    s.challenge?.kind === "pressure" ||
+                    block?.title.includes("Presja"),
+                )}
+                ”
+              </div>
+              {s.results.length > 0 && (
+                <p className="muted">
+                  Następny plan:{" "}
+                  {technicalMentalCue(mode, undefined, !!d.pressure)}
+                </p>
+              )}
+              {mentalCueText(s.mentalCueLessonId) && (
+                <p className="notice" aria-label="Twoja wskazówka mentalna">
+                  Twój fokus: „{mentalCueText(s.mentalCueLessonId)}”
+                  <br />
+                  {lessons.find((l) => l.id === s.mentalCueLessonId)?.exercise}
+                </p>
+              )}
+            </>
           )}
           {d.mode === "boundary" && <p>Świnka {s.boundary} cm od linii.</p>}
           {d.mode === "target" && (
@@ -1486,7 +1536,7 @@ export function Active() {
               </button>
             ))}
           </div>
-          <Routine />
+          {!singleFocus && <Routine />}
           {s.results.at(-1)?.decision && (
             <DecisionAssessment session={s} index={s.results.length - 1} />
           )}
@@ -1591,6 +1641,7 @@ function Result({
   >(session.lessonReflection);
   const sum = summarize(session);
   const d = drills.find((d) => d.id === session.drillId)!;
+  const simplePresentation = usesSimpleTrainingPresentation(session);
   async function finish() {
     const complete = {
       ...session,
@@ -1751,12 +1802,27 @@ function Result({
       )}
       <details className="product-details">
         <summary>Zobacz szczegóły</summary>
-        {session.kind !== "test" && <ResultInsights session={session} />}
-        {d.mode === "lob" && (
-          <p className="notice">Trafienie w strefę lądowania: {sum.landing}%</p>
+        {session.kind !== "test" && (
+          <ResultInsights
+            session={session}
+            recordInSummary={simplePresentation}
+          />
         )}
+        {d.mode === "lob" &&
+          !(
+            simplePresentation && session.results.every((a) => a.mode === "lob")
+          ) && (
+            <p className="notice">
+              Trafienie w strefę lądowania: {sum.landing}%
+            </p>
+          )}
         <div className="card">
           <h2>Odległości</h2>
+          {simplePresentation && (
+            <p>
+              Punktacja: {sum.points} pkt · {sum.percentage}% możliwych punktów.
+            </p>
+          )}
           {sum.byDistance.map((r) => (
             <div className="stat-row" key={r.distance}>
               <b>{r.distance} m</b>
@@ -1766,18 +1832,20 @@ function Result({
               <span>{r.score}% pkt</span>
             </div>
           ))}
-          <p className="muted small">
-            {sum.byDistance.length > 1 &&
-            new Set(sum.byDistance.map((r) => r.score)).size === 1 ? (
-              "Równy wynik punktowy na wszystkich dystansach."
-            ) : (
-              <>
-                Najlepsza: {sum.best?.distance ?? "—"} m · Do ćwiczenia:{" "}
-                {sum.weakest?.distance ?? "—"} m.
-              </>
-            )}{" "}
-            Porównanie według procentu punktów.
-          </p>
+          {(!simplePresentation || sum.byDistance.length > 1) && (
+            <p className="muted small">
+              {sum.byDistance.length > 1 &&
+              new Set(sum.byDistance.map((r) => r.score)).size === 1 ? (
+                "Równy wynik punktowy na wszystkich dystansach."
+              ) : (
+                <>
+                  Najlepsza: {sum.best?.distance ?? "—"} m · Do ćwiczenia:{" "}
+                  {sum.weakest?.distance ?? "—"} m.
+                </>
+              )}{" "}
+              Porównanie według procentu punktów.
+            </p>
+          )}
         </div>
         {d.pressure && (
           <div className="notice">
@@ -2528,7 +2596,7 @@ export function More() {
           [
             "/match",
             Trophy,
-            "Mecz",
+            "Licznik meczu",
             "Wynik, kule i rozgrywki · 1 na 1, 2 na 2, 3 na 3",
           ],
           [

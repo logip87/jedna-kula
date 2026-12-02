@@ -10,9 +10,16 @@ import {
   recommendation,
   trends,
 } from "./model";
-export function ResultInsights({ session }: { session: Session }) {
+export function ResultInsights({
+  session,
+  recordInSummary = false,
+}: {
+  session: Session;
+  recordInSummary?: boolean;
+}) {
   const { state } = useApp();
   const record = personalBest(session, state.sessions);
+  const remainingRecords = record?.records.slice(recordInSummary ? 1 : 0) ?? [];
   const benchmark = previousBenchmark(session, state.sessions);
   const eligible = state.sessions.filter(
     (s) =>
@@ -40,13 +47,15 @@ export function ResultInsights({ session }: { session: Session }) {
   const r = recommendation(combined);
   return (
     <section className="card coach-insights">
-      <h2>Co mówi ten wynik?</h2>
-      {record && (
+      <h2>
+        {recordInSummary ? "Trend i następny krok" : "Co mówi ten wynik?"}
+      </h2>
+      {remainingRecords.length > 0 && (
         <div className="success">
           <Trophy size={20} />
           <div>
-            <b>Personal Best</b>
-            {record.records.map((r) => (
+            <b>{recordInSummary ? "Pozostałe rekordy" : "Personal Best"}</b>
+            {remainingRecords.map((r) => (
               <p key={r.label}>
                 {r.label}: {r.previous} → {r.value}
               </p>
