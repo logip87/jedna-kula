@@ -132,18 +132,24 @@ export function progressResults(state: State, now = new Date()) {
       distance: number;
       hits: number;
       count: number;
+      difficulty: Session["difficulty"];
+      targetSize: number;
+      boundary: number;
     }
   >();
   for (const s of sessions)
     for (const a of s.results) {
       const drillId = conditionDrillId(s, a.mode);
-      const key = `${drillId}:${a.mode}:${a.distance}`;
+      const key = conditionKey(s, a.mode, a.distance);
       const group = groups.get(key) ?? {
         drillId,
         mode: a.mode,
         distance: a.distance,
         hits: 0,
         count: 0,
+        difficulty: s.difficulty,
+        targetSize: s.targetSize,
+        boundary: s.boundary,
       };
       group.hits += Number(successfulAttempt(a));
       group.count++;
@@ -252,6 +258,7 @@ export function mentalRecommendation(state: State, now = new Date()) {
         Date.parse(s.completedAt!) <= now.getTime() &&
         Date.parse(s.completedAt!) >= now.getTime() - 30 * 86400000,
     )
+    .sort((a, b) => Date.parse(a.completedAt!) - Date.parse(b.completedAt!))
     .slice(-12);
   for (const p of pressure.filter(isPressure)) {
     const similar = pressure.filter(

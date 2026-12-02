@@ -74,6 +74,7 @@ import {
 import { drills, lessons } from "./data";
 import {
   boundaryDistance,
+  isCompletedTraining,
   choices,
   makePlan,
   summarize,
@@ -2073,9 +2074,13 @@ export function HistoryPage() {
                         <p className="muted">
                           {date(s.completedAt!)} · {outcome.distances} ·{" "}
                           {s.kind === "test" ? "TEST" : "TRENING"}
-                          {s.results.length !== s.plan.length
-                            ? ` · NIEPEŁNA SERIA ${s.results.length}/${s.plan.length}`
-                            : ""}
+                          {s.drillId === "complete"
+                            ? isCompletedTraining(s)
+                              ? " · UKOŃCZONE ETAPY"
+                              : " · ZAKOŃCZONY WCZEŚNIEJ"
+                            : s.results.length !== s.plan.length
+                              ? ` · NIEPEŁNA SERIA ${s.results.length}/${s.plan.length}`
+                              : ""}
                         </p>
                         <p>
                           {outcome.hits}/{s.results.length} {outcome.metric} ·{" "}
@@ -2336,6 +2341,14 @@ export function ProgressPage() {
                           {drills.find((d) => d.id === area.drillId)?.name ??
                             modeNames[area.mode]}{" "}
                           · {area.distance} m
+                          <small className="muted">
+                            {" · "}
+                            {area.difficulty}
+                            {(area.mode === "target" || area.mode === "lob") &&
+                              ` · cel ${area.targetSize} cm`}
+                            {area.mode === "boundary" &&
+                              ` · świnka ${area.boundary} cm od linii`}
+                          </small>
                         </b>
                         <div className="bar">
                           <span style={{ width: `${area.rate}%` }} />

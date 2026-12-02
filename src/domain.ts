@@ -229,9 +229,13 @@ export function successfulAttempt(a: Attempt): boolean {
 }
 // A saved partial series is useful history, but it is not comparable evidence.
 // Keep this definition shared by every analysis that needs a full session.
+// Timed training has no fixed throw count; matching its seed plan is accidental.
 export function isCompleteSession(s: Session): boolean {
   return (
-    !!s.completedAt && s.plan.length > 0 && s.results.length === s.plan.length
+    s.drillId !== "complete" &&
+    !!s.completedAt &&
+    s.plan.length > 0 &&
+    s.results.length === s.plan.length
   );
 }
 
@@ -241,10 +245,9 @@ export function isCompletedTraining(s: Session): boolean {
   return (
     !!s.completedAt &&
     s.results.length >= 6 &&
-    (isCompleteSession(s) ||
-      (s.drillId === "complete" &&
-        s.timedPhase === 3 &&
-        s.mentalExerciseDone === true))
+    (s.drillId === "complete"
+      ? s.timedPhase === 3 && s.mentalExerciseDone === true
+      : isCompleteSession(s))
   );
 }
 export function makePlan(

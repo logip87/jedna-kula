@@ -75,9 +75,11 @@ function PracticeSummary({ session }: { session: Session }) {
             </p>
           ) : (
             <p>
-              {session.results.length !== session.plan.length
-                ? "Niepełna seria — nie porównujemy jej z pełnymi wynikami."
-                : "Potrzebujemy 20 prób z 2 wcześniejszych pełnych sesji w tych samych warunkach."}
+              {session.drillId === "complete"
+                ? "Trening na czas ma zmienną liczbę rzutów. Nie porównujemy go z seriami o stałej liczbie prób."
+                : session.results.length !== session.plan.length
+                  ? "Niepełna seria — nie porównujemy jej z pełnymi wynikami."
+                  : "Potrzebujemy 20 prób z 2 wcześniejszych pełnych sesji w tych samych warunkach."}
             </p>
           )}
         </section>

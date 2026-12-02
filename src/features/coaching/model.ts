@@ -293,6 +293,17 @@ export function weaknesses(
       const directionCount = misses.filter(
         (a) => a.missDirection === dominant,
       ).length;
+      const uniqueLanding = directions.every(
+        (d) =>
+          d === landingDominant ||
+          landingMisses.filter((a) => a.landingDirection === d).length <
+            landingCount,
+      );
+      const uniqueDirection = directions.every(
+        (d) =>
+          d === dominant ||
+          misses.filter((a) => a.missDirection === d).length < directionCount,
+      );
       return [
         {
           ...g,
@@ -305,6 +316,7 @@ export function weaknesses(
           trend,
           priority,
           landingDirection:
+            uniqueLanding &&
             landingMisses.length >= 10 &&
             landingCount / landingMisses.length >= 0.4
               ? {
@@ -314,7 +326,9 @@ export function weaknesses(
                 }
               : null,
           direction:
-            misses.length >= 10 && directionCount / misses.length >= 0.4
+            uniqueDirection &&
+            misses.length >= 10 &&
+            directionCount / misses.length >= 0.4
               ? {
                   id: dominant,
                   rate: percent(directionCount, misses.length),
@@ -337,6 +351,7 @@ export type TrainingRecommendation = {
   rate: number | null;
   stableRate: number | null;
   personalized: boolean;
+  evidenceSessions?: number;
 };
 
 function preferredStarterMode(state: State): Mode {
@@ -349,9 +364,9 @@ function preferredStarterMode(state: State): Mode {
 }
 
 const modeVariant: Partial<Record<Mode, string>> = {
-  point: "point-random",
+  point: "point-behind",
   shoot: "pressure",
-  lob: "lob-changing",
+  lob: "lob-obstacle",
   target: "point-corridor",
 };
 
@@ -457,6 +472,7 @@ export function trainingRecommendations(state: State, now = new Date()) {
       rate: area.rate,
       stableRate: area.stableRate,
       personalized: true,
+      evidenceSessions: area.sessions.length,
     });
     if (cards.length === 4) return cards;
   }
@@ -573,7 +589,11 @@ export function createRecommendedSession(
   };
 }
 export function personalBest(session: Session, history: Session[]) {
-  if (!session.plan.length || session.results.length !== session.plan.length)
+  if (
+    session.drillId === "complete" ||
+    !session.plan.length ||
+    session.results.length !== session.plan.length
+  )
     return null;
   const previous = comparableSessions(session, history);
   if (session.challenge?.kind === "daily") return null;
@@ -632,7 +652,7 @@ export function personalBest(session: Session, history: Session[]) {
                 s.completedAt &&
                 Date.parse(s.completedAt) <=
                   Date.parse(session.completedAt ?? session.startedAt) &&
-                s.results.length === s.plan.length &&
+                isCompleteSession(s) &&
                 conditionKey(s, mode, distance) ===
                   conditionKey(session, mode, distance),
             )

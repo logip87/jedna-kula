@@ -1,6 +1,7 @@
-import { trainingRecommendations } from "../coaching/model";
+import { trainingRecommendations, weaknesses } from "../coaching/model";
 import {
   boundaryDistance,
+  isCompleteSession,
   type State,
   type Session,
   type Mode,
@@ -106,9 +107,9 @@ export function recommendedTraining(state: State, maximumDistance = 10) {
         )[0]
       : lead;
   if (!r) throw new Error("Brak wariantu treningu");
-  const comparableSessions = state.sessions.filter(
+  const normalSessions = state.sessions.filter(
     (session) =>
-      !!session.completedAt &&
+      isCompleteSession(session) &&
       !session.challenge &&
       !session.mastery &&
       session.kind !== "test" &&
@@ -116,23 +117,26 @@ export function recommendedTraining(state: State, maximumDistance = 10) {
         (attempt) => attempt.mode === r.mode && attempt.distance === r.distance,
       ),
   );
-  const sampleCount = comparableSessions.reduce(
-    (total, session) =>
-      total +
-      session.results.filter(
-        (attempt) => attempt.mode === r.mode && attempt.distance === r.distance,
-      ).length,
-    0,
-  );
+  // Even the building-baseline label must describe one comparable variant.
+  const sample = weaknesses(
+    { ...state, sessions: normalSessions },
+    now,
+    normalSessions,
+  )
+    .filter((area) => area.mode === r.mode && area.distance === r.distance)
+    .sort(
+      (a, b) =>
+        Date.parse(b.session.completedAt!) - Date.parse(a.session.completedAt!),
+    )[0];
   const personalized =
-    r.personalized && r.count >= 20 && comparableSessions.length >= 2;
+    r.personalized && r.count >= 20 && (r.evidenceSessions ?? 0) >= 2;
   return {
     mode: r.mode,
     distance: r.distance,
-    count: personalized ? r.count : sampleCount,
+    count: personalized ? r.count : (sample?.count ?? 0),
     sessions: personalized
-      ? Math.max(2, comparableSessions.length)
-      : comparableSessions.length,
+      ? r.evidenceSessions!
+      : (sample?.sessions.length ?? 0),
     rate: r.rate === null ? null : r.rate / 100,
     reason: r.reason,
     personalized,
@@ -192,9 +196,11 @@ export function errorMap(
   const counts = Object.fromEntries(
     directions.map((d) => [d.id, entries.filter((e) => e === d.id).length]),
   ) as Record<Direction, number>;
-  const dominant = directions
+  const ranked = directions
     .filter((d) => d.id !== "center")
-    .sort((a, b) => counts[b.id] - counts[a.id])[0];
+    .sort((a, b) => counts[b.id] - counts[a.id]);
+  const dominant =
+    counts[ranked[0].id] > counts[ranked[1].id] ? ranked[0] : null;
   return {
     counts,
     total: entries.length,

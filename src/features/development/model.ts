@@ -41,9 +41,9 @@ export function audience(state: State) {
 }
 export const fullSession = isCompleteSession;
 const eligible = (state: State, now: Date) =>
-  state.sessions.filter(
-    (s) => fullSession(s) && new Date(s.completedAt!) <= now,
-  );
+  state.sessions
+    .filter((s) => fullSession(s) && new Date(s.completedAt!) <= now)
+    .sort((a, b) => Date.parse(a.completedAt!) - Date.parse(b.completedAt!));
 export function skillScores(state: State, now = new Date()): SkillScore[] {
   const names = { point: "Puenta", shoot: "Strzał", lob: "Lob" };
   const technical = (["point", "shoot", "lob"] as const).map((id) => {
@@ -260,8 +260,11 @@ export function goalProgress(
   }
   const matching = sessions.filter(
     (s) =>
+      s.results.some(
+        (a) => a.mode === goal.mode && a.distance === goal.distance,
+      ) &&
       conditionKey(s, goal.mode!, goal.distance!) ===
-      normalizeConditionKey(goal.conditionKey ?? ""),
+        normalizeConditionKey(goal.conditionKey ?? ""),
   );
   const attempts = matching
     .slice(-5)
@@ -377,13 +380,21 @@ export function awardDevelopment(
       continue;
     const record = personalBest(s, previous.sessions);
     const weak = recommendation(previous, new Date(s.startedAt));
+    const weaknessKey = weak.session
+      ? conditionKey(weak.session, weak.mode, weak.distance)
+      : null;
     add(
       `session:${s.id}`,
       "session",
       (s.kind === "test" ? 50 : 35) +
         (record ? 15 : 0) +
         (weak.count &&
-        s.plan.some((a) => a.mode === weak.mode && a.distance === weak.distance)
+        s.plan.some(
+          (a) =>
+            a.mode === weak.mode &&
+            a.distance === weak.distance &&
+            conditionKey(s, a.mode, a.distance) === weaknessKey,
+        )
           ? 10
           : 0) +
         (s.missionId ? 10 : 0),

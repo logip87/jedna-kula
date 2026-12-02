@@ -758,7 +758,12 @@ export function ErrorMap() {
             <p>
               {map.dominant
                 ? `W tym wyborze zapisano ${map.counts[map.dominant.id]} takich prób. Powtórz serię na tym samym dystansie, zmieniając tylko jeden element przygotowania.`
-                : "Nie zapisano odchylenia od celu. Kontynuuj serię, żeby zebrać więcej danych."}
+                : Object.entries(map.counts).some(
+                      ([direction, count]) =>
+                        direction !== "center" && count > 0,
+                    )
+                  ? "Kilka kierunków ma tyle samo oznaczeń. Nie ma jednego najczęstszego błędu."
+                  : "Nie zapisano odchylenia od celu. Kontynuuj serię, żeby zebrać więcej danych."}
             </p>
             <Link className="secondary" to="/adventure/next">
               Wybierz następny trening
