@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useApp } from "../../app-context";
 import type { Session } from "../../domain";
@@ -14,7 +13,6 @@ import { modeNames } from "./model";
 export function TestSummary({ session }: { session: Session }) {
   const { state, save, busy } = useApp();
   const navigate = useNavigate();
-  const [planned, setPlanned] = useState(false);
   const e = testEvidence(session, state.sessions);
   async function practice() {
     if (state.draft) {
@@ -27,8 +25,7 @@ export function TestSummary({ session }: { session: Session }) {
   async function plan() {
     const dismissed = { ...state.dismissedTestReminders };
     delete dismissed[session.drillId];
-    if (await save({ ...state, dismissedTestReminders: dismissed }))
-      setPlanned(true);
+    await save({ ...state, dismissedTestReminders: dismissed });
   }
   const latest = state.sessions
     .filter(
@@ -132,15 +129,23 @@ export function TestSummary({ session }: { session: Session }) {
               </button>
               {latest?.id === session.id && (
                 <>
-                  <button
-                    className="secondary"
-                    disabled={busy || planned}
-                    onClick={() => void plan()}
-                  >
-                    Zaplanuj kolejny test
-                  </button>
+                  {state.dismissedTestReminders?.[session.drillId] ===
+                    session.id && (
+                    <button
+                      className="secondary"
+                      disabled={busy}
+                      onClick={() => void plan()}
+                    >
+                      Włącz ponownie przypomnienie
+                    </button>
+                  )}
                   <p role="status">
-                    {planned ? "Zaplanowano. " : ""}Przypomnienie w aplikacji:{" "}
+                    Przypomnienie{" "}
+                    {state.dismissedTestReminders?.[session.drillId] ===
+                    session.id
+                      ? "wyłączone"
+                      : "włączone"}{" "}
+                    w aplikacji:{" "}
                     {testDueDate(session).toLocaleDateString("pl-PL")} · 30 dni
                     po teście. Bez powiadomień poza aplikacją.
                   </p>

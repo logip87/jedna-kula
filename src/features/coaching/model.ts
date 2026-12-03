@@ -1,3 +1,4 @@
+import { repeatedConditions } from "./repeat";
 import {
   boundaryDistance,
   localDay,
@@ -972,10 +973,14 @@ export function previousBenchmark(session: Session, history: Session[]) {
     return { distance, before, after, delta: after - before };
   });
 }
-export function selfChallenge(state: State): Session | null {
+export function selfChallenge(
+  state: State,
+  referenceSessionId?: string,
+): Session | null {
   const previous = [...state.sessions]
     .filter(
       (s) =>
+        (!referenceSessionId || s.id === referenceSessionId) &&
         s.completedAt &&
         s.plan.length > 0 &&
         s.results.length === s.plan.length &&
@@ -991,9 +996,7 @@ export function selfChallenge(state: State): Session | null {
   if (!previous) return null;
   return {
     ...previous,
-    boundary: previous.plan.some((a) => a.mode === "boundary")
-      ? boundaryDistance
-      : previous.boundary,
+    ...repeatedConditions(previous),
     id: crypto.randomUUID(),
     startedAt: new Date().toISOString(),
     completedAt: undefined,

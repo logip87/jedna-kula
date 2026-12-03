@@ -1,3 +1,4 @@
+import { SeriesFields } from "./SeriesFields";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -13,10 +14,8 @@ import { useApp } from "../../app-context";
 import { drills } from "../../data";
 import {
   createSelectedTraining,
-  seriesLengths,
   trainingChoices,
   trainingSelection,
-  type SeriesLength,
   type TrainingChoice,
   type TrainingSelection,
 } from "./selection";
@@ -83,43 +82,13 @@ export function TrainingPicker() {
         <h3>
           {modeNames[drill.mode]} {selection.distance} m
         </h3>
-        <div className="training-fields">
-          <label>
-            Odległość
-            <select
-              aria-label="Odległość"
-              value={selection.distance}
-              onChange={(e) =>
-                setSelection({ ...selection, distance: Number(e.target.value) })
-              }
-            >
-              {drill.distances.map((distance) => (
-                <option key={distance} value={distance}>
-                  {distance} m
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Liczba rzutów
-            <select
-              aria-label="Liczba rzutów"
-              value={selection.attempts}
-              onChange={(e) =>
-                setSelection({
-                  ...selection,
-                  attempts: Number(e.target.value) as SeriesLength,
-                })
-              }
-            >
-              {seriesLengths.map((count) => (
-                <option key={count} value={count}>
-                  {count} rzutów
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+        <SeriesFields
+          distances={drill.distances}
+          distance={selection.distance}
+          attempts={selection.attempts}
+          onDistance={(distance) => setSelection({ ...selection, distance })}
+          onAttempts={(attempts) => setSelection({ ...selection, attempts })}
+        />
         {(state.player?.audience ?? state.adventure?.config?.audience) ===
           "junior" &&
           selection.distance > 7 && (
@@ -136,6 +105,10 @@ export function TrainingPicker() {
         </p>
         <details className="rules-notes" key={selection.drillId}>
           <summary>Ustawienie ćwiczenia i sposób zapisu</summary>
+          <p className="muted small">
+            Poziom: {selection.difficulty}. Zachowujemy ostatnie ustawienia tego
+            ćwiczenia.
+          </p>
           <p className="muted">
             {drill.mode === "lob"
               ? "Oceń miejsce pierwszego lądowania, a potem końcową odległość kuli od świnki."

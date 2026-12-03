@@ -1,3 +1,10 @@
+import { RepeatActions } from "./features/coaching/RepeatActions";
+import { SeriesFields } from "./features/coaching/SeriesFields";
+import {
+  createSelectedTraining,
+  isSharedSeriesDrill,
+  type SeriesLength,
+} from "./features/coaching/selection";
 import { usesSimpleTrainingPresentation } from "./features/product/presentation";
 import { BeginnerGuide } from "./BeginnerGuide";
 import { ResultInsights } from "./features/coaching/ResultInsights";
@@ -48,7 +55,6 @@ import {
   Target,
   BookOpen,
   ChartNoAxesCombined,
-  Flame,
   Check,
   Trophy,
   CircleDot,
@@ -67,7 +73,6 @@ import {
   Sparkles,
   Search,
   Compass,
-  Zap,
   Timer,
   MessageSquare,
 } from "lucide-react";
@@ -166,346 +171,17 @@ function Routine() {
     </div>
   );
 }
-function Boules() {
-  return (
-    <svg className="boules" viewBox="0 0 400 320" aria-hidden="true">
-      <defs>
-        <radialGradient id="metal" cx="30%" cy="20%">
-          <stop stopColor="#fff0be" />
-          <stop offset=".45" stopColor="#d5a32c" />
-          <stop offset="1" stopColor="#5b421a" />
-        </radialGradient>
-      </defs>
-      <ellipse
-        cx="220"
-        cy="262"
-        rx="145"
-        ry="27"
-        fill="#292117"
-        opacity=".13"
-      />
-      <circle
-        cx="208"
-        cy="160"
-        r="135"
-        fill="none"
-        stroke="#7a603f"
-        opacity=".3"
-        strokeDasharray="5 9"
-      />
-      <circle
-        cx="208"
-        cy="160"
-        r="105"
-        fill="none"
-        stroke="#7a603f"
-        opacity=".2"
-      />
-      <path
-        d="M24 210 Q90 64 222 107"
-        fill="none"
-        stroke="#453828"
-        strokeWidth="2"
-        strokeDasharray="6 8"
-      />
-      <path
-        d="m208 94 15 13-20 4"
-        fill="none"
-        stroke="#453828"
-        strokeWidth="2"
-      />
-      <circle cx="270" cy="177" r="76" fill="url(#metal)" />
-      <path
-        d="M218 122 Q234 198 338 218 M213 132 Q231 211 332 229"
-        stroke="#4d4336"
-        strokeWidth="5"
-        fill="none"
-      />
-      <circle cx="160" cy="212" r="66" fill="url(#metal)" />
-      <path
-        d="M100 191 Q173 177 216 245 M96 201 Q169 185 209 255"
-        stroke="#4d4336"
-        strokeWidth="4"
-        fill="none"
-      />
-      <circle cx="319" cy="267" r="18" fill="#ed7851" />
-      <circle cx="313" cy="260" r="4" fill="#ffc49b" />
-      <path
-        d="M350 86v24m-12-12h24M70 270v16m-8-8h16"
-        stroke="#493925"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 export function Start() {
-  const { state } = useApp();
-  const st = stats(state);
-  const last = state.sessions.at(-1);
-  const steps = [
-    {
-      title: "Spróbuj na boisku",
-      caption: "Zapisz swój pierwszy trening",
-      done: st.count > 0,
-      to: "/training/point-basic?level=easy",
-      icon: Target,
-    },
-    {
-      title: "Przygotuj koncentrację",
-      caption: "Poznaj plan przed rzutem",
-      done: state.lessons.includes("one"),
-      to: "/lessons/one",
-      icon: BookOpen,
-    },
-    {
-      title: "Odkryj drugą rolę",
-      caption: "Spróbuj puenty i strzału",
-      done:
-        st.attempts.some((a) => a.mode === "point") &&
-        st.attempts.some((a) => a.mode === "shoot"),
-      to: "/training/roles",
-      icon: Shuffle,
-    },
-  ];
   return (
     <>
-      <div className="greeting">
-        <div>
-          <p className="eyebrow">TWÓJ PLAN NA DZIŚ</p>
-          <h1>
-            Cześć{state.player?.name ? `, ${state.player.name}` : ""}{" "}
-            <span className="wave" aria-hidden="true">
-              ✦
-            </span>
-          </h1>
-          <p className="muted">
-            Od grania do trenowania. Jedno zadanie na dziś.
-          </p>
-        </div>
-        <div className="streak">
-          <Flame size={20} />
-          <b>{weeklyProgress(state).streak}</b>
-          <span>tygodni regularności</span>
-        </div>
-      </div>
-      {state.draft && (
-        <Link className="resume-card" to="/session">
-          <span className="icon-box">
-            <Play />
-          </span>
-          <span>
-            <b>Wracamy na boisko?</b>
-            <small>
-              Twój trening czeka · {state.draft.results.length} zapisanych
-              rzutów
-            </small>
-          </span>
-          <ArrowRight size={23} />
-        </Link>
-      )}
-      <Link className="adventure-start-banner" to="/adventure">
-        <Sparkles size={26} />
-        <span>
-          <b>Twoja przygoda z pétanque</b>
-          <small>Plan na 10–20 sesji, dopasowany do tempa treningu</small>
-        </span>
-        <ArrowRight size={22} />
+      <Back to="/more" />
+      <Heading title="Pierwsze kroki">
+        Poznaj podstawy i zapisz pierwszą serię.
+      </Heading>
+      <BeginnerGuide expanded />
+      <Link className="secondary" to="/">
+        Przejdź do treningu na dziś
       </Link>
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="pill">
-            <Zap size={14} /> MAŁA SESJA. DOBRY POCZĄTEK.
-          </span>
-          <h2>
-            Od grania
-            <br />
-            do trenowania<span className="hero-dot">.</span>
-          </h2>
-          <p>{productMessage}</p>
-          <Link
-            className="button cream"
-            to={state.draft ? "/session" : "/training/point-basic?level=easy"}
-          >
-            {state.draft ? "Dokończ trening" : "Rozpocznij trening"}{" "}
-            <ArrowUpRight size={21} />
-          </Link>
-          <span className="hero-meta">
-            <Timer size={15} /> około 10 min <span>·</span> 6 rzutów{" "}
-            <span>·</span> bez presji
-          </span>
-        </div>
-        <div className="hero-art">
-          <span className="art-note">
-            <Sparkles size={16} /> Jeden cel. Regularna praca.
-          </span>
-          <Boules />
-          <span className="art-sticker">
-            PLAN
-            <br />I WYKONANIE ↗
-          </span>
-        </div>
-      </section>
-      {st.count === 0 && <BeginnerGuide />}
-      <div className="section-title">
-        <div>
-          <p className="eyebrow">TWOJA ROZGRZEWKA</p>
-          <h2>Technika + spokojna głowa</h2>
-        </div>
-        <span className="muted">Mała dawka na dobry dzień</span>
-      </div>
-      <div className="today-grid">
-        <Link to="/training/point-basic" className="card plan-card">
-          <div className="plan-top">
-            <span className="tag">
-              <CircleDot size={16} /> NA BOISKU
-            </span>
-            <span className="plan-index">01</span>
-          </div>
-          <h3>
-            Bliżej celu.
-            <br />
-            Kula po kuli.
-          </h3>
-          <p className="muted">
-            Puenta na 7 metrów. Sześć prób, żeby poczuć swój ruch.
-          </p>
-          <div className="card-footer">
-            <span>
-              <Timer size={16} /> około 10 min
-            </span>
-            <span className="round-arrow">
-              <ArrowUpRight size={21} />
-            </span>
-          </div>
-        </Link>
-        <Link to="/lessons/mistake" className="card plan-card mental-card">
-          <div className="plan-top">
-            <span className="tag">
-              <BookOpen size={16} /> W GŁOWIE
-            </span>
-            <span className="plan-index">02</span>
-          </div>
-          <h3>
-            Reset po
-            <br />
-            błędzie.
-          </h3>
-          <p className="muted">
-            Reset i następne zadanie. Naucz się zostawiać pudło za sobą.
-          </p>
-          <div className="card-footer">
-            <span>
-              <Timer size={16} /> 2 min czytania
-            </span>
-            <span className="round-arrow">
-              <ArrowUpRight size={21} />
-            </span>
-          </div>
-        </Link>
-      </div>
-      <div className="section-title">
-        <div>
-          <p className="eyebrow">ODKRYJ SWOJĄ GRĘ</p>
-          <h2>Każda rola ma znaczenie</h2>
-        </div>
-        <Link to="/training">
-          Wszystkie ćwiczenia <ArrowRight size={18} />
-        </Link>
-      </div>
-      <div className="quick-grid">
-        {[
-          ["Puenta", "Połóż blisko"],
-          ["Strzał", "Wybij cel"],
-          ["Lob", "Poleć wyżej"],
-          ["Trening mieszany", "Spróbuj obu ról"],
-        ].map(([c, caption], i) => (
-          <Link
-            key={c}
-            to={`/training?category=${encodeURIComponent(c)}`}
-            className={`quick color-${i}`}
-          >
-            <CategoryIcon category={c} />
-            <div>
-              <b>{c}</b>
-              <small>{caption}</small>
-            </div>
-            <ChevronRight size={18} />
-          </Link>
-        ))}
-      </div>
-      <section className="journey">
-        <div className="section-title">
-          <div>
-            <p className="eyebrow">BEZ POŚPIECHU</p>
-            <h2>Trzy kroki na start</h2>
-          </div>
-          <span className="journey-count">
-            {steps.filter((x) => x.done).length} / 3
-          </span>
-        </div>
-        <div className="journey-steps">
-          {steps.map(({ title, caption, done, to, icon: Icon }, i) => (
-            <Link key={title} to={to} className={done ? "done" : ""}>
-              <span className="step-marker">
-                {done ? <Check size={20} /> : <Icon size={20} />}
-              </span>
-              <span>
-                <small>
-                  KROK {i + 1}
-                  {done ? " · GOTOWE" : ""}
-                </small>
-                <b>{title}</b>
-                <p>{caption}</p>
-              </span>
-              <ChevronRight size={18} />
-            </Link>
-          ))}
-        </div>
-      </section>
-      <section className="routine-card">
-        <div>
-          <p className="eyebrow">ZABIERZ TO NA BOISKO</p>
-          <h3>Cztery kroki. Każdy rzut.</h3>
-        </div>
-        <Routine />
-      </section>
-      <div className="section-title">
-        <h2>Ostatni trening</h2>
-        <Link to="/history">
-          Historia <ArrowRight size={18} />
-        </Link>
-      </div>
-      {last ? (
-        <Link className="card history-item" to={`/history/${last.id}`}>
-          <div className="icon-box">
-            <CategoryIcon
-              category={
-                drills.find((d) => d.id === last.drillId)?.category ?? "Puenta"
-              }
-            />
-          </div>
-          <div>
-            <h3>{drills.find((d) => d.id === last.drillId)?.name}</h3>
-            <p className="muted">
-              {date(last.completedAt!)} · {last.results.length} rzutów
-            </p>
-          </div>
-          <b>{summarize(last).points} pkt</b>
-          <ChevronRight size={20} />
-        </Link>
-      ) : (
-        <div className="empty compact">
-          <CircleDot size={30} />
-          <p>
-            Pierwsza kula przed Tobą.
-            <br />
-            <span className="muted">
-              Twój wynik pojawi się tutaj. Po prostu spróbuj.
-            </span>
-          </p>
-        </div>
-      )}
     </>
   );
 }
@@ -769,6 +445,7 @@ export function Detail() {
   );
   const [distance, setDistance] = useState(easy ? 6 : 7);
   const [all, setAll] = useState(false);
+  const [attempts, setAttempts] = useState<SeriesLength>(6);
   const [scenarioId, setScenarioId] = useState("all");
   const [targetSize, setTargetSize] = useState(
     d?.test ? (d.mode === "target" ? 100 : 50) : easy ? 100 : 50,
@@ -787,28 +464,43 @@ export function Detail() {
   if (!d) return <Missing />;
   async function start() {
     if (!d) return;
-    const s: Session = {
-      id: crypto.randomUUID(),
-      drillId: d.id,
-      startedAt: new Date().toISOString(),
-      difficulty,
-      kind: d.test ? "test" : "training",
-      benchmarkVersion: d.test ? 1 : undefined,
-      plan: makePlan(d, distance, d.attempts, d.sequence ? false : all).map(
-        (p) =>
-          d.id === "situation" && scenarioId !== "all"
-            ? { ...p, situationId: scenarioId }
-            : p,
-      ),
-      results: [],
-      score: 0,
-      targetSize,
-      boundary,
-      trackDirections,
-      ...(d.timed
-        ? { timedPhase: 0, phaseStartedAt: new Date().toISOString() }
-        : {}),
-    };
+    const s: Session =
+      isSharedSeriesDrill(d.id) && !all
+        ? createSelectedTraining({
+            drillId: d.id,
+            distance,
+            attempts,
+            difficulty,
+            targetSize,
+            boundary,
+            trackDirections,
+          })
+        : {
+            id: crypto.randomUUID(),
+            drillId: d.id,
+            startedAt: new Date().toISOString(),
+            difficulty,
+            kind: d.test ? "test" : "training",
+            benchmarkVersion: d.test ? 1 : undefined,
+            plan: makePlan(
+              d,
+              distance,
+              isSharedSeriesDrill(d.id) ? attempts : d.attempts,
+              d.sequence ? false : all,
+            ).map((p) =>
+              d.id === "situation" && scenarioId !== "all"
+                ? { ...p, situationId: scenarioId }
+                : p,
+            ),
+            results: [],
+            score: 0,
+            targetSize,
+            boundary,
+            trackDirections,
+            ...(d.timed
+              ? { timedPhase: 0, phaseStartedAt: new Date().toISOString() }
+              : {}),
+          };
     if (!(await save({ ...state, draft: s }))) return;
     navigate("/session");
   }
@@ -901,20 +593,32 @@ export function Detail() {
             Poziom ustawia proponowaną odległość i wielkość celu. Możesz je
             zmienić.
           </p>
-          {!d.random && !d.sequence && (
-            <label>
-              Odległość
-              <select
-                value={distance}
-                onChange={(e) => setDistance(Number(e.target.value))}
-              >
-                {d.distances.map((x) => (
-                  <option key={x} value={x}>
-                    {x} m
-                  </option>
-                ))}
-              </select>
-            </label>
+          {isSharedSeriesDrill(d.id) ? (
+            <SeriesFields
+              distances={d.distances}
+              distance={distance}
+              attempts={attempts}
+              onDistance={setDistance}
+              onAttempts={setAttempts}
+              attemptsLabel={all ? "Liczba rzutów na dystans" : "Liczba rzutów"}
+            />
+          ) : (
+            !d.random &&
+            !d.sequence && (
+              <label>
+                Odległość
+                <select
+                  value={distance}
+                  onChange={(e) => setDistance(Number(e.target.value))}
+                >
+                  {d.distances.map((x) => (
+                    <option key={x} value={x}>
+                      {x} m
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )
           )}
           {!d.random && !d.mixed && !d.sequence && (
             <label className="checkbox">
@@ -924,7 +628,9 @@ export function Detail() {
                 onChange={(e) => setAll(e.target.checked)}
               />{" "}
               Seria na wszystkich odległościach (
-              {d.attempts * d.distances.length} rzutów)
+              {(isSharedSeriesDrill(d.id) ? attempts : d.attempts) *
+                d.distances.length}{" "}
+              rzutów)
             </label>
           )}
           {d.mode === "target" && (
@@ -1404,13 +1110,29 @@ export function Active() {
           {d.mode === "target" && (
             <p>Cel: koło o średnicy {s.targetSize} cm.</p>
           )}
-          {mode === "lob" && !situation && (
-            <LobSetup
-              distance={item.distance}
-              obstacle={d.id === "lob-obstacle"}
-              isTest={s.kind === "test"}
-            />
-          )}
+          {mode === "lob" &&
+            !situation &&
+            (singleFocus ? (
+              <details
+                key={`${mode}:${item.distance}`}
+                className="rules-notes"
+                open={
+                  s.results.length === 0 ||
+                  s.results.at(-1)?.distance !== item.distance ||
+                  s.results.at(-1)?.mode !== mode ||
+                  undefined
+                }
+              >
+                <summary>Ustawienie ćwiczenia</summary>
+                <LobSetup distance={item.distance} />
+              </details>
+            ) : (
+              <LobSetup
+                distance={item.distance}
+                obstacle={d.id === "lob-obstacle"}
+                isTest={s.kind === "test"}
+              />
+            ))}
           {situation && (
             <fieldset>
               <legend>{scenario?.title}. Co robisz?</legend>
@@ -1732,6 +1454,7 @@ function Result({
         </Link>
       )}
       <TrainingSummary session={session} />
+      {readonly && simplePresentation && <RepeatActions session={session} />}
       {session.results.some((a) => a.decision) && (
         <section className="card">
           <h2>Ocena decyzji po wykonaniu</h2>
@@ -2219,6 +1942,14 @@ export function ProgressPage() {
         Sprawdź, co zmienia się w Twoich wynikach i co trenować dalej.
       </Heading>
       <CurrentForm state={state} />
+      <section className="card" aria-labelledby="progress-analysis-title">
+        <h2 id="progress-analysis-title">Historia i analiza</h2>
+        <div className="coach-links">
+          <Link to="/history">Zobacz historię treningów</Link>
+          <Link to="/adventure/map">Mapa moich rzutów</Link>
+          <Link to="/coach/weaknesses">Do poprawy</Link>
+        </div>
+      </section>
       {st.count ? (
         <>
           <section className="card">
@@ -2365,8 +2096,8 @@ export function ProgressPage() {
         )}
       </details>
       {results.recent.length > 0 && (
-        <section className="card">
-          <h2>Ostatnie wyniki</h2>
+        <details className="card rules-notes">
+          <summary>Ostatnie wyniki · szczegóły</summary>
           <div className="recent-chart">
             {results.recent.map((s) => {
               const outcome = sessionOutcome(s);
@@ -2398,7 +2129,7 @@ export function ProgressPage() {
             Skuteczność z ostatnich 7 treningów. Lob: pierwsze lądowanie. Różne
             ćwiczenia i warunki nie tworzą wspólnego trendu.
           </p>
-        </section>
+        </details>
       )}
       <section className="card">
         <h2>Spokojna głowa</h2>
@@ -2452,9 +2183,6 @@ export function ProgressPage() {
           ))}
         </div>
       </details>
-      <Link className="secondary" to="/history">
-        Zobacz historię treningów
-      </Link>
     </>
   );
 }
@@ -2530,9 +2258,8 @@ export function Profile() {
           wyjścia i nie jest oceną rankingową.
         </p>
         <label>
-          Jak masz na imię?
+          Jak masz na imię? (opcjonalnie)
           <input
-            required
             maxLength={40}
             value={name}
             onChange={(e) => {
@@ -2586,7 +2313,7 @@ export function Profile() {
             <option value="lewa">Lewą</option>
           </select>
         </label>
-        <button className="button" disabled={busy || !name.trim()}>
+        <button className="button" disabled={busy}>
           Zapisz profil <Check size={20} />
         </button>
         {saved && (
@@ -2691,48 +2418,40 @@ export function More() {
           );
         })}
       </div>
-      <section className="card">
-        <h2>Od grania do trenowania.</h2>
-        <p>{productMessage}</p>
-        <p>
-          Dla ambitnych graczy klubowych, juniorów oraz osób początkujących i
-          średniozaawansowanych, które potrzebują planu i regularności. Możesz
-          korzystać z aplikacji także jako uzupełnienia pracy z trenerem.
-        </p>
-      </section>
-      <section className="card" aria-labelledby="author-title">
-        <h2 id="author-title">Kto tworzy Jedną Kulę?</h2>
-        <p>
-          Paweł jest twórcą i osobą techniczną stojącą za Jedną Kulą. Jest
-          Senior QA Automation Engineerem z ponad 12-letnim doświadczeniem w IT,
-          automatyzacji i jakości oprogramowania. Odpowiada za projekt produktu,
-          logikę aplikacji, testy i rozwój techniczny.
-        </p>
-        <p>
-          Jego rola w aplikacji jest techniczna i produktowa. Wskazówki
-          treningowe są materiałem do samodzielnej pracy; indywidualne uwagi o
-          technice warto omówić z trenerem.
-        </p>
-        <h3>Konsultacje merytoryczne</h3>
-        <p>
-          To miejsce na potwierdzone konsultacje treści z doświadczonymi
-          zawodnikami, trenerami i specjalistami. Nie publikujemy obecnie listy
-          potwierdzonych konsultantów.
-        </p>
-        <p className="muted small">
-          Przy każdym podpisie podamy zakres sprawdzonych treści, rolę i datę
-          konsultacji: recenzja treści, doradztwo trenerskie, wkład w metodykę
-          treningu lub recenzja psychologii sportu. Podpis będzie odpowiadał
-          rzeczywistemu wkładowi.
-        </p>
-      </section>
-      <section className="card">
-        <h2>Dobierz rolę do zadania drużyny.</h2>
-        <p>
-          Dobry strzał i dobra puenta pomagają tej samej drużynie. Ćwicz obie
-          umiejętności.
-        </p>
-      </section>
+      <details className="card rules-notes">
+        <summary>O aplikacji</summary>
+        <section>
+          <h2>Od grania do trenowania.</h2>
+          <p>{productMessage}</p>
+          <p>
+            Dla ambitnych graczy klubowych, juniorów oraz osób początkujących i
+            średniozaawansowanych, które potrzebują planu i regularności. Możesz
+            korzystać z aplikacji także jako uzupełnienia pracy z trenerem.
+          </p>
+        </section>
+        <section aria-labelledby="author-title">
+          <h2 id="author-title">Kto tworzy Jedną Kulę?</h2>
+          <p>
+            Paweł jest twórcą i osobą techniczną stojącą za Jedną Kulą. Jest
+            Senior QA Automation Engineerem z ponad 12-letnim doświadczeniem w
+            IT, automatyzacji i jakości oprogramowania. Odpowiada za projekt
+            produktu, logikę aplikacji, testy i rozwój techniczny.
+          </p>
+          <p>
+            Jego rola w aplikacji jest techniczna i produktowa. Wskazówki
+            treningowe są materiałem do samodzielnej pracy; indywidualne uwagi o
+            technice warto omówić z trenerem.
+          </p>
+          <p>Materiały nie mają obecnie potwierdzonej recenzji konsultantów.</p>
+        </section>
+        <section>
+          <h2>Dobierz rolę do zadania drużyny.</h2>
+          <p>
+            Dobry strzał i dobra puenta pomagają tej samej drużynie. Ćwicz obie
+            umiejętności.
+          </p>
+        </section>
+      </details>
     </>
   );
 }
@@ -2744,44 +2463,50 @@ export function SettingsPage() {
     <>
       <Back to="/more" />
       <Heading title="Ustawienia" />
-      <section className="card">
-        <h2>Trening bez internetu</h2>
-        <p>
-          Po pierwszym otwarciu gotowej aplikacji możesz trenować offline. Dane
-          zostają w tej przeglądarce. Usunięcie danych witryny usuwa też Twój
-          postęp.
-        </p>
-        <button
-          className="secondary"
-          onClick={async () =>
-            setPersistent((await navigator.storage?.persist?.()) ?? false)
-          }
-        >
-          Chroń dane na urządzeniu
-        </button>
-        {persistent && (
-          <p role="status">Przeglądarka przyznała trwałe przechowywanie.</p>
-        )}
-        <p className="muted small">
-          Przyznanie ochrony zależy od przeglądarki.
-        </p>
-      </section>
-      <section className="card">
-        <h2>Kopia Twoich danych</h2>
-        <p>Pobierz profil, lekcje i wyniki jako plik JSON.</p>
-        <button
-          className="secondary"
-          onClick={() => {
-            downloadBackup(serializeBackup(state));
-          }}
-        >
-          Pobierz kopię <Download size={18} />
-        </button>
+      <section aria-labelledby="data-title">
+        <h2 id="data-title">Twoje dane</h2>
+        <section className="card">
+          <h2>Kopia Twoich danych</h2>
+          <p>
+            Pobierz profil, lekcje, wyniki i szkice jako plik JSON. Licznik
+            meczu jest zapisywany osobno.
+          </p>
+          <button
+            className="secondary"
+            onClick={() => {
+              downloadBackup(serializeBackup(state));
+            }}
+          >
+            Pobierz kopię <Download size={18} />
+          </button>
+        </section>
+        <BackupControls />
+        <details className="card rules-notes">
+          <summary>Pamięć i działanie offline</summary>
+          <p>
+            Po pierwszym otwarciu gotowej aplikacji możesz trenować offline.
+            Dane zostają w tej przeglądarce. Usunięcie danych witryny usuwa też
+            Twój postęp.
+          </p>
+          <button
+            className="secondary"
+            onClick={async () =>
+              setPersistent((await navigator.storage?.persist?.()) ?? false)
+            }
+          >
+            Chroń dane na urządzeniu
+          </button>
+          {persistent && (
+            <p role="status">Przeglądarka przyznała trwałe przechowywanie.</p>
+          )}
+          <p className="muted small">
+            Przyznanie ochrony zależy od przeglądarki.
+          </p>
+        </details>
       </section>
       <MeasurementSettings />
-      <BackupControls />
-      <section className="card">
-        <h2>Historia treningów</h2>
+      <details className="card rules-notes">
+        <summary>Usuwanie historii treningów</summary>
         {confirm ? (
           <div role="alert">
             <p>
@@ -2807,7 +2532,7 @@ export function SettingsPage() {
             Usuń historię treningów
           </button>
         )}
-      </section>
+      </details>
     </>
   );
 }

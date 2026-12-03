@@ -11,10 +11,10 @@ export function BackupControls() {
   const [reading, setReading] = useState(false);
   return (
     <section className="card config">
-      <h2>Import kopii JSON</h2>
+      <h2>Przywróć kopię</h2>
       <p>
-        Obsługujemy kopie wersji 2/3/4/5 i wcześniejsze eksporty Jednej Kuli.
-        Przed przywróceniem sprawdzamy cały plik.
+        Wybierz zapisany plik. Przed zastąpieniem danych pokażemy jego
+        zawartość.
       </p>
       <label>
         Wybierz kopię
@@ -53,9 +53,11 @@ export function BackupControls() {
           <h3>Przywrócić tę kopię?</h3>
           <p>
             {candidate.sessions.length} sesji · {candidate.lessons.length}{" "}
-            lekcji · profil: {candidate.player?.name ?? "brak"}. Kopia zastąpi
-            obecny profil, wyniki i szkice, w tym {state.sessions.length}{" "}
-            obecnych sesji. Stan sprzed importu zachowamy lokalnie.
+            lekcji · profil:{" "}
+            {candidate.player ? candidate.player.name || "bez imienia" : "brak"}
+            . Kopia zastąpi obecny profil, wyniki i szkice, w tym{" "}
+            {state.sessions.length} obecnych sesji. Stan sprzed importu
+            zachowamy lokalnie.
           </p>
           <button
             className="danger"
@@ -81,26 +83,33 @@ export function BackupControls() {
         </div>
       )}
       {message && <p role="status">{message}</p>}
-      <button
-        className="secondary"
-        disabled={busy}
-        onClick={async () => {
-          try {
-            const backup = await repository.loadRecovery();
-            if (backup) {
-              downloadBackup(
-                serializeBackup(backup),
-                "jedna-kula-przed-importem.json",
-              );
-              setMessage("Pobrano stan sprzed ostatniego importu.");
-            } else setMessage("Nie było jeszcze importu na tym urządzeniu.");
-          } catch {
-            setError("Nie udało się odczytać stanu sprzed importu.");
-          }
-        }}
-      >
-        Pobierz stan sprzed importu
-      </button>
+      <details open={message ? true : undefined}>
+        <summary>Starsze kopie i odzyskiwanie danych</summary>
+        <p>
+          Obsługujemy kopie wersji 2–6 i wcześniejsze eksporty Jednej Kuli.
+          Sprawdzamy cały plik przed przywróceniem.
+        </p>
+        <button
+          className="secondary"
+          disabled={busy}
+          onClick={async () => {
+            try {
+              const backup = await repository.loadRecovery();
+              if (backup) {
+                downloadBackup(
+                  serializeBackup(backup),
+                  "jedna-kula-przed-importem.json",
+                );
+                setMessage("Pobrano stan sprzed ostatniego importu.");
+              } else setMessage("Nie było jeszcze importu na tym urządzeniu.");
+            } catch {
+              setError("Nie udało się odczytać stanu sprzed importu.");
+            }
+          }}
+        >
+          Pobierz stan sprzed importu
+        </button>
+      </details>
     </section>
   );
 }

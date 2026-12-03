@@ -1,3 +1,6 @@
+import { AccuracyGoalDetails } from "../development/AccuracyGoalDetails";
+import { goalProgress } from "../development/model";
+import { usesSimpleTrainingPresentation } from "../product/presentation";
 import { boundaryDistance, successfulAttempt } from "../../domain";
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -6,6 +9,7 @@ import { useApp } from "../../app-context";
 import { seriesLengths, type SeriesLength } from "./selection";
 import {
   createRecommendedSession,
+  normalizeConditionKey,
   generateTraining,
   modeNames,
   preferredTrainingFocus,
@@ -42,81 +46,99 @@ export function Weaknesses() {
           </Link>
         </div>
       )}
-      {entries.map((r, i) => (
-        <section className="card" key={r.key}>
-          <p className="eyebrow">PRIORYTET {i + 1}</p>
-          <h2>
-            {modeNames[r.mode]} {r.distance} m · {r.rate}%
-          </h2>
-          <p>
-            {r.count} prób · {r.sessions.length} sesji ·{" "}
-            {r.session.kind === "test" ? "testy kontrolne" : "treningi"} ·{" "}
-            {r.session.difficulty}
-          </p>
-          <p>
-            {r.trend
-              ? `${r.trend.label}: ${r.trend.previous}% → ${r.trend.recent}% (${r.trend.delta > 0 ? "+" : ""}${r.trend.delta} pp)`
-              : "Na trend potrzebujemy 10 porównywalnych sesji."}
-          </p>
-          {r.direction && (
+      {entries.map((r, i) => {
+        const goals = usesSimpleTrainingPresentation(r.session)
+          ? (state.coaching?.goals ?? []).filter(
+              (goal) =>
+                goal.kind === "accuracy" &&
+                normalizeConditionKey(goal.conditionKey ?? "") === r.key,
+            )
+          : [];
+        const goal =
+          [...goals].reverse().find((g) => !goalProgress(state, g).complete) ??
+          goals.at(-1);
+        return (
+          <section className="card" key={r.key}>
+            <p className="eyebrow">PRIORYTET {i + 1}</p>
+            <h2>
+              {modeNames[r.mode]} {r.distance} m · {r.rate}%
+            </h2>
             <p>
-              {r.direction.rate}% oznaczonych pudeł:{" "}
-              {
-                {
-                  short: "za krótko",
-                  long: "za długo",
-                  left: "w lewo",
-                  right: "w prawo",
-                }[r.direction.id]
-              }{" "}
-              ({r.direction.count} pudeł z kierunkiem).
+              {r.count} prób · {r.sessions.length} sesji ·{" "}
+              {r.session.kind === "test" ? "testy kontrolne" : "treningi"} ·{" "}
+              {r.session.difficulty}
             </p>
-          )}
-          {r.landingDirection && (
             <p>
-              Pierwsze lądowanie: {r.landingDirection.rate}% oznaczonych
-              nietrafionych lądowań{" "}
-              {
-                {
-                  short: "za krótko",
-                  long: "za długo",
-                  left: "w lewo",
-                  right: "w prawo",
-                }[r.landingDirection.id]
-              }{" "}
-              ({r.landingDirection.count} prób). W kolejnej serii wybierz jeden
-              stały punkt pierwszego kontaktu.
+              {r.trend
+                ? `${r.trend.label}: ${r.trend.previous}% → ${r.trend.recent}% (${r.trend.delta > 0 ? "+" : ""}${r.trend.delta} pp)`
+                : "Na trend potrzebujemy 10 porównywalnych sesji."}
             </p>
-          )}
-          <button
-            className="button"
-            disabled={busy || !!state.draft}
-            onClick={async () => {
-              const session = {
-                ...createRecommendedSession(state),
-                drillId:
-                  r.mode === "shoot"
-                    ? "shoot-basic"
-                    : r.mode === "lob"
-                      ? "lob"
-                      : "point-basic",
-                difficulty: r.session.difficulty,
-                targetSize: r.session.targetSize,
-                boundary:
-                  r.mode === "boundary" ? boundaryDistance : r.session.boundary,
-                plan: Array.from({ length: 20 }, () => ({
-                  mode: r.mode,
-                  distance: r.distance,
-                })),
-              };
-              if (await save({ ...state, draft: session }))
-                navigate("/session");
-            }}
-          >
-            Trenuj ten element
-          </button>
-        </section>
-      ))}
+            {r.direction && (
+              <p>
+                {r.direction.rate}% oznaczonych pudeł:{" "}
+                {
+                  {
+                    short: "za krótko",
+                    long: "za długo",
+                    left: "w lewo",
+                    right: "w prawo",
+                  }[r.direction.id]
+                }{" "}
+                ({r.direction.count} pudeł z kierunkiem).
+              </p>
+            )}
+            {r.landingDirection && (
+              <p>
+                Pierwsze lądowanie: {r.landingDirection.rate}% oznaczonych
+                nietrafionych lądowań{" "}
+                {
+                  {
+                    short: "za krótko",
+                    long: "za długo",
+                    left: "w lewo",
+                    right: "w prawo",
+                  }[r.landingDirection.id]
+                }{" "}
+                ({r.landingDirection.count} prób). W kolejnej serii wybierz
+                jeden stały punkt pierwszego kontaktu.
+              </p>
+            )}
+            {goal ? (
+              <AccuracyGoalDetails goal={goal} nested />
+            ) : (
+              <button
+                className="button"
+                disabled={busy || !!state.draft}
+                onClick={async () => {
+                  const session = {
+                    ...createRecommendedSession(state),
+                    drillId:
+                      r.mode === "shoot"
+                        ? "shoot-basic"
+                        : r.mode === "lob"
+                          ? "lob"
+                          : "point-basic",
+                    difficulty: r.session.difficulty,
+                    targetSize: r.session.targetSize,
+                    boundary:
+                      r.mode === "boundary"
+                        ? boundaryDistance
+                        : r.session.boundary,
+                    plan: Array.from({ length: 20 }, () => ({
+                      mode: r.mode,
+                      distance: r.distance,
+                    })),
+                  };
+                  if (await save({ ...state, draft: session }))
+                    navigate("/session");
+                }}
+              >
+                Trenuj ten element
+              </button>
+            )}
+          </section>
+        );
+      })}
       {state.draft && (
         <Link className="button" to="/session">
           Wznów otwartą sesję

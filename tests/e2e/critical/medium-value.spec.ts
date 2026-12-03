@@ -85,6 +85,9 @@ test.describe("medium-value corrections", { tag: "@showcase" }, () => {
       ...emptyState,
       player: { ...shooter, audience: "junior" },
     });
+    await expect(
+      page.getByRole("region", { name: "Czy robię postęp?", exact: true }),
+    ).toContainText("Rekomendacje w tym profilu obejmują 6–7 m.");
     await page.getByLabel("Odległość", { exact: true }).selectOption("9");
     await expect(
       page.getByText(/^Ten dystans zapiszesz w historii/),

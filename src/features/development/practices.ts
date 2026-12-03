@@ -317,12 +317,13 @@ export function startPractice(
   id: string,
   minutes: 2 | 5 | 10,
   audience: "junior" | "adult",
-  before = 3,
+  before?: number,
 ): State {
   const module = practiceModules.find((m) => m.id === id);
   if (!module) throw new Error("Nieznany moduł.");
   if (
     module.kind === "mental" &&
+    before !== undefined &&
     (!Number.isInteger(before) || before < 1 || before > 5)
   )
     throw new Error("Napięcie musi być liczbą od 1 do 5.");
@@ -345,7 +346,9 @@ export function startPractice(
         minutes,
         startedAt: new Date().toISOString(),
         step: 0,
-        ...(module.kind === "mental" ? { checkin: { before } } : {}),
+        ...(module.kind === "mental" && before !== undefined
+          ? { checkin: { before } }
+          : {}),
       },
     },
   };
@@ -359,6 +362,7 @@ export function advancePractice(state: State, after?: number): State {
   if (
     last &&
     draft.kind === "mental" &&
+    after !== undefined &&
     (!Number.isInteger(after) || after! < 1 || after! > 5)
   )
     throw new Error("Wybierz napięcie 1–5.");
@@ -368,8 +372,8 @@ export function advancePractice(state: State, after?: number): State {
     ...(last
       ? {
           completedAt: new Date().toISOString(),
-          ...(draft.kind === "mental"
-            ? { checkin: { before: draft.checkin!.before, after } }
+          ...(draft.kind === "mental" && after !== undefined
+            ? { checkin: { ...draft.checkin, after } }
             : {}),
         }
       : {}),

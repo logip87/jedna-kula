@@ -9,7 +9,6 @@ import {
   enableMeasurement,
   measurementChoiceMade,
   measurementEnabled,
-  productCounters,
   recordEvent,
   trackEvent,
 } from "./analytics";
@@ -23,10 +22,23 @@ export function AnalyticsConsent() {
         poprawiać jej działanie. Nie zbieramy wyników treningowych ani danych
         osobowych.
       </p>
-      <button className="secondary" onClick={() => { enableMeasurement(true); trackEvent("app_open"); setVisible(false); }}>
+      <button
+        className="secondary"
+        onClick={() => {
+          enableMeasurement(true);
+          trackEvent("app_open");
+          setVisible(false);
+        }}
+      >
         Pomóż anonimowo
       </button>
-      <button className="text-link" onClick={() => { enableMeasurement(false); setVisible(false); }}>
+      <button
+        className="text-link"
+        onClick={() => {
+          enableMeasurement(false);
+          setVisible(false);
+        }}
+      >
         Nie teraz
       </button>
     </section>
@@ -134,9 +146,7 @@ function PracticeSummary({ session }: { session: Session }) {
   );
 }
 export function MeasurementSettings() {
-  const [enabled, setEnabled] = useState(measurementEnabled),
-    [show, setShow] = useState(false);
-  const counts = productCounters();
+  const [enabled, setEnabled] = useState(measurementEnabled);
   return (
     <section className="card config">
       <h2>Anonimowy pomiar użycia w becie</h2>
@@ -162,14 +172,6 @@ export function MeasurementSettings() {
         Wyłączenie usuwa lokalną kolejkę i liczniki. Nie są częścią kopii
         treningów.
       </p>
-      <button className="secondary" onClick={() => setShow(!show)}>
-        Pokaż lokalne liczniki
-      </button>
-      {show && (
-        <pre className="product-counters">
-          {JSON.stringify(counts, null, 2)}
-        </pre>
-      )}
       <Link className="secondary" to="/">
         Wróć do treningu
       </Link>

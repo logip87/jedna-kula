@@ -1,3 +1,4 @@
+import { AccuracyGoalDetails } from "./AccuracyGoalDetails";
 import { MentalFilters } from "../mental/Filters";
 import { mentalCueText } from "../mental/cue";
 import {
@@ -20,14 +21,13 @@ import {
 import { useApp } from "../../app-context";
 import { localDay } from "../../domain";
 import { drills } from "../../data";
-import { changeWeeklyGoal, modeNames, weeklyProgress } from "../coaching/model";
+import { changeWeeklyGoal, weeklyProgress } from "../coaching/model";
 import {
   audience,
   chooseChallenge,
   competitionTraining,
   createMastery,
   createMicroGoal,
-  createGoalSession,
   createRoutineGoal,
   daysUntilCompetition,
   exerciseProgress,
@@ -298,7 +298,6 @@ export function Week() {
 export function Goals() {
   const { state, save, busy } = useApp();
   const goals = state.coaching?.goals ?? [];
-  const navigate = useNavigate();
   const canAdd = createMicroGoal(state) !== state;
   return (
     <div className="coach-page">
@@ -330,56 +329,34 @@ export function Goals() {
         </button>
       </section>
       {goals.map((g) => {
+        if (g.kind === "accuracy")
+          return (
+            <section className="card" key={g.id}>
+              <AccuracyGoalDetails goal={g} />
+            </section>
+          );
         const p = goalProgress(state, g);
         return (
           <section className="card" key={g.id}>
-            <h2>
-              {g.kind === "routine"
-                ? "3 pełne sesje z rutyną"
-                : `${modeNames[g.mode!]} ${g.distance} m: ${g.baseline}% → ${g.target}%`}
-            </h2>
+            <h2>3 pełne sesje z rutyną</h2>
             <p>
               {p.complete
                 ? "Cel osiągnięty"
                 : p.ready
-                  ? `${p.value}${g.kind === "accuracy" ? "%" : ""} / ${g.target}${g.kind === "accuracy" ? "%" : ""}`
+                  ? `${p.value} / ${g.target}`
                   : `Zbieramy dane: ${p.samples} prób. Potrzeba 20 prób z 2 pełnych sesji po utworzeniu celu.`}
             </p>
             <progress
-              aria-label={`Postęp celu ${g.kind === "routine" ? "rutyna" : `${modeNames[g.mode!]} ${g.distance} m`}`}
+              aria-label="Postęp celu rutyna"
               value={p.ready ? Math.min(p.value, g.target) : 0}
               max={g.target}
             />
-            {g.kind === "accuracy" && (
-              <p className="muted">
-                Liczą się nowe sesje w tych samych warunkach, w ćwiczeniu{" "}
-                {drills.find((d) => d.id === g.drillId)?.name}.
-              </p>
-            )}
-            {g.kind === "accuracy" && createGoalSession(state, g) ? (
-              <button
-                className="secondary"
-                disabled={busy}
-                onClick={async () => {
-                  if (state.draft) {
-                    navigate("/session");
-                    return;
-                  }
-                  const session = createGoalSession(state, g)!;
-                  if (await save({ ...state, draft: session }))
-                    navigate("/session");
-                }}
-              >
-                Trenuj ten cel w tych samych warunkach
-              </button>
-            ) : (
-              <Link
-                className="secondary"
-                to={g.drillId ? `/training/${g.drillId}` : "/coach/generator"}
-              >
-                Trenuj ten cel
-              </Link>
-            )}
+            <Link
+              className="secondary"
+              to={g.drillId ? `/training/${g.drillId}` : "/coach/generator"}
+            >
+              Trenuj ten cel
+            </Link>
           </section>
         );
       })}
@@ -471,7 +448,7 @@ export function PracticeLibrary({ kind }: { kind: "mental" | "physical" }) {
     audience(state) === "junior" ? "junior" : "adult",
   );
   const [minutes, setMinutes] = useState<5 | 10>(5);
-  const [before, setBefore] = useState(3);
+  const [before, setBefore] = useState<number | "">("");
   const [competency, setCompetency] = useState<MentalCompetency | "all">("all");
   const [mentalLevel, setMentalLevel] = useState<MentalLevel | "all">("all");
   const [search] = useSearchParams();
@@ -587,7 +564,7 @@ export function PracticeLibrary({ kind }: { kind: "mental" | "physical" }) {
           Ostatni moduł zapisany:{" "}
           {practiceModules.find((m) => m.id === last.moduleId)?.title}
           {last.checkin
-            ? ` · stres ${last.checkin.before} → ${last.checkin.after}/5`
+            ? ` · stres przed: ${last.checkin.before === undefined ? "brak odpowiedzi" : `${last.checkin.before}/5`}, po: ${last.checkin.after === undefined ? "brak odpowiedzi" : `${last.checkin.after}/5`}`
             : ""}
           .
         </p>
@@ -673,8 +650,11 @@ export function PracticeLibrary({ kind }: { kind: "mental" | "physical" }) {
             Jak duży stres czujesz przed ćwiczeniem?
             <select
               value={before}
-              onChange={(e) => setBefore(Number(e.target.value))}
+              onChange={(e) =>
+                setBefore(e.target.value === "" ? "" : Number(e.target.value))
+              }
             >
+              <option value="">Bez odpowiedzi</option>
               {stressLevels.map((label, index) => (
                 <option key={index + 1} value={index + 1}>
                   {index + 1} — {label}
@@ -746,7 +726,7 @@ export function PracticeLibrary({ kind }: { kind: "mental" | "physical" }) {
                         m.id,
                         kind === "mental" ? 2 : minutes,
                         variant,
-                        before,
+                        before === "" ? undefined : before,
                       ),
                     )
                   )
@@ -783,7 +763,7 @@ export function PracticeLibrary({ kind }: { kind: "mental" | "physical" }) {
 export function PracticeActive() {
   const { state, save, busy } = useApp();
   const navigate = useNavigate();
-  const [after, setAfter] = useState(3);
+  const [after, setAfter] = useState<number | "">("");
   const [confirm, setConfirm] = useState(false);
   const draft = state.coaching?.practiceDraft;
   if (!draft)
@@ -844,8 +824,11 @@ export function PracticeActive() {
           Jak duży stres czujesz po ćwiczeniu?
           <select
             value={after}
-            onChange={(e) => setAfter(Number(e.target.value))}
+            onChange={(e) =>
+              setAfter(e.target.value === "" ? "" : Number(e.target.value))
+            }
           >
+            <option value="">Bez odpowiedzi</option>
             {stressLevels.map((label, index) => (
               <option key={index + 1} value={index + 1}>
                 {index + 1} — {label}
@@ -862,7 +845,9 @@ export function PracticeActive() {
             await save(
               advancePractice(
                 state,
-                last && draft.kind === "mental" ? after : undefined,
+                last && draft.kind === "mental" && after !== ""
+                  ? after
+                  : undefined,
               ),
             )
           ) {

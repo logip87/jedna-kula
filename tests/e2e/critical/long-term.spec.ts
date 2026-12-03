@@ -33,11 +33,12 @@ test.describe("long-term training improvements", { tag: "@showcase" }, () => {
   }, testInfo) => {
     await seed(page, decliningShooter());
     await expect(
-      page
-        .getByRole("region", { name: "Aktualna forma", exact: true })
-        .locator(".current-form-rate"),
-    ).toHaveText("25%");
-    await page.goto("/progress");
+      page.getByRole("region", { name: "Aktualna forma", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("region", { name: "Czy robię postęp?", exact: true }),
+    ).toContainText("Strzał 8 m: 85% → 25% (-60 pp).");
+    await page.getByRole("link", { name: "Mój postęp →", exact: true }).click();
     const form = page.getByRole("region", {
       name: "Aktualna forma",
       exact: true,

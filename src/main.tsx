@@ -91,18 +91,33 @@ function App() {
   const route = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    const event = route.pathname === "/" ? "today_view"
-      : route.pathname === "/training" ? "training_picker_view"
-      : route.pathname === "/summary" ? "summary_view"
-      : route.pathname === "/coach/weaknesses" ? "weakness_view"
-      : route.pathname === "/coach/week" ? "weekly_challenge_view"
-      : route.pathname === "/adventure" ? "adventure_view"
-      : route.pathname.startsWith("/adventure/tactics") ? "tactics_view"
-      : route.pathname.startsWith("/lessons") || route.pathname.startsWith("/coach/practice/mental") ? "mental_view"
-      : route.pathname.startsWith("/coach/practice/physical") ? "physical_view"
-      : route.pathname.startsWith("/rules") ? "rules_view"
-      : route.pathname.startsWith("/history") ? "history_view"
-      : route.pathname === "/feedback" ? "feedback_open" : null;
+    const event =
+      route.pathname === "/"
+        ? "today_view"
+        : route.pathname === "/training"
+          ? "training_picker_view"
+          : route.pathname === "/summary"
+            ? "summary_view"
+            : route.pathname === "/coach/weaknesses"
+              ? "weakness_view"
+              : route.pathname === "/coach/week"
+                ? "weekly_challenge_view"
+                : route.pathname === "/adventure"
+                  ? "adventure_view"
+                  : route.pathname.startsWith("/adventure/tactics")
+                    ? "tactics_view"
+                    : route.pathname.startsWith("/lessons") ||
+                        route.pathname.startsWith("/coach/practice/mental")
+                      ? "mental_view"
+                      : route.pathname.startsWith("/coach/practice/physical")
+                        ? "physical_view"
+                        : route.pathname.startsWith("/rules")
+                          ? "rules_view"
+                          : route.pathname.startsWith("/history")
+                            ? "history_view"
+                            : route.pathname === "/feedback"
+                              ? "feedback_open"
+                              : null;
     if (event) trackEvent(event);
   }, [route.pathname]);
   const [state, setState] = useState<State | null>(null);
@@ -221,11 +236,6 @@ function App() {
             ))}
           </nav>
           <div className="sidebar-bottom">
-            <p>
-              Nie musisz być idealny.
-              <br />
-              <b>Wystarczy kolejna kula.</b>
-            </p>
             <div className="local-indicator">
               <span /> Twoje dane są na urządzeniu
             </div>
@@ -237,7 +247,6 @@ function App() {
               <CircleDot size={23} />
               <b>jedna kula</b>
             </Link>
-            <span className="desktop-label">OD GRANIA DO TRENOWANIA.</span>
             <div className="header-actions">
               {offline && (
                 <span className="offline">
@@ -352,7 +361,6 @@ function App() {
             <ProfilePrompt key={`profile-${route.pathname}`} />
           </main>
           <footer className="desktop-footer">
-            Plan. Oddech. Wykonanie. Reset.{" "}
             <span>Jedna kula · lokalnie, bez konta</span>
           </footer>
         </div>

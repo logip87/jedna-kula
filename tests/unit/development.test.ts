@@ -581,3 +581,36 @@ describe("lob mastery evidence", () => {
     expect(earned.awards?.some((x) => x.id === "mastery:lob")).toBe(true);
   });
 });
+
+describe("optional mental check-in", () => {
+  for (const before of [undefined, 4]) {
+    for (const after of [undefined, 2]) {
+      it(`preserves explicit values before=${before}, after=${after} through completion and backup`, () => {
+        let state = startPractice(
+          emptyState,
+          "mental-routine",
+          2,
+          "adult",
+          before,
+        );
+        while (state.coaching?.practiceDraft)
+          state = advancePractice(state, after);
+        const checkin = state.coaching!.practiceHistory![0].checkin;
+        expect(checkin?.before).toBe(before);
+        expect(checkin?.after).toBe(after);
+        if (before === undefined && after === undefined)
+          expect(checkin).toBeUndefined();
+        expect(parseBackup(serializeBackup(state))).toEqual(state);
+      });
+    }
+  }
+  it("still rejects invalid explicit stress ratings", () => {
+    expect(() =>
+      startPractice(emptyState, "mental-routine", 2, "adult", 0),
+    ).toThrow();
+    let state = startPractice(emptyState, "mental-routine", 2, "adult");
+    const count = practiceSteps(state.coaching!.practiceDraft!).length;
+    for (let i = 0; i < count - 1; i++) state = advancePractice(state);
+    expect(() => advancePractice(state, 6)).toThrow();
+  });
+});

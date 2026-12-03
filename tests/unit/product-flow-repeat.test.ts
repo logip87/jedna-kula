@@ -1,9 +1,11 @@
+import { selfChallenge } from "../../src/features/coaching/model";
 import { describe, expect, it } from "vitest";
 import { emptyState, type Session } from "../../src/domain";
 import { completedSession } from "../support/data";
 import {
   lastRepeatableTraining,
   repeatLastTraining,
+  repeatTraining,
 } from "../../src/features/coaching/repeat";
 import {
   parseBackup,
@@ -168,4 +170,20 @@ describe("repeat the last training", () => {
     expect(repeated.timedPhase).toBe(0);
     expect(repeated.phaseStartedAt).toBe(now.toISOString());
   });
+});
+
+it("recreates selected history conditions for repeat and comparison without sharing the old plan", () => {
+  const source = completedSession();
+  const data = { ...emptyState, sessions: [source] };
+  const repeat = repeatTraining(data, source)!;
+  const compare = selfChallenge(data, source.id)!;
+  expect(repeat.plan).toEqual(source.plan);
+  expect(compare.plan).toEqual(source.plan);
+  expect(repeat.plan).not.toBe(source.plan);
+  expect(compare.plan).not.toBe(source.plan);
+  expect(compare.coach?.referenceSessionId).toBe(source.id);
+  const partial = { ...source, results: source.results.slice(0, -1) };
+  expect(repeatTraining(data, partial)).toBeNull();
+  expect(selfChallenge({ ...data, sessions: [partial] }, source.id)).toBeNull();
+  expect(repeatTraining({ ...data, draft: repeat }, source)).toBe(repeat);
 });

@@ -228,7 +228,10 @@ const practice = object({
   completedAt: optional(date),
   step: number(0, 30, true),
   checkin: optional(
-    object({ before: number(1, 5, true), after: optional(number(1, 5, true)) }),
+    object({
+      before: optional(number(1, 5, true)),
+      after: optional(number(1, 5, true)),
+    }),
   ),
 });
 const goal = object({
@@ -661,9 +664,7 @@ export function parseBackup(raw: string): State {
       (p.kind !== "mental" && p.cueLessonId !== undefined) ||
       (p.kind === "mental" ? p.minutes !== 2 : p.minutes === 2) ||
       p.step > steps.length ||
-      (p.completedAt ? p.step !== steps.length : p.step >= steps.length) ||
-      (p.kind === "mental" &&
-        (!p.checkin || (p.completedAt && p.checkin.after === undefined)))
+      (p.completedAt ? p.step !== steps.length : p.step >= steps.length)
     )
       fail("moduł praktyczny");
   }

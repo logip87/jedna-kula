@@ -45,7 +45,7 @@ export interface TrainingGoal {
   boundary?: number;
 }
 export interface MentalCheckin {
-  before: number;
+  before?: number;
   after?: number;
 }
 export interface PracticeSession {

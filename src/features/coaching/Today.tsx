@@ -1,11 +1,10 @@
-import { CurrentForm } from "../product/CurrentForm";
 import { TestReminders } from "./TestReminders";
 import { TrainingPicker } from "./TrainingPicker";
 import { goalStep, trainingGoals } from "../profile/intent";
 import { lastRepeatableTraining, repeatLastTraining } from "./repeat";
 import { RoutineGuide } from "../mental/RoutineGuide";
 import {
-  dashboardEvidence,
+  historySessions,
   dailyTraining,
   mentalRecommendation,
   progressEvidence,
@@ -21,9 +20,8 @@ import { type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { useApp } from "../../app-context";
-import { successfulAttempt } from "../../domain";
 import { drills } from "../../data";
-import { modeNames, recommendation, weeklyProgress } from "./model";
+import { recommendation, weeklyProgress } from "./model";
 import { practiceModules, practiceSteps } from "../development/practices";
 export function Today({ guide }: { guide?: ReactNode }) {
   const { state, save, busy } = useApp(),
@@ -32,8 +30,14 @@ export function Today({ guide }: { guide?: ReactNode }) {
     competition = competitionTraining(state),
     week = weeklyProgress(state),
     mental = mentalRecommendation(state),
-    dashboard = dashboardEvidence(state),
     lastTraining = lastRepeatableTraining(state);
+  const lastResult = historySessions(state).find(
+    (session) =>
+      Date.parse(session.completedAt!) <= Date.now() &&
+      session.kind !== "test" &&
+      !session.mastery &&
+      !session.challenge,
+  );
   const returning = trainingReturn(state);
   const alternative = !competition ? trainingAlternative(state) : null;
   const physicalDraft =
@@ -181,9 +185,16 @@ export function Today({ guide }: { guide?: ReactNode }) {
           </Link>
         </details>
       )}
-      <CurrentForm state={state} />
-      <section className="card">
-        <h2>Czy robię postęp?</h2>
+      <section className="card" aria-labelledby="today-progress-title">
+        <h2 id="today-progress-title">Czy robię postęp?</h2>
+        {(state.player?.audience ?? state.adventure?.config?.audience) ===
+          "junior" && (
+          <p className="notice small">
+            Rekomendacje w tym profilu obejmują 6–7 m. Ręczne serie na 8–10 m
+            zostają w historii i średnich całej historii, ale nie wpływają na
+            rekomendacje. Dystans nadal wybierasz sam.
+          </p>
+        )}
         <p>{progressEvidence(state)}</p>
         <p>
           <b>
@@ -196,70 +207,16 @@ export function Today({ guide }: { guide?: ReactNode }) {
           Mój postęp →
         </Link>
       </section>
-      <section
-        className="card dashboard-evidence"
-        aria-label="Wyniki treningowe"
-      >
-        <h2>Ostatni trening</h2>
-        {dashboard.recent.length ? (
-          <>
-            <Link
-              className="text-link"
-              to={`/history/${dashboard.recent[0].id}`}
-            >
-              {drills.find((d) => d.id === dashboard.recent[0].drillId)?.name} ·{" "}
-              {new Date(dashboard.recent[0].completedAt!).toLocaleDateString(
-                "pl-PL",
-              )}
-            </Link>
-            <h3>Ostatnie wyniki</h3>
-            <ul>
-              {dashboard.recent.map((s) => (
-                <li key={s.id}>
-                  <Link to={`/history/${s.id}`}>
-                    {drills.find((d) => d.id === s.drillId)?.name}
-                  </Link>{" "}
-                  ·{" "}
-                  {s.results.length
-                    ? Math.round(
-                        (s.results.filter(successfulAttempt).length /
-                          s.results.length) *
-                          100,
-                      )
-                    : 0}
-                  % skuteczności · {s.results.length} prób
-                </li>
-              ))}
-            </ul>
-          </>
+      <section className="card" aria-labelledby="today-last-training-title">
+        <h2 id="today-last-training-title">Ostatni trening</h2>
+        {lastResult ? (
+          <Link className="text-link" to={`/history/${lastResult.id}`}>
+            {drills.find((d) => d.id === lastResult.drillId)?.name} ·{" "}
+            {new Date(lastResult.completedAt!).toLocaleDateString("pl-PL")}
+          </Link>
         ) : (
           <p>Zapisz trening, aby zobaczyć wyniki.</p>
         )}
-        <details className="rules-notes">
-          <summary>Porównanie obszarów · ostatnie maksymalnie 12 sesji</summary>
-          <h3>
-            {dashboard.areaCount > 1
-              ? "Mocniejszy obszar"
-              : "Twój punkt odniesienia"}
-          </h3>
-          <p>
-            {dashboard.strongest
-              ? `${modeNames[dashboard.strongest.mode]} ${dashboard.strongest.distance} m: ${dashboard.strongest.rate}% · ${dashboard.strongest.count} prób`
-              : "Potrzeba 20 prób z dwóch sesji w tych samych warunkach."}
-          </p>
-          <h3>Do poprawy</h3>
-          <p>
-            {dashboard.weakest
-              ? `${modeNames[dashboard.weakest.mode]} ${dashboard.weakest.distance} m: ${dashboard.weakest.rate}% · ${dashboard.weakest.count} prób`
-              : "Po treningu drugiego wariantu porównamy obszary."}
-          </p>
-          <h3>Największy progres</h3>
-          <p>
-            {dashboard.progress
-              ? `${modeNames[dashboard.progress.mode]} ${dashboard.progress.distance} m: +${dashboard.progress.trend!.delta} pp`
-              : "Trend wymaga 5 + 5 porównywalnych sesji; pokażemy tylko rzeczywistą poprawę."}
-          </p>
-        </details>
       </section>
       <section className="card product-optional">
         <p className="eyebrow">KRÓTKIE ZADANIE · OPCJONALNE</p>

@@ -64,6 +64,9 @@ test("@showcase tactical decision can be made and is retained", async ({
   await page
     .getByRole("button", { name: "Puentuję bliżej", exact: true })
     .click();
+  await expect(
+    page.getByRole("button", { name: "Puentuję bliżej", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await page.reload();
   await expect(
     page.getByRole("button", { name: "Puentuję bliżej", exact: true }),

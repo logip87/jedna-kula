@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight, Compass } from "lucide-react";
-export function BeginnerGuide() {
+export function BeginnerGuide({ expanded = false }: { expanded?: boolean }) {
   return (
-    <details className="beginner-guide">
+    <details className="beginner-guide" open={expanded || undefined}>
       <summary>
         <span className="guide-icon">
           <Compass size={24} />

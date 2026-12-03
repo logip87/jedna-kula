@@ -96,24 +96,64 @@ test.describe("nice-to-have refinements", { tag: "@showcase" }, () => {
     );
   });
 
-  test("a single supported variant is a reference point, two variants still compare strengths", async ({
+  test("empty Today keeps the progress status, beta extras and training start without analysis", async ({
+    page,
+  }) => {
+    await seed(page, structuredClone(emptyState));
+    const progress = page.getByRole("region", {
+      name: "Czy robię postęp?",
+      exact: true,
+    });
+    await expect(progress).toContainText("0 / 2");
+    await expect(
+      progress.getByRole("link", { name: "Mój postęp →", exact: true }),
+    ).toHaveAttribute("href", "/progress");
+    const latest = page.getByRole("region", {
+      name: "Ostatni trening",
+      exact: true,
+    });
+    await expect(latest).toContainText("Zapisz trening, aby zobaczyć wyniki.");
+    await expect(latest.getByRole("link")).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Aktualna forma", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Jedna kula dnia", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Wybierz krótkie zadanie", exact: true }),
+    ).toHaveAttribute("href", "/coach/extras");
+    await expect(
+      page
+        .getByRole("navigation", { name: "Nawigacja główna", exact: true })
+        .getByRole("link"),
+    ).toHaveCount(5);
+    await page
+      .getByRole("button", { name: "ZACZNIJ TRENING", exact: true })
+      .click();
+    await expect(page.getByText("Rzut 1 / 6", { exact: true })).toBeVisible();
+  });
+
+  test("Today keeps one latest record instead of full analysis for one or several trained skills", async ({
     page,
   }) => {
     const state = history(5);
     await seed(page, state);
-    let comparison = page.locator(".dashboard-evidence details");
-    await comparison.locator("summary").click();
+    const latest = page.getByRole("region", {
+      name: "Ostatni trening",
+      exact: true,
+    });
+    await expect(latest.getByRole("link")).toHaveCount(1);
+    await expect(latest.getByRole("link")).toHaveAttribute(
+      "href",
+      "/history/series-100",
+    );
     await expect(
-      comparison.getByRole("heading", {
-        name: "Twój punkt odniesienia",
-        exact: true,
-      }),
-    ).toBeVisible();
+      page.getByRole("heading", { name: "Aktualna forma", exact: true }),
+    ).toHaveCount(0);
+    await expect(page.getByText(/^Porównanie obszarów/)).toHaveCount(0);
     await expect(
-      comparison.getByRole("heading", {
-        name: "Mocniejszy obszar",
-        exact: true,
-      }),
+      page.getByRole("heading", { name: "Ostatnie wyniki", exact: true }),
     ).toHaveCount(0);
     state.sessions.push(
       trainingSeries(201, {
@@ -130,17 +170,21 @@ test.describe("nice-to-have refinements", { tag: "@showcase" }, () => {
       }),
     );
     await seed(page, state);
-    comparison = page.locator(".dashboard-evidence details");
-    await comparison.locator("summary").click();
+    await expect(latest.getByRole("link")).toHaveCount(1);
+    await expect(latest.getByRole("link")).toHaveAttribute(
+      "href",
+      "/history/series-202",
+    );
     await expect(
-      comparison.getByRole("heading", {
-        name: "Mocniejszy obszar",
-        exact: true,
-      }),
+      page.getByRole("heading", { name: "Mocniejszy obszar", exact: true }),
+    ).toHaveCount(0);
+    expect((await readStoredState(page)).sessions).toEqual(state.sessions);
+    await latest.getByRole("link").click();
+    await expect(
+      page.getByText("ZAPISANY TRENING", { exact: true }),
     ).toBeVisible();
-    await expect(comparison).toContainText("Strzał 6 m: 80%");
-    await expect(comparison).toContainText("Puenta 6 m: 30%");
-    // Labels and disclosures never restrict the training picker.
+    await page.goto("/");
+    // The shorter dashboard still leaves manual choices unrestricted.
     await page.getByRole("button", { name: "Puenta", exact: true }).click();
     await page.getByLabel("Odległość", { exact: true }).selectOption("10");
     await page

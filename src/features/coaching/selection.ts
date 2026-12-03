@@ -122,3 +122,13 @@ export function createSelectedTraining(
     score: 0,
   };
 }
+
+// Deliberate rollout boundary: assessment protocols and beta variants keep
+// their own setup, defaults and session construction.
+export function isSharedSeriesDrill(
+  id?: string,
+): id is "point-basic" | "shoot-basic" | "lob" {
+  return ["point-basic", "shoot-basic", "lob"].some(
+    (drillId) => drillId === id,
+  );
+}

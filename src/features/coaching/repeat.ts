@@ -21,12 +21,37 @@ export function lastRepeatableTraining(state: State, now = new Date()) {
     .sort((a, b) => Date.parse(b.completedAt!) - Date.parse(a.completedAt!))[0];
 }
 
+export function repeatedConditions(previous: Session) {
+  return {
+    difficulty: previous.difficulty,
+    targetSize: previous.targetSize,
+    boundary: previous.plan.some((a) => a.mode === "boundary")
+      ? boundaryDistance
+      : previous.boundary,
+    trackDirections: previous.trackDirections,
+    plan: structuredClone(previous.plan),
+  };
+}
+
 export function repeatLastTraining(
   state: State,
   now = new Date(),
 ): Session | null {
   if (state.draft) return state.draft;
   const previous = lastRepeatableTraining(state, now);
+  return previous ? repeatTraining(state, previous, now) : null;
+}
+
+export function repeatTraining(
+  state: State,
+  source: Session,
+  now = new Date(),
+): Session | null {
+  if (state.draft) return state.draft;
+  const previous = lastRepeatableTraining(
+    { ...state, sessions: [source] },
+    now,
+  );
   if (!previous) return null;
   const drill = drills.find((d) => d.id === previous.drillId)!;
   return {
@@ -35,13 +60,7 @@ export function repeatLastTraining(
     kind: "training",
     coach: { source: "manual", oneChance: previous.coach?.oneChance },
     startedAt: now.toISOString(),
-    difficulty: previous.difficulty,
-    targetSize: previous.targetSize,
-    boundary: previous.plan.some((a) => a.mode === "boundary")
-      ? boundaryDistance
-      : previous.boundary,
-    trackDirections: previous.trackDirections,
-    plan: structuredClone(previous.plan),
+    ...repeatedConditions(previous),
     results: [],
     score: 0,
     ...(previous.trainingPlan
