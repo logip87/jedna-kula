@@ -1564,7 +1564,7 @@ function Result({
     <section className="config summary-actions" aria-label="Zapis serii">
       <p>
         {session.results.length === session.plan.length || d.timed
-          ? "Seria ukończona. Zapisz wynik, aby zakończyć trening i dodać go do historii."
+          ? "Seria ukończona. Zapisz wynik w historii."
           : "To niepełna seria. Możesz wrócić do rzutów lub zapisać dotychczasowe próby w historii."}
       </p>
       <button className="button" disabled={busy} onClick={() => void finish()}>
