@@ -4865,6 +4865,6 @@ summary {
 
 @media (max-width: 700px) {
   /* Leave room for platform font differences without shrinking throw targets. */
-  .active-training .cue { min-height: 56px; margin: 8px 0; padding: 8px 12px; }
+  .active-training .cue { min-height: 72px; margin: 8px 0; padding: 8px 12px; }
   .throw-controls .scoring-meaning { margin: 6px 0 8px; line-height: 1.4; }
 }
