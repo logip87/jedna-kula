@@ -389,16 +389,29 @@ function starterRecommendations(
     preferredStarterMode(state) === "shoot"
       ? ["shoot-basic", "point-basic", "lob"]
       : ["point-basic", "shoot-basic", "lob"];
-  const reason = hasCompletedTraining(state, now)
-    ? "Mamy jeszcze za mało danych, żeby ocenić ten wariant."
-    : "Dobry trening na początek.";
   return ids.map((drillId, index) => {
     const drill = drills.find((d) => d.id === drillId)!;
     return {
       drillId,
       mode: drill.mode,
       distance: 6,
-      reason,
+      reason: hasCompletedTraining(state, now)
+        ? state.sessions.some(
+            (s) =>
+              s.drillId === drillId &&
+              s.completedAt &&
+              Date.parse(s.completedAt) <= now.getTime() &&
+              s.kind !== "test" &&
+              s.plan.length > 0 &&
+              s.results.length === s.plan.length,
+          )
+          ? "Powtórz znany wariant w tych samych warunkach."
+          : {
+              point: "Prosta seria do ćwiczenia odległości od świnki.",
+              shoot: "Stały cel, żeby ćwiczyć powtarzalność strzału.",
+              lob: "Podstawowa seria do ćwiczenia miejsca lądowania.",
+            }[drill.mode as "point" | "shoot" | "lob"]
+        : "Dobry trening na początek.",
       priority: ids.length - index,
       count: 0,
       rate: null,
@@ -535,7 +548,7 @@ export function recommendation(
       rate: null,
       target: null,
       session: null,
-      reason: `${hasHistory ? `Zbieramy punkt odniesienia. Spróbuj ${firstTask} na 6 m.` : `Zacznij od ${firstTask} na 6 m, aby poznać swoją powtarzalność.${state.player?.trainingGoal === "shoot" ? " To Twój wybrany cel." : ""}`} Do oceny wariantu potrzebujemy 20 prób z co najmniej 2 sesji w tych samych warunkach.`,
+      reason: `${hasHistory ? `Zbieramy punkt odniesienia. Spróbuj ${firstTask} na 6 m.` : `Zacznij od ${firstTask} na 6 m, aby poznać swoją powtarzalność.${state.player?.trainingGoal === "shoot" ? " To Twój wybrany cel." : ""}`} Powtarzaj serię w tych samych warunkach; także krótkie treningi budują punkt odniesienia.`,
     };
   }
   const afterBreak =
@@ -800,7 +813,7 @@ export function generateTraining(
           : title === "Seria z presją" || title === "Jedna próba"
             ? "Jedna próba na ustawienie. Po błędzie jeden oddech i następne zadanie."
             : title === "Krótki test końcowy"
-              ? "Jedna próba bez cofania. To sprawdzian tego planu, osobny od testu kontrolnego."
+              ? "Jedna próba na ustawienie. Możesz poprawić ostatni wpis. To sprawdzian tego planu, osobny od testu kontrolnego."
               : "Ten sam wybrany dystans. Skup się na jakości wykonania i rutynie.";
     for (let i = 0; i < count; i++)
       plan.push({ mode, distance: selection.distance, phase: title });
@@ -1110,7 +1123,7 @@ function generateLongTraining(
   );
   add(
     "Krótki test końcowy",
-    "Sześć rzutów na tym samym dystansie. Jedna próba bez cofania. To sprawdzian tego planu, osobny od standaryzowanego benchmarku 20 rzutów.",
+    "Sześć rzutów na tym samym dystansie. Jedna próba na ustawienie. Możesz poprawić ostatni wpis. To sprawdzian tego planu, osobny od standaryzowanego benchmarku 20 rzutów.",
     "throws",
     6,
     6,

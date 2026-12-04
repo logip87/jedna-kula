@@ -127,7 +127,7 @@ test.describe(
         ...structuredClone(emptyState),
         draft: partial,
       });
-      await expect(page.locator(".summary-hero")).toContainText("1 / 1");
+      await expect(page.locator(".summary-hero")).toContainText("1/1");
       await expect(
         page.getByText(
           "Niepełna seria — nie porównujemy jej z pełnymi wynikami.",

@@ -376,8 +376,8 @@ export function Mastery() {
       <p className="notice">
         Odblokowanie: dwie pełne serie w tych samych warunkach, razem minimum 20
         prób, każda z minimum 60% trafień. Mastery: 8/10. Legendary: 8/10 na
-        losowych dystansach. Jedna próba, bez cofania. W lobie liczy się
-        pierwsze lądowanie.
+        losowych dystansach. Jedna próba na ustawienie. Możesz poprawić ostatni
+        wpis. W lobie liczy się pierwsze lądowanie.
       </p>
       {error && <p role="alert">{error}</p>}
       {masteryDrills.map((id) => {
@@ -862,6 +862,24 @@ export function PracticeActive() {
       >
         {last ? "Zakończ i zapisz moduł" : "Wykonane · następny krok"}
       </button>
+      {draft.step > 0 && (
+        <button
+          className="secondary"
+          disabled={busy}
+          onClick={() =>
+            void save({
+              ...state,
+              coaching: {
+                weeklyGoals: [],
+                ...state.coaching,
+                practiceDraft: { ...draft, step: draft.step - 1 },
+              },
+            })
+          }
+        >
+          Wróć do poprzedniego kroku
+        </button>
+      )}
       <Link className="secondary" to="/">
         Przerwa · wróć do Dzisiaj
       </Link>

@@ -6,22 +6,22 @@ export const trainingChoices = [
   {
     id: "point-basic",
     title: "Puenta",
-    description: "Kontrola długości i bliskość świnki.",
+    description: "Blisko celu.",
   },
   {
     id: "shoot-basic",
     title: "Strzał",
-    description: "Trafienie, usunięcie kuli i carreau.",
+    description: "Wybij kulę.",
   },
   {
     id: "lob",
     title: "Lob",
-    description: "Miejsce lądowania i końcowa pozycja.",
+    description: "Wysoki rzut.",
   },
   {
     id: "boundary",
     title: "Przy linii",
-    description: "Bezpieczny kierunek i kontrola długości.",
+    description: "Przed linią.",
   },
 ] as const;
 export type TrainingChoice = (typeof trainingChoices)[number]["id"];
@@ -49,6 +49,7 @@ export function lastSelectedTraining(
         s.completedAt &&
         Date.parse(s.completedAt) <= now.getTime() &&
         s.kind !== "test" &&
+        !s.missionId &&
         !s.mastery &&
         !s.challenge &&
         !s.trainingPlan &&

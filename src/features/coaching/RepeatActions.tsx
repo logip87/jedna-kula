@@ -7,7 +7,12 @@ import { lastRepeatableTraining, repeatTraining } from "./repeat";
 export function RepeatActions({ session }: { session: Session }) {
   const { state, save, busy } = useApp();
   const navigate = useNavigate();
-  if (!lastRepeatableTraining({ ...state, sessions: [session] })) return null;
+  if (
+    !lastRepeatableTraining({ ...state, sessions: [session] }, undefined, {
+      includeMissions: true,
+    })
+  )
+    return null;
   const comparison = selfChallenge(state, session.id);
   async function start(compare: boolean) {
     if (state.draft) {
@@ -21,8 +26,16 @@ export function RepeatActions({ session }: { session: Session }) {
   }
   return (
     <section className="card">
-      <h2>Wróć do tych warunków</h2>
-      <p>Ten sam plan, dystanse, cel i poziom.</p>
+      <h2>Co dalej? Powtórz w tych samych warunkach</h2>
+      <p>
+        Ten sam plan, dystanse, cel i poziom. Zbierzesz wyniki do porównania.
+      </p>
+      <p>
+        <b>
+          {[...new Set(session.plan.map((a) => a.distance))].join(" / ")} m ·{" "}
+          {session.plan.length} rzutów
+        </b>
+      </p>
       {state.draft ? (
         <Link className="button" to="/session">
           Wznów otwartą sesję

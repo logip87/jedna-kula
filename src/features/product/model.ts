@@ -411,7 +411,7 @@ export function progressEvidence(state: State, now = new Date()) {
         )
         .sort((a, b) => b.count - a.count)[0];
     if (sample)
-      return `Zbieramy punkt odniesienia: ${modeNames[sample.mode]} ${sample.distance} m · ${sample.sessions.length} porównywalnych sesji · ${sample.count}/20 prób. Potrzeba co najmniej 2 pełnych sesji i 20 prób w tych samych warunkach.`;
+      return `Zbieramy punkt odniesienia: ${modeNames[sample.mode]} ${sample.distance} m · ${sample.sessions.length} porównywalnych sesji · ${sample.count} prób. Powtórz serię w tych samych warunkach; każda pełna seria buduje punkt odniesienia.`;
     return "Po pierwszych porównywalnych sesjach pokażemy, co się zmienia.";
   }
   const w = weaknesses(state, now).find(
@@ -425,7 +425,7 @@ export function progressEvidence(state: State, now = new Date()) {
     dateNote +
     (w?.trend
       ? `${modeNames[r.mode]} ${r.distance} m: ${w.trend.previous}% → ${w.trend.recent}% (${w.trend.delta > 0 ? "+" : ""}${w.trend.delta} pp).`
-      : `Punkt odniesienia: ${modeNames[r.mode]} ${r.distance} m · ${r.rate}% z ${r.count} prób · ${w?.sessions.length ?? 0} porównywalnych sesji. Na trend potrzeba 5 + 5 porównywalnych sesji i co najmniej 20 prób w każdej piątce.`)
+      : `Punkt odniesienia: ${modeNames[r.mode]} ${r.distance} m · ${r.rate}% z ${r.count} prób · ${w?.sessions.length ?? 0} porównywalnych sesji. Trend długoterminowy pojawi się po większej liczbie porównywalnych sesji.`)
   );
 }
 

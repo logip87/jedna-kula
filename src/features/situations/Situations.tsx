@@ -132,7 +132,7 @@ export function MatchMode() {
                   key={o.title}
                   className="secondary"
                   aria-pressed={m.choice === i}
-                  disabled={busy || m.choice !== undefined}
+                  disabled={busy}
                   onClick={() => void save(chooseMatch(state, i))}
                 >
                   {o.title}
@@ -278,9 +278,9 @@ export function BossTests() {
         subtitle="Każde 5 ukończonych misji otwiera próbę kończącą rozdział."
       />
       <p className="notice">
-        10 kul, cel 6 trafień. Wynik zapisujesz po pełnej serii; bez cofania.
-        Zaliczenia pozostają zapisane. To dodatkowy sprawdzian — nie blokuje
-        wcześniejszej ścieżki misji.
+        10 kul, cel 6 trafień. Wynik zapisujesz po pełnej serii. Możesz poprawić
+        ostatni wpis. Zaliczenia pozostają zapisane. To dodatkowy sprawdzian —
+        nie blokuje wcześniejszej ścieżki misji.
       </p>
       {state.adventure?.config?.audience !== "junior" && (
         <Link className="button" to="/adventure">

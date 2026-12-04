@@ -172,6 +172,7 @@ const session = object({
   surface: optional(choice(["smooth", "gravel", "rough"])),
   timedPhase: optional(number(0, 3, true)),
   phaseStartedAt: optional(date),
+  phasePausedAt: optional(date),
   trainingPlan: optional(
     object({
       minutes: choice([10, 20, 30, 45, 60]),

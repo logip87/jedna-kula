@@ -3,7 +3,10 @@ export async function beginTraining(page: Page, id = "point-basic") {
   await page.goto(`/training/${id}`);
   await page.getByRole("button", { name: "Zaczynam", exact: true }).click();
   await expect(
-    page.getByText(`Rzut 1 / ${id === "pressure" ? 5 : 6}`, { exact: true }),
+    page.getByText(
+      `Rzut 1 / ${id.startsWith("test-") ? 20 : id === "pressure" ? 5 : 6}`,
+      { exact: true },
+    ),
   ).toBeVisible();
 }
 export async function finishPointing(page: Page) {

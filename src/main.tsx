@@ -1,3 +1,4 @@
+import { InstallProvider, InstallShortcut } from "./InstallHelp";
 import { ScreenBoundary } from "./ScreenBoundary";
 import {
   Start,
@@ -70,7 +71,6 @@ import {
   ChartNoAxesCombined,
   Ellipsis,
   CircleDot,
-  Download,
   WifiOff,
   User,
   Trophy,
@@ -81,16 +81,10 @@ import { repository } from "./storage";
 import { awardDevelopment } from "./features/development/model";
 import "./styles.css";
 import { Context } from "./app-context";
-interface InstallEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{
-    outcome: string;
-  }>;
-}
 function App() {
   const route = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!route.hash) window.scrollTo(0, 0);
     const event =
       route.pathname === "/"
         ? "today_view"
@@ -125,7 +119,6 @@ function App() {
   const lock = useRef(false);
   const [error, setError] = useState("");
   const [offline, setOffline] = useState(!navigator.onLine);
-  const [install, setInstall] = useState<InstallEvent | null>(null);
   const [update, setUpdate] = useState<
     ((reload?: boolean) => Promise<void>) | null
   >(null);
@@ -146,15 +139,8 @@ function App() {
       setOffline(!navigator.onLine);
       if (navigator.onLine) void flushAnalytics();
     };
-    const prompt = (e: Event) => {
-      e.preventDefault();
-      setInstall(e as InstallEvent);
-    };
-    const installed = () => setInstall(null);
     window.addEventListener("online", on);
     window.addEventListener("offline", on);
-    window.addEventListener("beforeinstallprompt", prompt);
-    window.addEventListener("appinstalled", installed);
     const updater: (reload?: boolean) => Promise<void> = registerSW({
       onNeedRefresh: () => {
         if (updater) setUpdate(() => updater!);
@@ -163,8 +149,6 @@ function App() {
     return () => {
       window.removeEventListener("online", on);
       window.removeEventListener("offline", on);
-      window.removeEventListener("beforeinstallprompt", prompt);
-      window.removeEventListener("appinstalled", installed);
     };
   }, []);
   async function save(next: State, restoring = false) {
@@ -210,6 +194,9 @@ function App() {
     ["/more", Ellipsis, "Więcej"],
   ] as const;
   const activeSession = route.pathname === "/session";
+  const afterTrainingScreen =
+    ["/", "/more", "/settings"].includes(route.pathname) ||
+    route.pathname.startsWith("/history");
   return (
     <Context.Provider
       value={{ state, save, restore: (next) => save(next, true), busy }}
@@ -253,18 +240,7 @@ function App() {
                   <WifiOff size={16} /> Offline
                 </span>
               )}
-              {install && (
-                <button
-                  className="install"
-                  onClick={async () => {
-                    await install.prompt();
-                    if ((await install.userChoice).outcome === "accepted")
-                      setInstall(null);
-                  }}
-                >
-                  <Download size={16} /> Zainstaluj aplikację
-                </button>
-              )}
+              {!activeSession && <InstallShortcut />}
               <Link className="avatar" aria-label="Twój profil" to="/profile">
                 {state.player?.name.charAt(0).toUpperCase() || (
                   <User size={19} />
@@ -357,7 +333,9 @@ function App() {
                 </Routes>
               </Suspense>
             </ScreenBoundary>
-            <AnalyticsConsent />
+            {afterTrainingScreen &&
+              !state.draft &&
+              state.sessions.some((s) => s.completedAt) && <AnalyticsConsent />}
             <ProfilePrompt key={`profile-${route.pathname}`} />
           </main>
           <footer className="desktop-footer">
@@ -382,6 +360,8 @@ function App() {
 }
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
-    <App />
+    <InstallProvider>
+      <App />
+    </InstallProvider>
   </BrowserRouter>,
 );

@@ -236,7 +236,7 @@ export function addPrecisionScore(
   return {
     ...round,
     scores: [...round.scores, points],
-    phase: "ready",
+    phase: round.timed ? "ready" : "score",
     shotStartedAt: undefined,
   };
 }

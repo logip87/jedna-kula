@@ -291,10 +291,10 @@ test.describe("long-term training improvements", { tag: "@showcase" }, () => {
     expect(await firstVisit.evaluate(() => window.scrollY)).toBe(0);
     await expect(
       firstVisit.getByRole("region", { name: "Anonimowa analityka beta" }),
-    ).toBeAttached();
+    ).toHaveCount(0);
     await expect(
       firstVisit.getByRole("region", { name: "Uzupełnij profil" }),
-    ).toBeAttached();
+    ).toHaveCount(0);
     const button = await start.boundingBox();
     const nav = await firstVisit
       .getByRole("navigation", { name: "Nawigacja główna" })

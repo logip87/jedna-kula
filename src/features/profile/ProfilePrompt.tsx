@@ -16,6 +16,14 @@ export function ProfilePrompt() {
     const showOnce = () => {
       try {
         if (localStorage.getItem(seenKey)) return;
+        if (
+          state.draft ||
+          !state.sessions.some((s) => s.completedAt) ||
+          !(
+            ["/", "/more"].includes(pathname) || pathname.startsWith("/history")
+          )
+        )
+          return;
         // Persist before showing, even if the player skips the profile.
         localStorage.setItem(seenKey, "1");
         setVisible(!state.player && pathname !== "/profile");
@@ -24,17 +32,17 @@ export function ProfilePrompt() {
       }
     };
     showOnce();
-  }, [state.player, pathname]);
+  }, [state.player, state.draft, state.sessions, pathname]);
 
-  if (!visible || state.player || pathname === "/profile") return null;
+  if (!visible || state.player || state.draft || pathname === "/profile")
+    return null;
   return (
     <section className="onboarding" aria-label="Uzupełnij profil">
       <User size={22} aria-hidden="true" />
       <span>
         <b>Uzupełnij profil</b>
-        Przedstaw się i wybierz grupę (junior lub dorosły) oraz poziom gry — od
-        początkującego po mistrzowski. Możesz też zrobić to później w zakładce
-        „Twój profil”.
+        Dopasuj podpowiedzi do poziomu gry i swojego celu. Profil jest
+        opcjonalny; możesz go uzupełnić później w „Twój profil”.
       </span>
       <div className="profile-prompt-actions">
         <Link

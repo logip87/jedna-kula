@@ -58,7 +58,7 @@ export function AdventureHome() {
     },
     {
       to: "tactics",
-      title: "Co zagrasz?",
+      title: "Taktyka",
       description: "Plansza, kule i decyzja z konsekwencjami.",
       icon: Compass,
     },
@@ -789,8 +789,8 @@ export function Tactics() {
     <div className="adventure-page">
       <AdventureBack />
       <AdventureHeading
-        title="Co zagrasz?"
-        subtitle="Poznaj warianty. Decyzja zależy także od terenu i Twoich umiejętności."
+        title="Taktyka"
+        subtitle="Wybierz zagranie na planszy i poznaj korzyści oraz ryzyko. Decyzja zależy także od terenu i Twoich umiejętności."
       />
       <p className="tactic-intro">
         <b>
@@ -864,8 +864,13 @@ export function Tactics() {
           </Link>
         </>
       )}
-      <Link className="button" to="/coach/match">
-        Rozpocznij trening decyzji
+      <p>
+        Chcesz przećwiczyć analizę w dłuższej serii? W treningu decyzji
+        przejdziesz do 6 sytuacji i sam zapiszesz wynik rozegranych lub
+        symulowanych rozgrywek. Tutaj wybierasz zagranie na pojedynczej planszy.
+      </p>
+      <Link className="secondary" to="/coach/match">
+        Przejdź do serii decyzji na boisku
       </Link>
       <p className="muted small">
         Wykonane scenariusze decyzyjne:{" "}

@@ -1,26 +1,8 @@
 import type { Session } from "../../domain";
 
 export function canUndoLastThrow(session: Session): boolean {
-  const trainingPlan = session.trainingPlan;
-  const blocks = trainingPlan?.blocks;
-  const currentBlock = trainingPlan?.blocks[trainingPlan.index];
-  const lastThrowIndex = session.results.length - 1;
-  const lastThrowBlock = blocks?.find(
-    (block) =>
-      block.kind === "throws" &&
-      lastThrowIndex >= block.start &&
-      lastThrowIndex < block.end,
-  );
-  return (
-    session.results.length > 0 &&
-    !session.completedAt &&
-    session.kind !== "test" &&
-    !session.mastery &&
-    !session.challenge &&
-    !session.coach?.oneChance &&
-    currentBlock?.title !== "Krótki test końcowy" &&
-    lastThrowBlock?.title !== "Krótki test końcowy"
-  );
+  // Correcting a mistyped result does not add another sporting attempt.
+  return session.results.length > 0 && !session.completedAt;
 }
 
 export function undoLastThrow(session: Session): Session {

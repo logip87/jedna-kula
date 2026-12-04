@@ -49,10 +49,6 @@ describe("correcting a draft throw", () => {
   it.each<Partial<Session>>([
     { results: [] },
     { completedAt: "2026-10-12T10:00:00.000Z" },
-    { kind: "test" },
-    { mastery: { tier: "mastery", version: 1 } },
-    { challenge: { kind: "boss", id: "boss-1", version: 1 } },
-    { coach: { source: "self", oneChance: true } },
   ])(
     "preserves a session whose correction is restricted: %j",
     (restriction) => {
@@ -61,6 +57,19 @@ describe("correcting a draft throw", () => {
       expect(undoLastThrow(session)).toBe(session);
     },
   );
+
+  it.each<Partial<Session>>([
+    { kind: "test" },
+    { mastery: { tier: "mastery", version: 1 } },
+    { challenge: { kind: "boss", id: "boss-1", version: 1 } },
+    { coach: { source: "self", oneChance: true } },
+  ])("corrects a typo in a one-attempt protocol: %j", (protocol) => {
+    const session = { ...draft(), ...protocol };
+    const corrected = undoLastThrow(session);
+    expect(corrected.plan).toEqual(session.plan);
+    expect(corrected.results).toHaveLength(session.results.length - 1);
+    expect(corrected.kind).toEqual(session.kind);
+  });
 
   it("returns to the previous generated throw block across a boundary", () => {
     const session = generateTraining(emptyState, 10, "strzał");
@@ -78,24 +87,24 @@ describe("correcting a draft throw", () => {
     expect(next.score).toBe((firstBlock.end - 1) * 5);
   });
 
-  it("keeps the final generated test protected in its block and after completion", () => {
+  it("allows correcting an entry in the final generated test without adding a throw", () => {
     const session = generateTraining(emptyState, 45, "strzał");
     const finalIndex = session.trainingPlan!.blocks.length - 1;
     const current = fill({
       ...session,
       trainingPlan: { ...session.trainingPlan!, index: finalIndex },
     });
-    expect(canUndoLastThrow(current)).toBe(false);
+    expect(canUndoLastThrow(current)).toBe(true);
     expect(
       canUndoLastThrow({
         ...current,
         trainingPlan: { ...current.trainingPlan!, index: 5 },
       }),
-    ).toBe(false);
+    ).toBe(true);
     const beforeTest = fill(
       current,
       current.trainingPlan!.blocks[finalIndex].start,
     );
-    expect(canUndoLastThrow(beforeTest)).toBe(false);
+    expect(canUndoLastThrow(beforeTest)).toBe(true);
   });
 });

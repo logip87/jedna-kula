@@ -1,3 +1,4 @@
+import { usePauseWhenHidden } from "../../usePauseWhenHidden";
 import { ProgressionInfo } from "../product/ProgressionInfo";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -12,6 +13,7 @@ import {
   type PrecisionRound,
 } from "./model";
 import { AdventureBack, AdventureHeading, ShotFigure } from "./ui";
+import { useThrowInput } from "../../useThrowInput";
 const timeLabel = (ms: number) =>
   `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 const figureTitles = [
@@ -23,6 +25,7 @@ const figureTitles = [
 ];
 export function PrecisionTraining() {
   const { state, save, busy } = useApp();
+  const input = useThrowInput();
   const [timed, setTimed] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [confirm, setConfirm] = useState(false);
@@ -31,6 +34,9 @@ export function PrecisionTraining() {
     return () => clearInterval(timer);
   }, []);
   const round = state.adventure?.precisionDraft;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [round?.id]);
   const history = state.adventure?.precisionHistory ?? [];
   const last = history.at(-1);
   const start = async () => {
@@ -44,7 +50,7 @@ export function PrecisionTraining() {
           startedAt: new Date().toISOString(),
           scores: [],
           elapsedMs: 0,
-          phase: "ready",
+          phase: timed ? "ready" : "score",
           timed,
         },
       },
@@ -55,6 +61,19 @@ export function PrecisionTraining() {
       ...state,
       adventure: { ...state.adventure, precisionDraft: value },
     });
+  const aiming = round?.timed && round.phase === "aim" && round.shotStartedAt;
+  usePauseWhenHidden(
+    aiming ? `${round.id}:${round.scores.length}` : undefined,
+    busy,
+    (at) => {
+      if (round)
+        void patch({
+          ...round,
+          elapsedMs: precisionTime(round, at),
+          shotStartedAt: undefined,
+        });
+    },
+  );
   const finish = async (value: PrecisionRound) => {
     if (
       await save({
@@ -63,11 +82,13 @@ export function PrecisionTraining() {
           ...state.adventure,
           precisionDraft: undefined,
           precisionHistory: [
-            ...history,
+            ...history.filter((entry) => entry.id !== value.id),
             {
               ...value,
               shotStartedAt: undefined,
-              completedAt: new Date().toISOString(),
+              completedAt:
+                history.find((entry) => entry.id === value.id)?.completedAt ??
+                new Date().toISOString(),
             },
           ],
         },
@@ -94,8 +115,9 @@ export function PrecisionTraining() {
             <h2>{precisionTotal(last)} / 100 pkt</h2>
             <p>
               {last.scores.length} / 20 strzałów ·{" "}
-              {last.timed ? "z zegarem" : "bez zegara"} · czas przygotowania
-              rzutów {timeLabel(last.elapsedMs)}
+              {last.timed
+                ? `z zegarem · czas przygotowania rzutów ${timeLabel(last.elapsedMs)}`
+                : "bez zegara"}
             </p>
             <p>
               Rekord pełnych serii {last.timed ? "z zegarem" : "bez zegara"}:{" "}
@@ -122,6 +144,26 @@ export function PrecisionTraining() {
                 </div>
               ))}
             </div>
+            {last.scores.length > 0 && (
+              <button
+                className="secondary"
+                disabled={busy || input.cooling}
+                onClick={(event) => {
+                  if (event.detail > 1) return;
+                  void input.record(() =>
+                    patch({
+                      ...last,
+                      completedAt: undefined,
+                      scores: last.scores.slice(0, -1),
+                      phase: "score",
+                      shotStartedAt: undefined,
+                    }),
+                  );
+                }}
+              >
+                <RotateCcw size={18} /> Popraw ostatni wynik
+              </button>
+            )}
           </section>
         )}
         <section className="card">
@@ -180,7 +222,7 @@ export function PrecisionTraining() {
   const elapsed = precisionTime(round, now);
   const expired = round.timed && elapsed >= 15 * 60000;
   return (
-    <div className="adventure-page">
+    <div className="adventure-page field-precision">
       <AdventureBack />
       <AdventureHeading
         eyebrow={`STRZAŁ ${round.scores.length + 1} / 20`}
@@ -195,14 +237,12 @@ export function PrecisionTraining() {
       <div className="precision-shot">
         <ShotFigure figure={shot.figure} />
         <div>
-          <p className="eyebrow">
-            {round.timed ? "POZOSTAŁY CZAS" : "CZAS PRZYGOTOWANIA"}
-          </p>
-          <strong>
-            {timeLabel(
-              round.timed ? Math.max(0, 15 * 60000 - elapsed) : elapsed,
-            )}
-          </strong>
+          {round.timed && (
+            <>
+              <p className="eyebrow">POZOSTAŁY CZAS</p>
+              <strong>{timeLabel(Math.max(0, 15 * 60000 - elapsed))}</strong>
+            </>
+          )}
           <p>
             {shot.figure === 5
               ? "Świnka 20 cm od bliższej krawędzi."
@@ -223,7 +263,7 @@ export function PrecisionTraining() {
             Zapisz serię po czasie
           </button>
         </div>
-      ) : round.phase === "ready" ? (
+      ) : round.timed && round.phase === "ready" ? (
         <button
           className="primary"
           disabled={busy}
@@ -237,11 +277,17 @@ export function PrecisionTraining() {
         >
           Gotowy do strzału
         </button>
-      ) : round.phase === "aim" ? (
+      ) : round.timed && round.phase === "aim" ? (
         <button
           className="primary"
           disabled={busy}
           onClick={() => {
+            if (!round.shotStartedAt) {
+              return patch({
+                ...round,
+                shotStartedAt: new Date().toISOString(),
+              });
+            }
             const elapsed = precisionTime(round);
             return patch({
               ...round,
@@ -251,7 +297,7 @@ export function PrecisionTraining() {
             });
           }}
         >
-          Rzut oddany
+          {round.shotStartedAt ? "Rzut oddany" : "Wznów zegar"}
         </button>
       ) : (
         <>
@@ -263,12 +309,35 @@ export function PrecisionTraining() {
           <div className="precision-scores">
             {precisionScores(shot.figure).map((points) => (
               <button
-                disabled={busy}
+                disabled={busy || input.cooling}
                 key={points}
-                onClick={async () => {
-                  const next = addPrecisionScore(round, points);
-                  if (next.scores.length === 20) await finish(next);
-                  else await patch(next);
+                onClick={(event) => {
+                  if (event.detail > 1) return;
+                  void input.record(async () => {
+                    // Existing untimed drafts may still have the former timer phases.
+                    const saved = history.find(
+                      (entry) => entry.id === round.id,
+                    );
+                    const next = addPrecisionScore(
+                      {
+                        ...round,
+                        phase: "score",
+                        shotStartedAt: undefined,
+                        // Correct an already recorded shot even if a later preparation expired.
+                        elapsedMs: saved
+                          ? Math.min(round.elapsedMs, 900000)
+                          : round.elapsedMs,
+                      },
+                      points,
+                    );
+                    next.elapsedMs = round.elapsedMs;
+                    if (
+                      next.scores.length === 20 ||
+                      next.scores.length === saved?.scores.length
+                    )
+                      await finish(next);
+                    else await patch(next);
+                  });
                 }}
               >
                 <strong>{points}</strong>
@@ -276,35 +345,60 @@ export function PrecisionTraining() {
               </button>
             ))}
           </div>
-          {shot.figure === 5 ? (
-            <p>
-              0: chybienie / nieważny. 3: trafiona świnka w kole. 5: świnka poza
-              kołem.
-            </p>
-          ) : (
-            <p>
-              1: cel pozostaje w kole lub określony kontakt z przeszkodą. 3: cel
-              i rzucana kula poza kołem, bez kontaktu z przeszkodą. 5: cel poza,
-              rzucana kula w kole, bez kontaktu z przeszkodą. Sprawdź wyjątki
-              figur 2–4.
-            </p>
-          )}
+          {round.scores.length > 0 &&
+            (!round.timed || round.phase === "ready") && (
+              <button
+                className="secondary"
+                disabled={busy || input.cooling}
+                onClick={(event) => {
+                  if (event.detail > 1) return;
+                  void input.record(() =>
+                    patch({
+                      ...round,
+                      scores: round.scores.slice(0, -1),
+                      phase: "score",
+                    }),
+                  );
+                }}
+              >
+                <RotateCcw size={18} /> Popraw ostatni wynik
+              </button>
+            )}
+          <details className="rules-notes">
+            <summary>Punktacja i wyjątki</summary>
+            {shot.figure === 5 ? (
+              <p>
+                0: chybienie / nieważny. 3: trafiona świnka w kole. 5: świnka
+                poza kołem.
+              </p>
+            ) : (
+              <p>
+                1: cel pozostaje w kole lub określony kontakt z przeszkodą. 3:
+                cel i rzucana kula poza kołem, bez kontaktu z przeszkodą. 5: cel
+                poza, rzucana kula w kole, bez kontaktu z przeszkodą. Sprawdź
+                wyjątki figur 2–4.
+              </p>
+            )}
+            <Link className="secondary" to="/rules/rule/shoot-points">
+              Sprawdź punktację i wyjątki
+            </Link>
+          </details>
         </>
       )}
-      <Link className="secondary" to="/rules/rule/shoot-points">
-        Sprawdź punktację i wyjątki
-      </Link>
-      {round.scores.length > 0 && round.phase === "ready" && (
+      {round.scores.length > 0 && round.timed && round.phase === "ready" && (
         <button
           className="secondary"
-          disabled={busy}
-          onClick={() =>
-            patch({
-              ...round,
-              scores: round.scores.slice(0, -1),
-              phase: "score",
-            })
-          }
+          disabled={busy || input.cooling}
+          onClick={(event) => {
+            if (event.detail > 1) return;
+            void input.record(() =>
+              patch({
+                ...round,
+                scores: round.scores.slice(0, -1),
+                phase: "score",
+              }),
+            );
+          }}
         >
           <RotateCcw size={18} /> Popraw ostatni wynik
         </button>

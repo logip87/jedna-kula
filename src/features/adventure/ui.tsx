@@ -4,7 +4,7 @@ import { directions, type Direction } from "./model";
 export function AdventureBack() {
   return (
     <Link className="back" to="/adventure">
-      <ChevronLeft size={18} /> Przygoda z pétanque
+      <ChevronLeft size={18} /> Plan treningowy
     </Link>
   );
 }

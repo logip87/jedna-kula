@@ -1,12 +1,18 @@
+import { InstallHelp } from "./InstallHelp";
+import { ScoringMeaning } from "./features/coaching/ScoringMeaning";
+import { usePauseWhenHidden } from "./usePauseWhenHidden";
+import { repeatTraining } from "./features/coaching/repeat";
+import { useThrowInput } from "./useThrowInput";
 import { RepeatActions } from "./features/coaching/RepeatActions";
 import { SeriesFields } from "./features/coaching/SeriesFields";
 import {
   createSelectedTraining,
   isSharedSeriesDrill,
+  trainingSelection,
   type SeriesLength,
 } from "./features/coaching/selection";
 import { usesSimpleTrainingPresentation } from "./features/product/presentation";
-import { BeginnerGuide } from "./BeginnerGuide";
+import { BeginnerGuide, FirstTrainingAction } from "./BeginnerGuide";
 import { ResultInsights } from "./features/coaching/ResultInsights";
 import { IntentFields } from "./features/profile/TrainingIntent";
 import {
@@ -202,6 +208,7 @@ export function Library() {
     (s) => s.completedAt && s.results.length > 0 && s.kind !== "test",
   );
   const primaryRecommendation = recommendations[0];
+  const personalized = recommendations.some((item) => item.personalized);
   const trainingHref = (id: string) => {
     const query = searchParams.toString();
     return `/training/${id}${query ? `?${query}` : ""}`;
@@ -227,8 +234,9 @@ export function Library() {
   return (
     <>
       <Heading eyebrow="WYJDŹ. SPRÓBUJ. POWTÓRZ." title="Wybierz trening">
-        Wybierz jeden element: puentę, strzał lub lądowanie. Zapisz serię i
-        powtórz ją w tych samych warunkach, aby sprawdzić postęp.
+        Biblioteka ćwiczeń na boisko. Na Dzisiaj uruchomisz szybką serię, tutaj
+        wybierzesz także inne warianty. Zapisz serię i powtórz ją w tych samych
+        warunkach, aby sprawdzić postęp.
       </Heading>
       <Link className="secondary" to="/coach/generator">
         Ułóż trening na 10, 20 lub 30 minut
@@ -245,31 +253,45 @@ export function Library() {
           </b>
           <p>
             {hasHistory
-              ? "Zobacz propozycję opartą na Twoich wynikach albo wybierz dowolne ćwiczenie z biblioteki."
+              ? personalized
+                ? "Zobacz propozycję opartą na Twoich wynikach albo wybierz dowolne ćwiczenie z biblioteki."
+                : "Powtórz znany wariant lub wybierz inne podstawowe ćwiczenie."
               : "Sześć spokojnych rzutów na 6 metrów to dobry pierwszy krok."}
           </p>
         </div>
-        <Link
-          className="secondary"
-          onClick={() =>
-            trackEvent("recommendation_click", {
-              module: "training",
-              source: "recommendation",
-            })
-          }
-          to={
-            primaryRecommendation
-              ? trainingHref(primaryRecommendation.drillId)
-              : "/training/point-basic?level=easy"
-          }
-        >
-          {hasHistory
-            ? primaryRecommendation?.personalized
-              ? "Trenuj słabość"
-              : "Wybierz trening"
-            : "Mój pierwszy trening"}{" "}
-          <ArrowRight size={18} />
-        </Link>
+        {!hasHistory ? (
+          <FirstTrainingAction
+            className="secondary"
+            onStart={() =>
+              trackEvent("recommendation_click", {
+                module: "training",
+                source: "recommendation",
+              })
+            }
+          />
+        ) : (
+          <Link
+            className="secondary"
+            onClick={() =>
+              trackEvent("recommendation_click", {
+                module: "training",
+                source: "recommendation",
+              })
+            }
+            to={
+              primaryRecommendation
+                ? trainingHref(primaryRecommendation.drillId)
+                : "/training/point-basic?level=easy"
+            }
+          >
+            {hasHistory
+              ? primaryRecommendation?.personalized
+                ? "Trenuj słabość"
+                : "Wybierz trening"
+              : "Mój pierwszy trening"}{" "}
+            <ArrowRight size={18} />
+          </Link>
+        )}
       </div>
       <section
         className="library-recommendations"
@@ -278,10 +300,18 @@ export function Library() {
         <div className="section-title">
           <div>
             <p className="eyebrow">
-              {hasHistory ? "NA PODSTAWIE TWOICH WYNIKÓW" : "NA DOBRY POCZĄTEK"}
+              {personalized
+                ? "NA PODSTAWIE TWOICH WYNIKÓW"
+                : hasHistory
+                  ? "PROPOZYCJE DO POWTARZANIA"
+                  : "NA DOBRY POCZĄTEK"}
             </p>
             <h2 id="recommended-training">
-              {hasHistory ? "Polecane dla Ciebie" : "Polecane na start"}
+              {personalized
+                ? "Polecane dla Ciebie"
+                : hasHistory
+                  ? "Wybierz kolejną serię"
+                  : "Polecane na start"}
             </h2>
           </div>
           <span>Do {recommendations.length} ćwiczeń</span>
@@ -460,7 +490,10 @@ export function Detail() {
           : difficulty === "średni"
             ? 40
             : 20;
-  const [trackDirections, setTrackDirections] = useState(false);
+  const [trackDirections, setTrackDirections] = useState(
+    () =>
+      id === "point-basic" && !!trainingSelection(state, id).trackDirections,
+  );
   if (!d) return <Missing />;
   async function start() {
     if (!d) return;
@@ -513,7 +546,7 @@ export function Detail() {
       {d.test && (
         <p className="notice">
           TEST · ustalony plan 20 prób. Wynik pełnej serii porównamy z
-          poprzednim testem. Nie można cofać rzutów.
+          poprzednim testem. Możesz poprawić ostatni wpis bez powtarzania rzutu.
         </p>
       )}
       <div className="detail-layout">
@@ -706,6 +739,7 @@ function DirectionSection({
 }
 export function Active() {
   const { state, save, busy } = useApp();
+  const input = useThrowInput();
   const s = state.draft;
   const navigate = useNavigate();
   const mountedSession = useRef<string | undefined>(undefined);
@@ -729,6 +763,18 @@ export function Active() {
     const id = setInterval(() => setTick(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
+  const timed = s && drills.find((drill) => drill.id === s.drillId)?.timed;
+  usePauseWhenHidden(
+    timed && s && !s.phasePausedAt ? `${s.id}:${s.timedPhase ?? 0}` : undefined,
+    busy,
+    (at) => {
+      if (s)
+        void save({
+          ...state,
+          draft: { ...s, phasePausedAt: new Date(at).toISOString() },
+        });
+    },
+  );
   if (!s)
     return (
       <div className="empty">
@@ -784,6 +830,15 @@ export function Active() {
               : "Rutyna gotowa · przejdź dalej"
             : "Gotowe · przejdź do rzutów"}
         </button>
+        {canUndoLastThrow(s) && (
+          <button
+            className="secondary"
+            disabled={busy}
+            onClick={() => save({ ...state, draft: undoLastThrow(s) })}
+          >
+            Popraw ostatni rzut
+          </button>
+        )}
         <Link className="secondary" to="/">
           Przerwa · wróć do Dzisiaj
         </Link>
@@ -796,7 +851,11 @@ export function Active() {
     0,
     duration -
       Math.floor(
-        (tick - new Date(s.phaseStartedAt ?? s.startedAt).getTime()) / 1000,
+        Math.max(
+          0,
+          (s.phasePausedAt ? Date.parse(s.phasePausedAt) : tick) -
+            Date.parse(s.phaseStartedAt ?? s.startedAt),
+        ) / 1000,
       ),
   );
   const item = d.timed
@@ -840,9 +899,44 @@ export function Active() {
   const ready =
     (!situation || !!decision) &&
     (!middle || !!modeOverride) &&
-    (mode !== "lob" || landing !== null) &&
-    (!s.trackDirections ||
-      (direction !== null && (mode !== "lob" || landingDirection !== null)));
+    (mode !== "lob" || landing !== null);
+  const hasDirections =
+    direction !== null && (mode !== "lob" || landingDirection !== null);
+  const needsDirections = (hit: boolean) =>
+    s.trackDirections && (s.missionId || !hit || (mode === "lob" && !landing));
+  const directionFields = (
+    <>
+      {mode === "lob" && (
+        <DirectionPicker
+          disabled={busy}
+          value={landingDirection}
+          onChange={setLandingDirection}
+          label="Kierunek pierwszego lądowania"
+        />
+      )}
+      <DirectionPicker
+        disabled={busy}
+        value={direction}
+        onChange={setDirection}
+        label={
+          mode === "lob"
+            ? "Kierunek końcowej pozycji"
+            : s.trackDirections
+              ? "Kierunek rzutu"
+              : "Kierunek rzutu · opcjonalnie"
+        }
+      />
+      {direction === null && (
+        <p className="muted small">
+          {s.trackDirections
+            ? s.missionId
+              ? "Zaznacz kierunek każdej kuli przed zapisem."
+              : "Przy nietrafionej kuli zaznacz kierunek przed zapisem."
+            : "Możesz pominąć kierunek i od razu zapisać wynik."}
+        </p>
+      )}
+    </>
+  );
   async function record(index: number) {
     if (!item) return;
     const c = choices[mode][index];
@@ -901,6 +995,7 @@ export function Active() {
         draft: {
           ...s!,
           timedPhase: phase + 1,
+          phasePausedAt: undefined,
           phaseStartedAt: new Date().toISOString(),
         },
       })) ||
@@ -929,7 +1024,7 @@ export function Active() {
       {s.challenge && (
         <p className="notice">
           {s.challenge.kind === "boss" ? "SPRAWDZIAN" : "WYZWANIE"} · jedna
-          próba, bez cofania
+          próba. Możesz poprawić ostatni wpis
           {s.challenge.kind === "pressure"
             ? ` · seria ${Math.min(3, 1 + Math.floor(s.results.length / 3))}/3 · cel 2/3`
             : ""}
@@ -938,12 +1033,14 @@ export function Active() {
       {s.mastery && (
         <p className="notice">
           {s.mastery.tier === "mastery" ? "MASTERY" : "LEGENDARY"} · cel 8/10 ·
-          jedna próba, bez cofania
+          jedna próba. Możesz poprawić ostatni wpis
           {d.mode === "lob" ? " · liczy się lądowanie" : ""}
         </p>
       )}
       {s.kind === "test" && (
-        <p className="notice">TEST · jedna próba na ustawienie · bez cofania</p>
+        <p className="notice">
+          TEST · jedna próba na ustawienie · możesz poprawić wpis
+        </p>
       )}
       {confirm && (
         <div className="notice">
@@ -987,7 +1084,32 @@ export function Active() {
                 ? "Ćwicz wydech i cztery kroki rutyny. Po każdym wyobrażonym błędzie zanotuj fakt i ustal kolejne zadanie."
                 : "Zapisuj rzuty w swoim tempie."}
           </p>
-          {phase < 3 ? (
+          {s.phasePausedAt ? (
+            <button
+              className="secondary"
+              disabled={busy}
+              onClick={() => {
+                const now = Date.now();
+                const pausedFor = Math.max(
+                  0,
+                  now - Date.parse(s.phasePausedAt!),
+                );
+                setTick(now);
+                void save({
+                  ...state,
+                  draft: {
+                    ...s,
+                    phaseStartedAt: new Date(
+                      Date.parse(s.phaseStartedAt ?? s.startedAt) + pausedFor,
+                    ).toISOString(),
+                    phasePausedAt: undefined,
+                  },
+                });
+              }}
+            >
+              Wznów zegar
+            </button>
+          ) : phase < 3 ? (
             <button
               className="secondary"
               disabled={busy}
@@ -1054,29 +1176,6 @@ export function Active() {
               >
                 {mentalFocus && "Twój fokus: "}„{mentalFocus ?? technicalCue}”
               </div>
-              <details className="scoring-details">
-                <summary>Pozostałe wskazówki</summary>
-                {mentalFocus && (
-                  <>
-                    <p>
-                      {
-                        lessons.find((l) => l.id === s.mentalCueLessonId)
-                          ?.exercise
-                      }
-                    </p>
-                    <p className="muted">
-                      Wskazówka techniczna: „{technicalCue}”
-                    </p>
-                  </>
-                )}
-                {s.results.length > 0 && (
-                  <p className="muted">
-                    Następny plan:{" "}
-                    {technicalMentalCue(mode, undefined, !!d.pressure)}
-                  </p>
-                )}
-                <Routine />
-              </details>
             </>
           ) : (
             <>
@@ -1106,33 +1205,14 @@ export function Active() {
               )}
             </>
           )}
-          {d.mode === "boundary" && <p>Świnka {s.boundary} cm od linii.</p>}
-          {d.mode === "target" && (
-            <p>Cel: koło o średnicy {s.targetSize} cm.</p>
+          {d.mode === "boundary" && (
+            <p className="throw-target">Świnka {s.boundary} cm od linii.</p>
           )}
-          {mode === "lob" &&
-            !situation &&
-            (singleFocus ? (
-              <details
-                key={`${mode}:${item.distance}`}
-                className="rules-notes"
-                open={
-                  s.results.length === 0 ||
-                  s.results.at(-1)?.distance !== item.distance ||
-                  s.results.at(-1)?.mode !== mode ||
-                  undefined
-                }
-              >
-                <summary>Ustawienie ćwiczenia</summary>
-                <LobSetup distance={item.distance} />
-              </details>
-            ) : (
-              <LobSetup
-                distance={item.distance}
-                obstacle={d.id === "lob-obstacle"}
-                isTest={s.kind === "test"}
-              />
-            ))}
+          {d.mode === "target" && (
+            <p className="throw-target">
+              Cel: koło o średnicy {s.targetSize} cm.
+            </p>
+          )}
           {situation && (
             <fieldset>
               <legend>{scenario?.title}. Co robisz?</legend>
@@ -1183,20 +1263,18 @@ export function Active() {
           )}
           {mode === "lob" && (
             <fieldset>
-              <legend>Czy kula wylądowała w kole 50 cm?</legend>
-              <p className="muted small">
-                Oceń pierwszy kontakt z ziemią w zaznaczonym polu o średnicy 50
-                cm. Końcową pozycję względem świnki zapiszesz poniżej.
-              </p>
+              <legend>Pierwsze lądowanie w kole 50 cm?</legend>
               <div className="two-col">
                 <button
                   className={`secondary ${landing === true ? "selected" : ""}`}
+                  aria-pressed={landing === true}
                   onClick={() => setLanding(true)}
                 >
                   Tak, w kole
                 </button>
                 <button
                   className={`secondary ${landing === false ? "selected" : ""}`}
+                  aria-pressed={landing === false}
                   onClick={() => setLanding(false)}
                 >
                   Poza kołem
@@ -1204,83 +1282,139 @@ export function Active() {
               </div>
             </fieldset>
           )}
-          {(s.trackDirections || s.kind !== "test") && (
-            <DirectionSection required={!!s.trackDirections}>
-              {mode === "lob" && (
-                <DirectionPicker
-                  disabled={busy}
-                  value={landingDirection}
-                  onChange={setLandingDirection}
-                  label="Kierunek pierwszego lądowania"
-                />
+          {s.trackDirections && directionFields}
+          <section className="throw-controls" aria-label="Zapis rzutu">
+            <h2 className="result-title">
+              {mode === "lob" ? "Gdzie zatrzymała się kula?" : "Jak poszło?"}
+            </h2>
+            <ScoringMeaning mode={mode} targetSize={s.targetSize} />
+            <div className="result-grid">
+              {choices[mode].map((c, i) => (
+                <button
+                  key={c.label}
+                  disabled={
+                    busy ||
+                    input.cooling ||
+                    !ready ||
+                    !!s.phasePausedAt ||
+                    (!!needsDirections(c.hit) && !hasDirections)
+                  }
+                  onClick={(event) => {
+                    if (event.detail > 1) return;
+                    void input.record(() => record(i));
+                  }}
+                  className={`result-button ${i === 0 ? "best" : ""}`}
+                >
+                  <span>{c.label}</span>
+                  <b>
+                    +{c.points}
+                    <small> pkt</small>
+                  </b>
+                </button>
+              ))}
+            </div>
+            <p className="save-status" role="status">
+              {busy ? (
+                "Zapisywanie…"
+              ) : (
+                <>
+                  <span>
+                    Postęp: {s.results.length}/
+                    {d.timed ? "bez limitu" : s.plan.length} rzutów. Możesz
+                    wrócić.
+                  </span>
+                  <span>
+                    {s.results.length
+                      ? `Ostatni: ${s.results.at(-1)!.result}`
+                      : "\u00a0"}
+                  </span>
+                </>
               )}
-              <DirectionPicker
-                disabled={busy}
-                value={direction}
-                onChange={setDirection}
-                label={
-                  mode === "lob"
-                    ? "Kierunek końcowej pozycji"
-                    : s.trackDirections
-                      ? "Kierunek rzutu"
-                      : "Kierunek rzutu · opcjonalnie"
-                }
-              />
-              {direction === null && (
-                <p className="muted small">
-                  {s.trackDirections
-                    ? "Najpierw zaznacz kierunek, potem wybierz wynik."
-                    : "Możesz pominąć kierunek i od razu zapisać wynik."}
-                </p>
-              )}
-            </DirectionSection>
-          )}
-          <p className="save-status" role="status">
-            {busy
-              ? "Zapisywanie…"
-              : `Zapisano ${s.results.length} rzutów na urządzeniu`}
-          </p>
-          <h2 className="result-title">
-            {mode === "lob" ? "Gdzie zatrzymała się kula?" : "Jak poszło?"}
-          </h2>
-          <div className="result-grid">
-            {choices[mode].map((c, i) => (
-              <button
-                key={c.label}
-                disabled={busy || !ready}
-                onClick={() => void record(i)}
-                className={`result-button ${i === 0 ? "best" : ""}`}
-              >
-                <span>{c.label}</span>
-                <b>
-                  +{c.points}
-                  <small> pkt</small>
-                </b>
-              </button>
-            ))}
-          </div>
-          {!singleFocus && <Routine />}
-          {s.results.at(-1)?.decision && (
-            <DecisionAssessment session={s} index={s.results.length - 1} />
-          )}
-          {canUndoLastThrow(s) && (
+            </p>
             <button
               className="undo"
-              disabled={busy}
-              onClick={async () => {
-                if (
-                  !(await save({ ...state, draft: undoLastThrow(s) })) ||
-                  !isCurrentSession()
-                )
-                  return;
-                setLanding(null);
-                setDirection(null);
-                setLandingDirection(null);
-                setModeOverride(null);
+              disabled={busy || input.cooling || !canUndoLastThrow(s)}
+              onClick={(event) => {
+                if (event.detail > 1) return;
+                void input.record(async () => {
+                  if (
+                    !(await save({ ...state, draft: undoLastThrow(s) })) ||
+                    !isCurrentSession()
+                  )
+                    return;
+                  setLanding(null);
+                  setDirection(null);
+                  setLandingDirection(null);
+                  setModeOverride(null);
+                });
               }}
             >
               <RotateCcw size={16} /> Cofnij ostatni rzut
             </button>
+          </section>
+          <details className="scoring-details">
+            <summary>Jak przygotować tę serię?</summary>
+            <p className="muted small">
+              Przygotuj kule{mode !== "shoot" && " i miarkę"}. Ustaw{" "}
+              {mode === "shoot"
+                ? "kulę do wybicia"
+                : "świnkę (małą kulkę celu)"}{" "}
+              {item.distance} m od koła, w którym stoisz. Po każdym rzucie
+              wybierz jego wynik.
+            </p>
+          </details>
+          {!singleFocus && <Routine />}
+          {s.results.at(-1)?.decision && (
+            <DecisionAssessment session={s} index={s.results.length - 1} />
+          )}
+          {singleFocus && (
+            <details className="scoring-details">
+              <summary>Pozostałe wskazówki</summary>
+              {mentalFocus && (
+                <>
+                  <p>
+                    {
+                      lessons.find((l) => l.id === s.mentalCueLessonId)
+                        ?.exercise
+                    }
+                  </p>
+                  <p className="muted">
+                    Wskazówka techniczna: „{technicalCue}”
+                  </p>
+                </>
+              )}
+              {s.results.length > 0 && (
+                <p className="muted">
+                  Następny plan:{" "}
+                  {technicalMentalCue(mode, undefined, !!d.pressure)}
+                </p>
+              )}
+              <Routine />
+            </details>
+          )}
+          {!s.trackDirections && s.kind !== "test" && (
+            <DirectionSection required={false}>
+              {directionFields}
+            </DirectionSection>
+          )}
+          {mode === "lob" && !situation && (
+            <details
+              key={`${mode}:${item.distance}`}
+              className="rules-notes"
+              open={
+                s.results.length === 0 ||
+                s.results.at(-1)?.distance !== item.distance ||
+                s.results.at(-1)?.mode !== mode ||
+                undefined
+              }
+            >
+              <summary>Ustawienie ćwiczenia</summary>
+              <LobSetup
+                distance={item.distance}
+                obstacle={d.id === "lob-obstacle"}
+                isTest={s.kind === "test"}
+              />
+            </details>
           )}
         </>
       )}
@@ -1341,6 +1475,7 @@ function Result({
   readonly?: boolean;
 }) {
   const { state, save, busy } = useApp();
+  const input = useThrowInput();
   const navigate = useNavigate();
   const mountedSession = useRef<string | undefined>(undefined);
   useEffect(() => {
@@ -1365,16 +1500,33 @@ function Result({
   const sum = summarize(session);
   const d = drills.find((d) => d.id === session.drillId)!;
   const simplePresentation = usesSimpleTrainingPresentation(session);
-  async function finish() {
+  const canStartNextSeries =
+    !readonly &&
+    !d.timed &&
+    !d.test &&
+    session.kind !== "test" &&
+    !session.missionId &&
+    !session.mastery &&
+    !session.challenge &&
+    !session.trainingPlan &&
+    !session.coach?.oneChance &&
+    session.results.length === session.plan.length;
+  async function finish(startNext = false) {
+    const now = new Date();
     const complete = {
       ...session,
       situationChoice: undefined,
-      completedAt: new Date().toISOString(),
+      completedAt: now.toISOString(),
       stressLevel: stress,
       lessonReflection: lessonReflection || undefined,
       routineUsed: routine,
       recovery,
     };
+    const nextDraft =
+      startNext && canStartNextSeries
+        ? repeatTraining({ ...state, draft: null }, complete, now)
+        : null;
+    if (startNext && !nextDraft) return;
     if (
       !(await save({
         ...state,
@@ -1399,13 +1551,66 @@ function Result({
                 },
               }
             : state.adventure,
-        draft: null,
+        draft: nextDraft,
       }))
     )
       return;
     if (isCurrentSession())
-      navigate(`/history/${session.id}`, { replace: true });
+      navigate(nextDraft ? "/session" : `/history/${session.id}`, {
+        replace: true,
+      });
   }
+  const saveActions = !readonly && (
+    <section className="config summary-actions" aria-label="Zapis serii">
+      <p>
+        {session.results.length === session.plan.length || d.timed
+          ? "Seria ukończona. Zapisz wynik, aby zakończyć trening i dodać go do historii."
+          : "To niepełna seria. Możesz wrócić do rzutów lub zapisać dotychczasowe próby w historii."}
+      </p>
+      <button className="button" disabled={busy} onClick={() => void finish()}>
+        Zapisz wynik <Check size={20} />
+      </button>
+
+      {canStartNextSeries && (
+        <button
+          className="secondary"
+          disabled={busy || input.cooling}
+          onClick={() => void finish(true)}
+        >
+          Zapisz i kolejna seria <ArrowRight size={20} />
+        </button>
+      )}
+
+      {session.results.length < session.plan.length || d.timed ? (
+        <Link className="secondary" to="/session">
+          Wróć do treningu
+        </Link>
+      ) : (
+        canUndoLastThrow(session) && (
+          <button
+            className="secondary"
+            disabled={busy || input.cooling}
+            onClick={(event) => {
+              if (event.detail > 1) return;
+              void input.record(async () => {
+                if (
+                  !(await save({
+                    ...state,
+                    draft: undoLastThrow(session),
+                  })) ||
+                  !isCurrentSession()
+                )
+                  return;
+                navigate("/session");
+              });
+            }}
+          >
+            <RotateCcw size={16} /> Popraw ostatni rzut
+          </button>
+        )
+      )}
+    </section>
+  );
   return (
     <>
       <Back to="/history" />
@@ -1421,6 +1626,7 @@ function Result({
       >
         {readonly ? date(session.completedAt!) : d.name}
       </Heading>
+      {!simplePresentation && saveActions}
       {session.missionId && (
         <section className="mission-passport">
           <Flag size={24} />
@@ -1435,7 +1641,7 @@ function Result({
             <p>
               {readonly
                 ? "Co dalej? Możesz przejść do kolejnej misji albo wykonać trening z rekomendacji."
-                : "Zapisz wynik poniżej. Tylko pełna, zapisana seria zalicza misję."}
+                : "Tylko pełna, zapisana seria zalicza misję."}
             </p>
             <Link className="secondary" to="/adventure/missions">
               Moja ścieżka
@@ -1453,8 +1659,20 @@ function Result({
           Zobacz mapę tego treningu i innych serii
         </Link>
       )}
-      <TrainingSummary session={session} />
+      <TrainingSummary
+        session={session}
+        actions={simplePresentation ? saveActions : undefined}
+      />
       {readonly && simplePresentation && <RepeatActions session={session} />}
+      {readonly && state.sessions.filter((s) => s.completedAt).length === 1 && (
+        <section className="notice">
+          <h2>Wróć do treningu z ekranu telefonu</h2>
+          <p>Możesz dodać ikonę Jednej Kuli. Instalacja jest opcjonalna.</p>
+          <Link className="secondary" to="/more#install">
+            Dodaj do ekranu telefonu
+          </Link>
+        </section>
+      )}
       {session.results.some((a) => a.decision) && (
         <section className="card">
           <h2>Ocena decyzji po wykonaniu</h2>
@@ -1633,38 +1851,6 @@ function Result({
         </>
       ) : (
         <section className="card config">
-          {session.results.length < session.plan.length || d.timed ? (
-            <Link className="secondary" to="/session">
-              Wróć do treningu
-            </Link>
-          ) : (
-            canUndoLastThrow(session) && (
-              <button
-                className="secondary"
-                disabled={busy}
-                onClick={async () => {
-                  if (
-                    !(await save({
-                      ...state,
-                      draft: undoLastThrow(session),
-                    })) ||
-                    !isCurrentSession()
-                  )
-                    return;
-                  navigate("/session");
-                }}
-              >
-                <RotateCcw size={16} /> Popraw ostatni rzut
-              </button>
-            )
-          )}
-          <button
-            className="button"
-            disabled={busy}
-            onClick={() => void finish()}
-          >
-            Zapisz wynik <Check size={20} />
-          </button>
           <details className="optional-assessment">
             <summary>Samoocena · opcjonalnie</summary>
             <p className="muted small">
@@ -2329,8 +2515,10 @@ export function More() {
   return (
     <>
       <Heading eyebrow="TWOJA APLIKACJA" title="Po swojemu">
-        Treningi i postęp zapisujemy na tym urządzeniu.
+        Dzisiaj to szybki start, a Trening to biblioteka ćwiczeń. Treningi i
+        postęp zapisujemy na tym urządzeniu.
       </Heading>
+      <InstallHelp />
       <div className="more-links">
         {[
           [
@@ -2382,13 +2570,13 @@ export function More() {
             "/progress",
             ChartNoAxesCombined,
             "Postęp",
-            "Statystyki i osiągnięcia",
+            "Wyniki zapisanych treningów i osiągnięcia",
           ],
           [
             "/adventure",
             Sparkles,
-            "Przygoda z pétanque",
-            "Misje i pięć modułów treningu",
+            "Plan treningowy",
+            "Misje krok po kroku oraz dodatkowe sposoby treningu",
           ],
           [
             "/feedback",
@@ -2403,6 +2591,7 @@ export function More() {
             <Link
               className="card history-item"
               aria-label={String(title)}
+              aria-describedby={`more-${String(path).replaceAll("/", "-")}`}
               key={String(path)}
               to={String(path)}
             >
@@ -2411,7 +2600,12 @@ export function More() {
               </div>
               <div>
                 <h2>{String(title)}</h2>
-                <p className="muted">{String(description)}</p>
+                <p
+                  className="muted"
+                  id={`more-${String(path).replaceAll("/", "-")}`}
+                >
+                  {String(description)}
+                </p>
               </div>
               <ChevronRight />
             </Link>
@@ -2463,6 +2657,7 @@ export function SettingsPage() {
     <>
       <Back to="/more" />
       <Heading title="Ustawienia" />
+      <InstallHelp />
       <section aria-labelledby="data-title">
         <h2 id="data-title">Twoje dane</h2>
         <section className="card">

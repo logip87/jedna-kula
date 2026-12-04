@@ -1,3 +1,4 @@
+import { ScoringMeaning } from "./ScoringMeaning";
 import { SeriesFields } from "./SeriesFields";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -39,7 +40,16 @@ export function TrainingPicker() {
   const drill = drills.find((d) => d.id === selection.drillId)!;
   return (
     <section className="card training-picker" aria-label="Wybór treningu">
-      <h2>Co dziś trenujesz?</h2>
+      <div className="training-picker-heading">
+        <h2>Gotowy trening</h2>
+        <Link
+          className="training-help-link"
+          to="/start"
+          aria-label="Pierwszy raz? Jak przygotować ćwiczenie"
+        >
+          Pierwszy raz?
+        </Link>
+      </div>
       <div
         className="training-choice-grid"
         role="group"
@@ -53,13 +63,14 @@ export function TrainingPicker() {
               type="button"
               className="training-choice"
               aria-label={choice.title}
+              aria-describedby={`choice-${choice.id}`}
               aria-pressed={selection.drillId === choice.id}
               onClick={() => choose(choice.id)}
             >
               <Icon size={24} aria-hidden="true" />
               <span>
                 <b>{choice.title}</b>
-                <small>{choice.description}</small>
+                <small id={`choice-${choice.id}`}>{choice.description}</small>
               </span>
             </button>
           );
@@ -67,6 +78,7 @@ export function TrainingPicker() {
       </div>
       <form
         className="training-setup"
+        aria-label={`Ustawienia: ${modeNames[drill.mode]} ${selection.distance} m`}
         onSubmit={async (e) => {
           e.preventDefault();
           if (state.draft) {
@@ -79,9 +91,6 @@ export function TrainingPicker() {
             navigate("/session");
         }}
       >
-        <h3>
-          {modeNames[drill.mode]} {selection.distance} m
-        </h3>
         <SeriesFields
           distances={drill.distances}
           distance={selection.distance}
@@ -100,9 +109,18 @@ export function TrainingPicker() {
         <button className="button" disabled={busy}>
           ZACZNIJ TRENING <ArrowRight size={22} aria-hidden="true" />
         </button>
-        <p className="muted small">
-          Po zapisie zapamiętamy ustawienia tego ćwiczenia.
-        </p>
+        {(state.player?.audience ?? state.adventure?.config?.audience) ===
+          "junior" && (
+          <p className="muted small">
+            Rekomendacje w tym profilu obejmują 6–7 m. Dystans nadal wybierasz
+            sam.
+          </p>
+        )}
+        {!state.sessions.some((s) => s.completedAt) && (
+          <p className="muted small">
+            Na początek możesz zostawić ustawienia i od razu zacząć.
+          </p>
+        )}
         <details className="rules-notes" key={selection.drillId}>
           <summary>Ustawienie ćwiczenia i sposób zapisu</summary>
           <p className="muted small">
@@ -116,8 +134,9 @@ export function TrainingPicker() {
                 ? "Ustaw kulę do strzału i zapisuj rezultat każdej próby."
                 : drill.mode === "boundary"
                   ? `Ustaw świnkę ${selection.boundary} cm od linii. Kula za linią daje 0 punktów; pozostałe oceń według odległości od świnki.`
-                  : "Ustaw świnkę i zmierz odległość każdej zagranej kuli. Celuj w 30 cm."}
+                  : `Ustaw świnkę (małą kulkę celu) ${selection.distance} m od koła, w którym stoisz. Po każdym rzucie zmierz odległość swojej kuli od świnki.`}
           </p>
+          <ScoringMeaning mode={drill.mode} targetSize={selection.targetSize} />
           {drill.mode === "lob" && <LobSetup distance={selection.distance} />}
           <label className="checkbox">
             <input
@@ -130,7 +149,7 @@ export function TrainingPicker() {
                 })
               }
             />
-            Zapisuj kierunek nietrafionych rzutów
+            Zapisuj kierunki rzutów
           </label>
           <p className="muted small">
             Wyniki porównujemy dla tego samego rodzaju treningu, dystansu i

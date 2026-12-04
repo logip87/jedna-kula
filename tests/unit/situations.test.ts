@@ -68,12 +68,12 @@ describe("P2 matches", () => {
     expect(startMatch(s)).toBe(s);
     expect(() => startMatch(emptyState, [13, 0])).toThrow();
   });
-  it("requires a valid decision, keeps the first choice and permits points on only one side", () => {
+  it("requires a valid decision, allows correcting an uncommitted choice and permits points on only one side", () => {
     const s = startMatch(emptyState);
     expect(() => advanceMatch(s, 1, 0)).toThrow();
     expect(() => chooseMatch(s, 5)).toThrow();
     const chosen = chooseMatch(s, 1);
-    expect(chooseMatch(chosen, 2)).toBe(chosen);
+    expect(chooseMatch(chosen, 2).situations?.matchDraft?.choice).toBe(2);
     expect(() => advanceMatch(chosen, 1, 1)).toThrow();
     expect(() => advanceMatch(chosen, 4, 0)).toThrow();
     const next = advanceMatch(chosen, 2, 0);

@@ -88,9 +88,8 @@ test.describe("remaining simplification stages", { tag: "@showcase" }, () => {
       page.getByRole("heading", { name: "Ostatni trening", exact: true }),
     ).toHaveCount(0);
     await page
-      .getByRole("link", { name: "Mój pierwszy trening", exact: true })
+      .getByRole("button", { name: "Mój pierwszy trening", exact: true })
       .click();
-    await page.getByRole("button", { name: "Zaczynam", exact: true }).click();
     await expect(page.getByText("Rzut 1 / 6", { exact: true })).toBeVisible();
   });
   test("stage 9: backup controls preserve confirmation, cancellation and recovery", async ({

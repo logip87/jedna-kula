@@ -70,10 +70,13 @@ test("@showcase timed training saves one result and counts completed stages rath
   ).toContainText("1");
 });
 
-test("@showcase precision shooting resumes, reaches 100 points and saves once", async ({
+test("@showcase timed precision shooting resumes, reaches 100 points and saves once", async ({
   page,
 }) => {
   await page.goto("/adventure/precision");
+  await page
+    .getByRole("checkbox", { name: "Ćwicz z limitem 15 minut", exact: true })
+    .check();
   await page
     .getByRole("button", { name: "Rozpocznij serię 20 strzałów", exact: true })
     .click();
@@ -107,3 +110,52 @@ test("@showcase precision shooting resumes, reaches 100 points and saves once", 
   expect(saved.adventure?.precisionDraft).toBeUndefined();
   expect(saved.sessions).toHaveLength(0);
 });
+
+for (const mode of ["complete", "precision"] as const) {
+  test(`@showcase ${mode} clock pauses when hidden and resumes after reload`, async ({
+    page,
+  }) => {
+    if (mode === "complete") {
+      await page.goto("/training/complete");
+      await page.getByRole("button", { name: "Zaczynam", exact: true }).click();
+      await expect(page.locator(".timer strong")).toBeVisible();
+    } else {
+      await page.goto("/adventure/precision");
+      await page
+        .getByRole("checkbox", { name: "Ćwicz z limitem 15 minut" })
+        .check();
+      await page
+        .getByRole("button", { name: "Rozpocznij serię 20 strzałów" })
+        .click();
+      await page.getByRole("button", { name: "Gotowy do strzału" }).click();
+      await expect(
+        page.getByRole("button", { name: "Rzut oddany" }),
+      ).toBeVisible();
+    }
+    const clock = page.locator(
+      mode === "complete" ? ".timer strong" : ".precision-shot strong",
+    );
+    await page.clock.runFor(2500);
+    await page.evaluate(() => {
+      Object.defineProperty(document, "visibilityState", {
+        configurable: true,
+        value: "hidden",
+      });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    const resume = page.getByRole("button", {
+      name: "Wznów zegar",
+      exact: true,
+    });
+    await expect(resume).toBeVisible();
+    const paused = await clock.innerText();
+    await page.clock.fastForward(120_000);
+    await page.reload();
+    await expect(resume).toBeVisible();
+    await expect(clock).toHaveText(paused);
+    await resume.click();
+    await expect(resume).toHaveCount(0);
+    await page.clock.runFor(2500);
+    await expect(clock).not.toHaveText(paused);
+  });
+}

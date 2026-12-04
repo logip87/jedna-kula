@@ -80,8 +80,7 @@ export function challengePassed(s: Session) {
   if (s.challenge.kind === "pressure")
     return (
       [0, 3, 6].every(
-        (i) =>
-          s.results.slice(i, i + 3).filter(successfulAttempt).length >= 2,
+        (i) => s.results.slice(i, i + 3).filter(successfulAttempt).length >= 2,
       ) && s.results.length === 9
     );
   return (
@@ -229,7 +228,7 @@ export function startMatch(
 }
 export function chooseMatch(state: State, choice: number): State {
   const m = state.situations?.matchDraft;
-  if (!m || m.choice !== undefined) return state;
+  if (!m || m.choice === choice) return state;
   const c = tacticCases.find((c) => c.id === m.scenarios[m.ends.length]);
   if (!c || !Number.isInteger(choice) || !c.options[choice])
     throw new Error("Nieznana decyzja.");

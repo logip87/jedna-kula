@@ -270,9 +270,7 @@ describe("consistent result evidence", () => {
       sessions: [series("shoot", 4, 10), series("shoot", 6, 10)],
     };
     expect(progressEvidence(state, now)).toContain("Punkt odniesienia");
-    expect(progressEvidence(state, now)).toContain(
-      "5 + 5 porównywalnych sesji",
-    );
+    expect(progressEvidence(state, now)).toContain("Trend długoterminowy");
     expect(progressEvidence(emptyState, now)).toContain(
       "Po pierwszych porównywalnych sesjach",
     );

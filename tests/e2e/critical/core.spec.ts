@@ -23,16 +23,16 @@ test("@showcase @smoke player can open the mobile app, start a training, undo, r
     .getByRole("button", { name: "0–30 cm +3 pkt", exact: true })
     .click();
   await expect(page.getByText("Rzut 2 / 6", { exact: true })).toBeVisible();
-  await expect(page.getByRole("status")).toContainText("Zapisano 1 rzut");
+  await expect(page.getByRole("status")).toContainText("Postęp: 1/6 rzutów");
   await page
     .getByRole("button", { name: "Cofnij ostatni rzut", exact: true })
     .click();
   await expect(page.getByText("Rzut 1 / 6", { exact: true })).toBeVisible();
-  await expect(page.getByRole("status")).toContainText("Zapisano 0 rzutów");
+  await expect(page.getByRole("status")).toContainText("Postęp: 0/6 rzutów");
   await page
     .getByRole("button", { name: "0–30 cm +3 pkt", exact: true })
     .click();
-  await expect(page.getByRole("status")).toContainText("Zapisano 1 rzut");
+  await expect(page.getByRole("status")).toContainText("Postęp: 1/6 rzutów");
   await page.goto("/");
   await page
     .getByRole("button", { name: "Wznów trening", exact: true })

@@ -67,7 +67,7 @@ test.describe("medium-value corrections", { tag: "@showcase" }, () => {
     await seed(page, { ...emptyState, sessions: sessions.slice(0, 2) });
     await expect(
       page.getByText(/^Zbieramy punkt odniesienia: Puenta 6 m/),
-    ).toContainText("2 porównywalnych sesji · 12/20 prób");
+    ).toContainText("2 porównywalnych sesji · 12 prób");
     await replaceStoredState(page, { ...emptyState, sessions });
     await page.goto("/progress");
     await expect(
@@ -75,7 +75,7 @@ test.describe("medium-value corrections", { tag: "@showcase" }, () => {
     ).toContainText("24 prób · 4 porównywalnych sesji");
     await expect(
       page.getByText(/^Punkt odniesienia: Puenta 6 m/),
-    ).toContainText("20 prób w każdej piątce");
+    ).toContainText("Trend długoterminowy");
   });
 
   test("junior can save a chosen 9 m series and understands its exclusion from recommendations", async ({
@@ -86,7 +86,7 @@ test.describe("medium-value corrections", { tag: "@showcase" }, () => {
       player: { ...shooter, audience: "junior" },
     });
     await expect(
-      page.getByRole("region", { name: "Czy robię postęp?", exact: true }),
+      page.getByRole("region", { name: "Wybór treningu", exact: true }),
     ).toContainText("Rekomendacje w tym profilu obejmują 6–7 m.");
     await page.getByLabel("Odległość", { exact: true }).selectOption("9");
     await expect(

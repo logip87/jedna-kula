@@ -1,7 +1,11 @@
 import { drills } from "../../data";
 import { boundaryDistance, type Session, type State } from "../../domain";
 
-export function lastRepeatableTraining(state: State, now = new Date()) {
+export function lastRepeatableTraining(
+  state: State,
+  now = new Date(),
+  { includeMissions = false } = {},
+) {
   return state.sessions
     .filter((s) => {
       const drill = drills.find((d) => d.id === s.drillId);
@@ -11,6 +15,7 @@ export function lastRepeatableTraining(state: State, now = new Date()) {
         drill &&
         !drill.test &&
         s.kind !== "test" &&
+        (includeMissions || !s.missionId) &&
         !s.mastery &&
         !s.challenge &&
         s.plan.length > 0 &&
@@ -51,6 +56,7 @@ export function repeatTraining(
   const previous = lastRepeatableTraining(
     { ...state, sessions: [source] },
     now,
+    { includeMissions: true },
   );
   if (!previous) return null;
   const drill = drills.find((d) => d.id === previous.drillId)!;

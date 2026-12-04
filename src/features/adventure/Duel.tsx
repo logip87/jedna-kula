@@ -1,10 +1,11 @@
 import { ProgressionInfo } from "../product/ProgressionInfo";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Users, Trophy, RotateCcw } from "lucide-react";
 import { useApp } from "../../app-context";
 import { choices } from "../../domain";
 import { addDuelScore, type Duel } from "./model";
 import { AdventureBack, AdventureHeading } from "./ui";
+import { useThrowInput } from "../../useThrowInput";
 const totals = (d: Duel) =>
   [0, 1].map((player) =>
     d.scores
@@ -13,6 +14,7 @@ const totals = (d: Duel) =>
   );
 export function DuelTraining() {
   const { state, save, busy } = useApp();
+  const input = useThrowInput();
   const [first, setFirst] = useState("Gracz 1");
   const [second, setSecond] = useState("Gracz 2");
   const [kind, setKind] = useState<"versus" | "team">("versus");
@@ -21,6 +23,9 @@ export function DuelTraining() {
   const [rounds, setRounds] = useState(3);
   const [target, setTarget] = useState(12);
   const draft = state.adventure?.duelDraft;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [draft?.id]);
   const history = state.adventure?.duelHistory ?? [];
   const last = history.at(-1);
   const max = rounds * 2 * (mode === "point" ? 3 : 5);
@@ -72,6 +77,28 @@ export function DuelTraining() {
                 ? ` · wspólnie ${totals(last).reduce((a, b) => a + b, 0)} / ${last.target}`
                 : ""}
             </p>
+            <button
+              className="secondary"
+              disabled={busy || input.cooling}
+              onClick={(event) => {
+                if (event.detail > 1) return;
+                void input.record(() =>
+                  save({
+                    ...state,
+                    adventure: {
+                      ...state.adventure,
+                      duelDraft: {
+                        ...last,
+                        completedAt: undefined,
+                        scores: last.scores.slice(0, -1),
+                      },
+                    },
+                  }),
+                );
+              }}
+            >
+              <RotateCcw size={18} /> Popraw ostatni wynik
+            </button>
           </section>
         )}
         <section className="card">
@@ -204,12 +231,22 @@ export function DuelTraining() {
       adventure: {
         ...state.adventure,
         duelDraft: next.completedAt ? undefined : next,
-        duelHistory: next.completedAt ? [...history, next] : history,
+        duelHistory: next.completedAt
+          ? [
+              ...history.filter((entry) => entry.id !== next.id),
+              {
+                ...next,
+                completedAt:
+                  history.find((entry) => entry.id === next.id)?.completedAt ??
+                  next.completedAt,
+              },
+            ]
+          : history,
       },
     });
   };
   return (
-    <div className="adventure-page">
+    <div className="adventure-page field-duel">
       <AdventureBack />
       <AdventureHeading
         eyebrow={`RUNDA ${Math.floor(draft.scores.length / 2) + 1} / ${draft.rounds}`}
@@ -241,35 +278,39 @@ export function DuelTraining() {
           <button
             className="result-button"
             key={c.label}
-            disabled={busy}
-            onClick={() => record(c.points)}
+            disabled={busy || input.cooling}
+            onClick={(event) => {
+              if (event.detail > 1) return;
+              void input.record(() => record(c.points));
+            }}
           >
             <span>{c.label}</span>
             <b>+{c.points} pkt</b>
           </button>
         ))}
       </div>
-      <p className="muted">
-        Wynik zapisuje się przed zmianą osoby. Możesz wyjść i wrócić do tej
-        samej próby.
-      </p>
-      {draft.scores.length > 0 && (
-        <button
-          className="secondary"
-          disabled={busy}
-          onClick={() =>
+      <button
+        className="secondary"
+        disabled={busy || input.cooling || draft.scores.length === 0}
+        onClick={(event) => {
+          if (event.detail > 1) return;
+          void input.record(() =>
             save({
               ...state,
               adventure: {
                 ...state.adventure,
                 duelDraft: { ...draft, scores: draft.scores.slice(0, -1) },
               },
-            })
-          }
-        >
-          <RotateCcw size={18} /> Cofnij ostatni wynik
-        </button>
-      )}
+            }),
+          );
+        }}
+      >
+        <RotateCcw size={18} /> Cofnij ostatni wynik
+      </button>
+      <p className="muted">
+        Wynik zapisuje się przed zmianą osoby. Możesz wyjść i wrócić do tej
+        samej próby.
+      </p>
       <ProgressionInfo fixedPlan="duel" />
     </div>
   );

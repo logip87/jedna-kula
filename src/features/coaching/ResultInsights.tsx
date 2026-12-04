@@ -99,10 +99,15 @@ export function ResultInsights({
               {modeNames[a.mode]} {a.distance} m ·{" "}
               {t
                 ? `${t.label}: ${t.previous}% → ${t.recent}% (${t.delta > 0 ? "+" : ""}${t.delta} pp)`
-                : "Za mało danych na trend: potrzeba 5 + 5 sesji w tych samych warunkach."}
+                : "Trend długoterminowy pojawi się po zebraniu większej liczby porównywalnych sesji. Każda pełna seria przybliża Cię do porównania."}
             </p>
           );
         })}
+      <p className="muted small">
+        Trend długoterminowy porównuje dwie grupy po 5 pełnych sesji w tych
+        samych warunkach, z co najmniej 20 próbami w każdej grupie. To inna
+        miara niż porównanie pojedynczej serii z punktem odniesienia.
+      </p>
       <p>
         <b>Następny krok:</b> {modeNames[r.mode]} {r.distance} m. {r.reason}
       </p>

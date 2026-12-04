@@ -75,7 +75,7 @@ export function goalStep(goal?: TrainingGoal) {
         to: "/coach/weaknesses",
         title: "Znajdź element do poprawy",
         reason:
-          "Po dwóch porównywalnych sesjach łatwiej wybrać zadanie na podstawie wyników.",
+          "Powtarzaj serię w tych samych warunkach. Na podstawie porównywalnych wyników podpowiemy, nad czym pracować.",
       };
   }
 }

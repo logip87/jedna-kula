@@ -4377,7 +4377,10 @@ summary {
     gap: 8px;
   }
   .training-choice small {
-    display: none;
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.3;
   }
 }
 @media (max-width: 360px) {
@@ -4574,5 +4577,288 @@ summary {
   }
   .match-balls {
     gap: 0;
+  }
+}
+
+/* Keep the repeated field interaction together; explanations follow it. */
+.throw-controls .save-status {
+  min-height: 46px;
+  display: grid;
+  align-content: center;
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.throw-controls .undo {
+  margin: 6px auto;
+}
+@media (max-width: 700px) {
+  .active-training .session-top {
+    margin-bottom: 6px;
+  }
+  .active-training .session-progress {
+    margin-bottom: 6px;
+  }
+  .active-training .distance {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .active-training .distance strong {
+    font-size: 40px;
+    letter-spacing: -1px;
+  }
+  .active-training .distance small {
+    font-size: 22px;
+  }
+  .active-training .cue {
+    display: grid;
+    align-content: center;
+    min-height: 72px;
+    margin: 12px 0;
+    padding: 12px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .throw-controls .result-title {
+    margin: 8px 0 12px;
+    font-size: 20px;
+  }
+  .throw-controls .result-grid,
+  .field-duel .result-grid {
+    gap: 10px;
+  }
+  .throw-controls .result-button,
+  .field-duel .result-button {
+    min-height: 92px;
+    padding: 10px;
+    gap: 6px;
+    border-color: #817765;
+  }
+  .throw-controls .result-button b {
+    font-size: 28px;
+  }
+  .active-training .throw-target {
+    margin: 6px 0;
+    line-height: 1.4;
+  }
+  .active-training fieldset {
+    margin: 12px 0;
+  }
+  .active-training fieldset > p {
+    margin: 6px 0;
+  }
+  .active-training .direction-picker > div {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .active-training .direction-picker button {
+    min-height: 56px;
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  .field-duel .page-heading,
+  .field-precision .page-heading {
+    margin-bottom: 16px;
+  }
+  .field-duel .page-heading h1,
+  .field-precision .page-heading h1 {
+    font-size: 26px;
+  }
+  .field-duel .duel-scoreboard {
+    margin: 12px 0;
+  }
+  .field-duel .duel-scoreboard > div {
+    padding: 10px;
+  }
+  .field-duel .duel-scoreboard strong {
+    font-size: 30px;
+  }
+  .field-precision .precision-shot {
+    flex-direction: row;
+    text-align: left;
+    gap: 12px;
+    padding: 12px;
+    margin: 12px 0;
+  }
+  .field-precision .shot-figure {
+    width: 100px;
+    height: 115px;
+  }
+  .field-precision .precision-scores {
+    margin: 12px 0;
+  }
+  .field-precision .precision-scores button {
+    min-height: 88px;
+    padding: 12px 8px;
+  }
+}
+
+.summary-actions {
+  margin-bottom: 24px;
+}
+
+.throw-controls .result-button:active,
+.field-duel .result-button:active,
+.field-precision .precision-scores button:active {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+.active-training .secondary.selected,
+.field-precision .precision-scores button {
+  border-color: var(--ink);
+}
+
+/* First-contact explanations stay readable without hiding the start action. */
+.scoring-meaning {
+  margin: 8px 0 12px;
+  line-height: 1.5;
+}
+.summary-hero .scoring-meaning {
+  max-width: 580px;
+  margin: 12px auto;
+}
+.install-help {
+  scroll-margin-top: 20px;
+}
+.install-help h2 {
+  scroll-margin-top: 20px;
+}
+.install-help ol {
+  padding-left: 22px;
+}
+.install-help li {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+.install-help h3 {
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .product-today .greeting {
+    margin-bottom: 12px;
+  }
+  .product-today .training-picker {
+    gap: 8px;
+  }
+  .product-today .training-choice {
+    padding: 10px 8px;
+  }
+  .product-today .training-choice svg {
+    width: 20px;
+    height: 20px;
+  }
+  .product-today .training-choice b {
+    font-size: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .product-today .greeting h1 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .product-today .greeting .eyebrow {
+    margin-bottom: 4px;
+  }
+  .product-today .training-picker .training-setup {
+    padding-top: 8px;
+    gap: 8px;
+  }
+  .product-today .training-choice {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+/* Keep help and the prepared session within the first small-screen view. */
+.training-picker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.training-picker-heading h2 {
+  min-width: 0;
+}
+.training-help-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-body > .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.product-summary .compact-result {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  text-align: left;
+}
+.product-summary .compact-result p {
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.product-summary .compact-result .eyebrow {
+  font-size: 10px;
+  margin: 0 0 6px;
+}
+.product-summary .compact-result .result-main {
+  font-size: 20px;
+}
+.compact-result .result-main b {
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+.compact-result .result-main span {
+  white-space: nowrap;
+}
+.product-summary .result-explanation {
+  margin: 0;
+}
+.product-summary .summary-actions {
+  margin: 0;
+}
+.install-help h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.install-help > .rules-notes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.install-help > .rules-notes > summary {
+  min-height: 44px;
+  align-content: center;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .training-picker-heading h2 {
+    font-size: 20px;
+  }
+  .product-summary .compact-result {
+    padding: 10px 12px;
+  }
+  .product-summary .compact-result p {
+    margin: 3px 0;
+    line-height: 1.35;
+  }
+  .install-help {
+    padding: 14px 16px;
   }
 }

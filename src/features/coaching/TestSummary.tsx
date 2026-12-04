@@ -115,8 +115,8 @@ export function TestSummary({ session }: { session: Session }) {
           <p>Zachowamy ustawienia celu.</p>
           {!session.completedAt ? (
             <p>
-              Zapisz wynik poniżej, aby rozpocząć trening. Przypomnienie o
-              teście pojawi się na stronie głównej po 30 dniach od zapisu.
+              Zapisz wynik, aby rozpocząć trening. Przypomnienie o teście pojawi
+              się na stronie głównej po 30 dniach od zapisu.
             </p>
           ) : (
             <>

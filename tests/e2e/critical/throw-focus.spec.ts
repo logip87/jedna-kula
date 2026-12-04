@@ -127,7 +127,7 @@ test.describe("one focus during ordinary throws", { tag: "@showcase" }, () => {
         ).toBeVisible();
         await expect(
           page.getByRole("button", { name: "Cofnij ostatni rzut" }),
-        ).toHaveCount(0);
+        ).toBeDisabled();
       }
       await page
         .getByRole("button", { name: "Zakończ trening", exact: true })

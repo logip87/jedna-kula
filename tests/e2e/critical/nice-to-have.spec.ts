@@ -96,7 +96,7 @@ test.describe("nice-to-have refinements", { tag: "@showcase" }, () => {
     );
   });
 
-  test("empty Today keeps the progress status, beta extras and training start without analysis", async ({
+  test("empty Today hides empty analysis and keeps the optional task and direct training start", async ({
     page,
   }) => {
     await seed(page, structuredClone(emptyState));
@@ -104,16 +104,16 @@ test.describe("nice-to-have refinements", { tag: "@showcase" }, () => {
       name: "Czy robię postęp?",
       exact: true,
     });
-    await expect(progress).toContainText("0 / 2");
+    await expect(progress).toHaveCount(0);
     await expect(
-      progress.getByRole("link", { name: "Mój postęp →", exact: true }),
-    ).toHaveAttribute("href", "/progress");
-    const latest = page.getByRole("region", {
-      name: "Ostatni trening",
-      exact: true,
-    });
-    await expect(latest).toContainText("Zapisz trening, aby zobaczyć wyniki.");
-    await expect(latest.getByRole("link")).toHaveCount(0);
+      page.getByRole("region", { name: "Ostatni trening", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByText(
+        "Na początek możesz zostawić ustawienia i od razu zacząć.",
+        { exact: true },
+      ),
+    ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Aktualna forma", exact: true }),
     ).toHaveCount(0);

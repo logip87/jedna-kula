@@ -26,7 +26,7 @@ describe("repeat the last training", () => {
     expect(repeatLastTraining({ ...emptyState, draft }, now)).toBe(draft);
   });
 
-  it("selects the most recently completed full training by date, excluding tests and challenges", () => {
+  it("selects the most recently completed full training by date, excluding missions, tests and challenges", () => {
     const old = {
       ...completedSession("old"),
       completedAt: "2026-10-10T12:00:00Z",
@@ -54,9 +54,15 @@ describe("repeat the last training", () => {
       id: "future",
       completedAt: "2026-10-15T12:00:00Z",
     };
+    const mission = {
+      ...old,
+      id: "mission",
+      missionId: "1",
+      completedAt: "2026-10-13T12:00:00Z",
+    };
     const data = {
       ...emptyState,
-      sessions: [latest, partial, old, test, mastery, future],
+      sessions: [latest, partial, old, mission, test, mastery, future],
     };
     expect(lastRepeatableTraining(data, now)?.id).toBe("latest");
   });
@@ -77,7 +83,7 @@ describe("repeat the last training", () => {
       },
     };
     const data = { ...emptyState, sessions: [previous] };
-    const next = repeatLastTraining(data, now)!;
+    const next = repeatTraining(data, previous, now)!;
     expect(next.id).not.toBe(previous.id);
     expect(next.plan).toEqual(previous.plan);
     expect(next.plan).not.toBe(previous.plan);

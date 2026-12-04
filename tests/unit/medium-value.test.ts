@@ -66,14 +66,14 @@ describe("medium-value product corrections", () => {
       auditNow,
     );
     expect(small).toContain("Puenta 6 m");
-    expect(small).toContain("2 porównywalnych sesji · 12/20 prób");
+    expect(small).toContain("2 porównywalnych sesji · 12 prób");
     const baseline = progressEvidence(
       { ...emptyState, sessions: [varied, ...sessions] },
       auditNow,
     );
     expect(baseline).toContain("24 prób · 4 porównywalnych sesji");
-    expect(baseline).toContain("5 + 5 porównywalnych sesji");
-    expect(baseline).toContain("20 prób w każdej piątce");
+    expect(baseline).toContain("Trend długoterminowy");
+    expect(baseline).not.toContain("5 + 5");
   });
 
   it("retains manually selected junior distance while keeping recommendation evidence at 6–7 m", () => {

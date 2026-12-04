@@ -140,6 +140,7 @@ export interface Session {
   surface?: Surface;
   timedPhase?: number;
   phaseStartedAt?: string;
+  phasePausedAt?: string;
 }
 export interface TrainingBlock {
   title: string;
