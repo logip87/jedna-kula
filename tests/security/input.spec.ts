@@ -16,7 +16,9 @@ test.describe(
         .click();
       await expect(page.getByRole("status")).toHaveText("Profil zapisany.");
       await page.goto("/");
-      await expect(page.locator(".greeting")).toContainText(payload);
+      await expect(page.getByRole("link", { name: "Twój profil", exact: true })).toHaveText("<");
+      await page.getByRole("link", { name: "Twój profil", exact: true }).click();
+      await expect(page.getByLabel("Jak masz na imię?")).toHaveValue(payload);
       await expect(page.locator('img[src="x"]')).toHaveCount(0);
       expect(await page.evaluate(() => Object.hasOwn(window, "qaXss"))).toBe(
         false,
