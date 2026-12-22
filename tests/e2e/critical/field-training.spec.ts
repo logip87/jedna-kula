@@ -7,6 +7,7 @@ import { beginTraining, cachedApp } from "../../support/training";
 // since Playwright would otherwise scroll it into view and hide the regression.
 async function inThumbView(page: Page, controls: Locator) {
   await expect(controls.first()).toBeVisible();
+  await expect(controls.first()).toBeEnabled();
   const boxes = await controls.evaluateAll((elements) =>
     elements.map((e) => {
       const r = e.getBoundingClientRect();
@@ -30,6 +31,19 @@ async function inThumbView(page: Page, controls: Locator) {
     expect(box.height).toBeGreaterThanOrEqual(44);
   }
   expect(await page.evaluate(() => scrollY)).toBe(0);
+}
+
+// Locator.click() may scroll while retrying a temporarily disabled target.
+// Use a single pointer click at the checked position so the driver cannot move
+// the viewport itself during a test that promises zero scrolling.
+async function clickWithoutScrolling(page: Page, control: Locator) {
+  await expect(control).toBeEnabled();
+  const box = await control.boundingBox();
+  expect(box).not.toBeNull();
+  await page.mouse.click(
+    box!.x + box!.width / 2,
+    box!.y + box!.height / 2,
+  );
 }
 
 test.describe("field training P1", { tag: "@showcase" }, () => {
@@ -71,12 +85,13 @@ test.describe("field training P1", { tag: "@showcase" }, () => {
           await inThumbView(page, controls);
           const box = await page.locator(".result-grid").boundingBox();
           expect(box!.y).toBeCloseTo(initial!.y, 1);
-          await page
-            .getByRole("button", {
+          await clickWithoutScrolling(
+            page,
+            page.getByRole("button", {
               name: i % 2 ? "0–30 cm +3 pkt" : "Ponad 100 cm +0 pkt",
               exact: true,
-            })
-            .click();
+            }),
+          );
           clicks++;
         }
         const lastSeries = series === 60 / length - 1;
@@ -85,7 +100,7 @@ test.describe("field training P1", { tag: "@showcase" }, () => {
           exact: true,
         });
         await inThumbView(page, action);
-        await action.click();
+        await clickWithoutScrolling(page, action);
         clicks++;
         if (lastSeries) {
           await expect(
@@ -212,7 +227,10 @@ test.describe("field training P1", { tag: "@showcase" }, () => {
         await expect(
           page.getByRole("button", { name: "Gotowy do strzału", exact: true }),
         ).toHaveCount(0);
-        await page.getByRole("button", { name: "5 pkt", exact: true }).click();
+        await clickWithoutScrolling(
+          page,
+          page.getByRole("button", { name: "5 pkt", exact: true }),
+        );
         clicks++;
       }
       await expect(
