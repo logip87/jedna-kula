@@ -231,7 +231,7 @@ export function Today({ guide }: { guide?: ReactNode }) {
                 {week.count} / {week.target}
               </b>{" "}
               treningi w tym tygodniu · {week.streak} tygodni regularności
-              {week.perfect ? " · Perfect Week" : ""}.
+              {week.perfect ? " · Pełny tydzień" : ""}.
             </p>
             <Link className="text-link" to="/progress">
               Mój postęp →

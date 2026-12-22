@@ -40,7 +40,9 @@ test("first contact: beginner starts without setup gates and understands the sav
       path: testInfo.outputPath("first-contact-start.png"),
     });
   await start.click();
-  await expect(page.getByText(/Zmierz odległość kuli od świnki/)).toBeVisible();
+  await expect(page.getByText(/Zmierz odległość kuli od świnki/)).toHaveCount(
+    0,
+  );
   await expect(
     page.getByRole("region", { name: "Opcjonalny pomiar użycia" }),
   ).toHaveCount(0);

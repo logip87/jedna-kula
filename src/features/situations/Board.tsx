@@ -2,60 +2,68 @@ import type { TacticCase } from "../adventure/data";
 export function TacticBoard({ scenario }: { scenario: TacticCase }) {
   const jack = scenario.jack ?? { x: 150, y: 220 };
   return (
-    <>
+    <div className="tactic-field">
       <svg
         className="tactic-board"
-        viewBox="0 0 300 430"
+        viewBox="0 160 300 176"
         role="img"
         aria-label={scenario.description}
       >
         <rect
-          x="10"
-          y="10"
-          width="280"
-          height="410"
-          rx="18"
+          x="1"
+          y="161"
+          width="298"
+          height="174"
+          rx="14"
           fill="#ede4ce"
-          stroke="#1d1c18"
-          strokeWidth="2"
+          stroke="#c9b895"
         />
-        <circle
-          cx="150"
-          cy="370"
-          r="22"
-          fill="none"
-          stroke="#1d1c18"
-          strokeWidth="3"
-        />
-        <circle cx={jack.x} cy={jack.y} r="5" fill="#a84b20" />
         {scenario.id === "terrain" && (
           <rect x="30" y="270" width="240" height="30" fill="#af9a76" />
         )}
         {scenario.balls.map((b, i) => (
-          <circle
-            key={i}
-            cx={b.x}
-            cy={b.y}
-            r="12"
-            fill={b.team === "own" ? "#ede3cf" : "#1d1c18"}
-            stroke="#1d1c18"
-            strokeWidth="2"
-          />
+          <g key={i} transform={`translate(${b.x} ${b.y})`}>
+            <ellipse cy="5" rx="13" ry="10" fill="#60472d" opacity=".22" />
+            <circle
+              r="11"
+              fill={b.team === "own" ? "#fffdf7" : "#28251e"}
+              stroke="#1d1c18"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M -7 -3 Q -5 -8 1 -8"
+              fill="none"
+              stroke={b.team === "own" ? "#c5b899" : "#aaa395"}
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </g>
         ))}
-        <text x="150" y="407" textAnchor="middle" fontSize="13">
-          KÓŁKO
-        </text>
+        <circle
+          cx={jack.x}
+          cy={jack.y}
+          r="5"
+          fill="#e45615"
+          stroke="#722d10"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M150 326v-14m-5 5 5-5 5 5"
+          stroke="#69583f"
+          strokeWidth="2"
+          fill="none"
+        />
       </svg>
-      <p className="muted small">
-        Widok poglądowy, bez skali. Jasne kule — Twoje, ciemne — rywala,
-        pomarańczowa — świnka.
+      <p className="tactic-key small">
+        <span>Twoje</span>
+        <span>Rywala</span>
+        <span>Świnka</span>
       </p>
-      <p className="notice">
-        Świnka: {scenario.distance ?? 7} m · teren:{" "}
-        {scenario.surface ?? "Drobny żwir"}. Ryzyko strzału:{" "}
-        {scenario.shotRisk ?? "zależne od wejścia"}.
+      <p className="small">
+        {scenario.distance ?? 7} m · {scenario.surface ?? "Drobny żwir"} ·
+        Ryzyko strzału: {scenario.shotRisk ?? "zależne od wejścia"}
       </p>
-    </>
+    </div>
   );
 }
 export function TacticalFeedback({

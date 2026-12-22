@@ -180,9 +180,6 @@ export function Match() {
           <section className="card match-board" aria-label="Tablica meczu">
             {game.names.map((name, side) => (
               <div className="match-side" key={side}>
-                <p className="eyebrow">
-                  {game.size === 1 ? "ZAWODNIK" : "DRUŻYNA"} {side + 1}
-                </p>
                 <h2>{name}</h2>
                 <div
                   className="match-score"
@@ -191,7 +188,6 @@ export function Match() {
                 >
                   {totals[side]}
                 </div>
-                <p className="match-ball-count">Punkty za rozdanie</p>
                 <div className="match-balls">
                   {Array.from({ length: ballCount(game.size) }, (_, index) => (
                     <button

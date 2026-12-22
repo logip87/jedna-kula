@@ -17,6 +17,8 @@ import {
   Activity,
   ArrowRight,
   Check,
+  LockKeyhole,
+  Info,
 } from "lucide-react";
 import { useApp } from "../../app-context";
 import { localDay } from "../../domain";
@@ -91,18 +93,15 @@ export function Development() {
           value={level.progress}
           max={level.needed}
         />
-        <p>
-          {level.needed - level.progress} XP do kolejnego poziomu. XP nie mierzy
-          umiejętności.
-        </p>
+        <p>{level.needed - level.progress} XP do kolejnego poziomu.</p>
         <details>
           <summary>Za co dostaję XP?</summary>
           <p>
-            Pełna seria minimum 6 rzutów: 35 XP, test: 50 XP. Bonus za rekord,
-            powrót do priorytetu lub misję. Maksymalnie dwie serie nagradzane
-            dziennie. Mental i ciało: po 20 XP, najwyżej raz dziennie dla
-            każdego rodzaju. Nowe lekcje też mają limit. Import i ponowne
-            otwarcie wyniku nie dodają XP.
+            XP nie mierzy umiejętności. Pełna seria minimum 6 rzutów: 35 XP,
+            test: 50 XP. Bonus za rekord, powrót do priorytetu lub misję.
+            Maksymalnie dwie serie nagradzane dziennie. Mental i ciało: po 20
+            XP, najwyżej raz dziennie dla każdego rodzaju. Nowe lekcje też mają
+            limit. Import i ponowne otwarcie wyniku nie dodają XP.
           </p>
         </details>
       </section>
@@ -121,16 +120,28 @@ export function Development() {
           </Link>
         </section>
       )}
-      <section>
-        <h2>Skill Tree</h2>
-        <p className="muted">
-          Poziomy puenty, strzału i lobu wymagają 2 pełnych testów kontrolnych w
-          tych samych warunkach. Zwykłe treningi zapisują wyniki i XP, ale nie
-          zastępują testów. Kreska oznacza brak wystarczających danych.
-        </p>
+      <section className="card skill-panel">
+        <h2>Umiejętności</h2>
+        <details className="form-info">
+          <summary aria-label="Jak liczymy poziomy umiejętności?">
+            <Info size={20} />
+          </summary>
+          <p className="muted">
+            Poziomy puenty, strzału i lobu wymagają 2 pełnych testów kontrolnych
+            w tych samych warunkach. Zwykłe treningi zapisują wyniki i XP, ale
+            nie zastępują testów. Kreska oznacza brak wystarczających danych.
+          </p>
+          {scores
+            .filter((s) => !["point", "shoot", "lob"].includes(s.id))
+            .map((s) => (
+              <p key={s.id}>
+                <b>{s.name}</b> {s.evidence}
+              </p>
+            ))}
+        </details>
         <div className="development-skills">
           {scores.map((s) => (
-            <article className="card" key={s.id}>
+            <article key={s.id}>
               <div className="development-skill-title">
                 <h3>{s.name}</h3>
                 <strong>
@@ -143,7 +154,9 @@ export function Development() {
                 value={s.level ?? 0}
                 max={10}
               />
-              <p>{s.evidence}</p>
+              {s.level !== null && ["point", "shoot", "lob"].includes(s.id) && (
+                <p>{s.evidence}</p>
+              )}
               {["point", "shoot", "lob"].includes(s.id) && (
                 <Link
                   className="text-link"
@@ -188,62 +201,53 @@ export function Week() {
   return (
     <div className="coach-page">
       <PageTitle title="Mój tydzień" />
-      <section className="card config">
+      <section className="card config compact-controls week-card">
         <h2>
-          {week.count} / {week.target} sesji w tym tygodniu
+          <strong>
+            {week.count}/{week.target}
+          </strong>{" "}
+          sesji w tym tygodniu
         </h2>
         <progress
           aria-label="Sesje w tygodniu"
           value={Math.min(week.count, week.target)}
           max={week.target}
         />
-        <p>
-          {week.streak} tygodni regularnego treningu. Bieżący nieukończony
-          tydzień nie przerywa serii.
-        </p>
         {week.perfect && (
-          <p className="success">
-            <Check size={20} /> Perfect Week — cel tygodnia wykonany.
+          <p>
+            <Check size={18} /> Cel tygodnia osiągnięty
           </p>
         )}
-        <label>
-          Cel tygodnia
-          <select
-            value={week.target}
-            disabled={busy}
-            onChange={(e) =>
-              void save(changeWeeklyGoal(state, Number(e.target.value)))
-            }
-          >
+        <fieldset disabled={busy}>
+          <legend>Cel tygodnia</legend>
+          <div className="week-target">
             {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-              <option key={n} value={n}>
-                {n} sesji
-              </option>
+              <button
+                key={n}
+                aria-pressed={week.target === n}
+                onClick={() => void save(changeWeeklyGoal(state, n))}
+              >
+                {n}
+              </button>
             ))}
-          </select>
-        </label>
-        <p className="muted small">
-          Zmieniasz cel bieżącego tygodnia. Cele wcześniejszych tygodni zostają
-          zachowane. Liczą się pełne sesje z minimum 6 rzutami.
+          </div>
+        </fieldset>
+        <p>
+          Pełny tydzień · seria: <b>{week.streak}</b>
         </p>
-        <div className="development-milestones">
-          {[2, 4, 8, 12].map((n) => (
-            <span
-              key={n}
-              className={
-                state.awards?.some((a) => a.id === `perfect:${n}`)
-                  ? "earned"
-                  : ""
-              }
-            >
-              Perfect Week × {n}
-            </span>
-          ))}
+        <div className="development-milestones week-badges">
+          {[2, 4, 8, 12].map((n) => {
+            const earned = state.awards?.some((a) => a.id === `perfect:${n}`);
+            return (
+              <span key={n} className={earned ? "earned" : ""}>
+                {earned && <Check size={14} aria-label="Zdobyto" />}×{n}
+              </span>
+            );
+          })}
         </div>
       </section>
-      <section className="card config">
-        <p className="eyebrow">JEDNO WYZWANIE · OPCJONALNE</p>
-        <h2>{challenge.title}</h2>
+      <section className="card config compact-controls">
+        <h2>Wyzwanie tygodnia</h2>
         <p>
           {challenge.count} / {challenge.target}
           {challenge.complete ? " · wykonane" : ""}
@@ -254,7 +258,7 @@ export function Week() {
           max={challenge.target}
         />
         <label>
-          Wyzwanie tego tygodnia
+          <span className="sr-only">Wyzwanie tego tygodnia</span>
           <select
             value={challenge.kind}
             disabled={busy}
@@ -288,20 +292,36 @@ export function Week() {
 export function Goals() {
   const { state, save, busy } = useApp();
   const goals = state.coaching?.goals ?? [];
-  const canAdd = createMicroGoal(state) !== state;
+  const proposal = createMicroGoal(state);
+  const goal =
+    proposal !== state ? proposal.coaching?.goals?.at(-1) : undefined;
+  const labels = {
+    point: "puentę",
+    shoot: "strzał",
+    lob: "lob",
+    boundary: "puentę przy linii",
+    target: "celność",
+  };
   return (
     <div className="coach-page">
       <PageTitle title="Mikrocele" />
-      <section className="card config">
+      <section className="card config compact-controls">
         <h2>Wybierz następny krok</h2>
+        {goal && (
+          <p>
+            Skuteczność: <b>{goal.baseline}%</b> → cel: <b>{goal.target}%</b>
+          </p>
+        )}
         <button
           className="button"
-          disabled={busy || !canAdd}
+          disabled={busy || !goal}
           onClick={() => void save(createMicroGoal(state))}
         >
-          Zapisz cel dla słabszego elementu
+          {goal?.mode
+            ? `Popraw ${labels[goal.mode]} na ${goal.distance} m`
+            : "Cel skuteczności"}
         </button>
-        {!canAdd && (
+        {!goal && (
           <p className="muted">
             Potrzebujemy próbek do rekomendacji albo ten wariant ma już aktywny
             cel.
@@ -354,49 +374,83 @@ export function Mastery() {
   const { state, save, busy } = useApp();
   const navigate = useNavigate();
   const [error, setError] = useState("");
+  const [tiers, setTiers] = useState<
+    Record<string, "mastery" | "legendary" | "training">
+  >({});
   return (
     <div className="coach-page">
       <PageTitle title="Próby mistrzowskie" />
-      <p className="notice">
-        Odblokowanie: dwie pełne serie w tych samych warunkach, razem minimum 20
-        prób, każda z minimum 60% trafień. Mastery: 8/10. Legendary: 8/10 na
-        losowych dystansach. Jedna próba na ustawienie. Możesz poprawić ostatni
-        wpis. W lobie liczy się pierwsze lądowanie.
-      </p>
+      <details className="rules-notes mastery-help">
+        <summary>Jak odblokować?</summary>
+        <p>
+          W dwóch ostatnich pełnych seriach w tych samych warunkach uzyskaj po
+          min. 60% trafień, łącznie min. 20 prób. W lobie liczy się pierwsze
+          lądowanie.
+        </p>
+        <p>
+          Mistrz: 8/10 na stałym dystansie. Legenda: 8/10 na losowych dystansach
+          po zdobyciu Mistrza. Możesz poprawić ostatni wpis.
+        </p>
+      </details>
       {error && <p role="alert">{error}</p>}
       {masteryDrills.map((id) => {
         const p = exerciseProgress(state, id);
         const d = drills.find((d) => d.id === id)!;
+        const previous = p.qualifyingSession;
+        const tier = p.unlocked
+          ? (tiers[id] ?? (p.mastery ? "legendary" : "mastery"))
+          : "training";
         return (
-          <section className="card config" key={id}>
-            <p className="eyebrow">{p.stage}</p>
+          <section
+            className="card config compact-controls mastery-card"
+            key={id}
+          >
             <h2>{d.name}</h2>
             <div className="development-milestones">
               <span className={p.mastery ? "earned" : ""}>
-                Mastery {p.mastery ? "✓" : ""}
+                {!p.unlocked && (
+                  <LockKeyhole size={14} aria-label="Zablokowane" />
+                )}{" "}
+                Mistrz {p.mastery && "✓"}
               </span>
               <span className={p.legendary ? "earned" : ""}>
-                Legendary {p.legendary ? "✓" : ""}
+                {!p.mastery && (
+                  <LockKeyhole size={14} aria-label="Zablokowane" />
+                )}{" "}
+                Legenda {p.legendary && "✓"}
               </span>
             </div>
-            <p>
-              {p.unlocked
-                ? "Masz podstawę do próby mistrzowskiej."
-                : "Najpierw utrwal wyniki w zwykłym treningu."}
-            </p>
-            <Link className="secondary" to={`/training/${id}`}>
-              Trenuj i utrwal
-            </Link>
-            {(["mastery", "legendary"] as const).map((tier) => (
+            {!p.unlocked ? (
+              <p>
+                {previous
+                  ? `Jeszcze 1 seria na ${previous.plan[0].distance} m w tych samych warunkach. Ostatnio: ${previous.results.length} prób. Łącznie potrzeba 20 prób i min. 60% w każdej serii.`
+                  : "Brakuje 2 serii po min. 60% trafień."}
+              </p>
+            ) : (
+              <label>
+                Wybierz trening
+                <select
+                  value={tier}
+                  onChange={(e) =>
+                    setTiers({ ...tiers, [id]: e.target.value as typeof tier })
+                  }
+                >
+                  <option value="training">Zwykły trening</option>
+                  <option value="mastery">Mistrz · 8/10</option>
+                  {p.mastery && (
+                    <option value="legendary">Legenda · 8/10</option>
+                  )}
+                </select>
+              </label>
+            )}
+            {tier === "training" ? (
+              <Link className="secondary" to={`/training/${id}`}>
+                Trenuj i utrwal
+              </Link>
+            ) : (
               <button
                 className="button"
-                key={tier}
-                disabled={
-                  busy ||
-                  !!state.draft ||
-                  !p.unlocked ||
-                  (tier === "legendary" && !p.mastery)
-                }
+                disabled={busy || !!state.draft}
                 onClick={async () => {
                   try {
                     const session = createMastery(state, id, tier);
@@ -411,9 +465,9 @@ export function Mastery() {
                   }
                 }}
               >
-                {tier === "mastery" ? "Próba Mastery" : "Próba Legendary"}
+                {tier === "mastery" ? "Próba Mistrza" : "Próba Legendy"}
               </button>
-            ))}
+            )}
           </section>
         );
       })}
@@ -516,28 +570,6 @@ export function PracticeLibrary({ kind }: { kind: "mental" | "physical" }) {
           </Link>
         </section>
       )}
-      {kind === "physical" && recommended && !physicalDraft && (
-        <section className="card practice-recommendation">
-          <p className="eyebrow">DZISIAJ POLECAM</p>
-          <h2>{recommended.module.category}</h2>
-          <p>Około {minutes} min</p>
-          <p>{recommended.reason}</p>
-          <button
-            className="button"
-            disabled={busy}
-            onClick={async () => {
-              if (
-                await save(
-                  startPractice(state, recommended.module.id, minutes, variant),
-                )
-              )
-                navigate("/coach/practice/session");
-            }}
-          >
-            Zacznij: {recommended.module.category.toLowerCase()}
-          </button>
-        </section>
-      )}
       {last && (
         <p className="success">
           Ostatni moduł zapisany:{" "}
@@ -576,9 +608,18 @@ export function PracticeLibrary({ kind }: { kind: "mental" | "physical" }) {
           </div>
         </section>
       )}
-      <section className="card config">
+      <section
+        className={
+          kind === "physical"
+            ? "card config compact-controls physical-picker"
+            : "card config"
+        }
+      >
         {kind === "physical" ? (
           <>
+            {recommended && !physicalDraft && (
+              <h2>{recommended.module.category}</h2>
+            )}
             <label>
               Wariant
               <select
@@ -601,26 +642,43 @@ export function PracticeLibrary({ kind }: { kind: "mental" | "physical" }) {
                     className={n === minutes ? "selected" : ""}
                     onClick={() => setMinutes(n)}
                   >
-                    Około {n} min
+                    {n} min
                   </button>
                 ))}
               </div>
             </fieldset>
-            <p>
-              To ogólne przygotowanie ruchowe przed pétanque, nie program
-              leczenia urazów.
+            <p className="small">
+              {variant === "junior" && "Ćwicz z dorosłym. "}Ruszaj się
+              spokojnie, w wygodnym zakresie. Przerwij, jeśli poczujesz ból.
             </p>
-            <p>
-              {variant === "junior"
-                ? "Krótsze zakresy i mniej powtórzeń. Ćwicz z dorosłym."
-                : "Wykonuj ruchy spokojnie, w wygodnym zakresie. Jeśli pojawia się ból, zakończ ćwiczenie."}
-            </p>
+            {recommended && !physicalDraft && (
+              <button
+                className="button"
+                disabled={busy || !!draft}
+                onClick={async () => {
+                  if (
+                    await save(
+                      startPractice(
+                        state,
+                        recommended.module.id,
+                        minutes,
+                        variant,
+                      ),
+                    )
+                  )
+                    navigate("/coach/practice/session");
+                }}
+              >
+                Zacznij: {recommended.module.category.toLowerCase()}
+              </button>
+            )}
             <details>
               <summary>Jak wygląda moduł?</summary>
               <p>
-                Czas jest orientacyjny i obejmuje instrukcje oraz spokojne
-                przejścia. Wersja około 10 min dodaje proste, spokojne ruchy.
-                Możesz przerwać moduł bez zaliczenia i wrócić do niego później.
+                To rozgrzewka, nie leczenie urazów. Czas jest orientacyjny i
+                obejmuje instrukcje oraz spokojne przejścia. Wersja około 10 min
+                dodaje proste, spokojne ruchy. Możesz przerwać moduł bez
+                zaliczenia i wrócić do niego później.
               </p>
             </details>
           </>
@@ -906,87 +964,111 @@ export function Competition() {
     state.coaching?.competition?.date ?? localDay(new Date()),
   );
   const [saved, setSaved] = useState(false);
+  const [editing, setEditing] = useState(!state.coaching?.competition);
+  const formatDate = (iso: string) => iso.split("-").reverse().join(".");
   const days = daysUntilCompetition(state);
   const session = competitionTraining(state);
-  const quick = (n: number) => {
+  const quickDate = (n: number) => {
     const d = new Date();
     d.setDate(d.getDate() + n);
-    setDate(localDay(d));
-    setSaved(false);
+    return localDay(d);
   };
   return (
     <div className="coach-page">
       <PageTitle title="Mam zawody" />
-      <form
-        className="card config"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          if (
-            await save({
-              ...state,
-              coaching: {
-                weeklyGoals: [],
-                ...state.coaching,
-                competition: { date },
-              },
-            })
-          )
-            setSaved(true);
-        }}
-      >
-        <label>
-          Data zawodów
-          <input
-            type="date"
-            required
-            min={localDay(new Date())}
-            value={date}
-            onChange={(e) => {
-              setDate(e.target.value);
-              setSaved(false);
-            }}
-          />
-        </label>
-        <fieldset>
-          <legend>Zawody za…</legend>
-          <div className="filters">
-            {[1, 3, 7, 14].map((n) => (
-              <button type="button" key={n} onClick={() => quick(n)}>
-                {n} {n === 1 ? "dzień" : "dni"}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <button className="button" disabled={busy}>
-          Zapisz termin zawodów
-        </button>
-        {saved && (
-          <p role="status">
-            Termin zapisany. Dzisiaj uwzględni przygotowanie do zawodów.
-          </p>
-        )}
-        {state.coaching?.competition && (
-          <button
-            type="button"
-            className="secondary"
-            disabled={busy}
-            onClick={() =>
-              void save({
+      {state.coaching?.competition && !editing ? (
+        <div className="competition-date">
+          <b role="status">
+            {saved ? "Termin zapisany" : "Termin zawodów"} ·{" "}
+            {formatDate(state.coaching.competition.date)}
+          </b>
+          <button className="secondary" onClick={() => setEditing(true)}>
+            Zmień
+          </button>
+        </div>
+      ) : (
+        <form
+          className="card config compact-controls competition-form"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (
+              await save({
                 ...state,
                 coaching: {
                   weeklyGoals: [],
                   ...state.coaching,
-                  competition: undefined,
+                  competition: { date },
                 },
               })
+            ) {
+              setSaved(true);
+              setEditing(false);
             }
-          >
-            Usuń termin
+          }}
+        >
+          <label>
+            Data zawodów
+            <span className="date-control">
+              <input
+                type="date"
+                required
+                min={localDay(new Date())}
+                value={date}
+                onChange={(e) => {
+                  setDate(e.target.value);
+                  setSaved(false);
+                }}
+              />
+              <span aria-hidden="true">
+                {date ? formatDate(date) : "dd.mm.rrrr"}{" "}
+                <CalendarDays size={20} />
+              </span>
+            </span>
+          </label>
+          <fieldset>
+            <legend>Zawody za…</legend>
+            <div className="filters">
+              {[1, 3, 7, 14].map((n) => (
+                <button
+                  type="button"
+                  key={n}
+                  aria-pressed={date === quickDate(n)}
+                  onClick={() => {
+                    setDate(quickDate(n));
+                    setSaved(false);
+                  }}
+                >
+                  {n} {n === 1 ? "dzień" : "dni"}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <button className="button" disabled={busy}>
+            Zapisz termin zawodów
           </button>
-        )}
-      </form>
+          {state.coaching?.competition && (
+            <button
+              type="button"
+              className="secondary"
+              disabled={busy}
+              onClick={() =>
+                void save({
+                  ...state,
+                  coaching: {
+                    weeklyGoals: [],
+                    ...state.coaching,
+                    competition: undefined,
+                  },
+                })
+              }
+            >
+              Usuń termin
+            </button>
+          )}
+        </form>
+      )}
       {session && (
-        <section className="card config">
+        <section className="card config compact-controls competition-plan">
           <h2>
             {days === 0
               ? "Dzień zawodów"

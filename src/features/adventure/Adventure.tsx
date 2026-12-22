@@ -14,7 +14,6 @@ import {
   Target,
   Sparkles,
   Trophy,
-  Flag,
 } from "lucide-react";
 import { useApp } from "../../app-context";
 import { lessons } from "../../data";
@@ -458,8 +457,6 @@ export function MissionDetail() {
         subtitle={`${attempts} prób · ${[...new Set(distances)].join(" i ")} m · około ${config.audience === "junior" ? 10 : 20} min`}
       />
       <section className="mission-brief">
-        <Flag size={28} />
-        <h2>Twoje zadanie</h2>
         <p>
           {index === 17
             ? recommendation.reason
@@ -473,21 +470,17 @@ export function MissionDetail() {
             ekranie mają pierwszeństwo przed opisem wariantu podstawowego.
           </p>
         )}
-        <p>
-          <b>Przygotuj:</b> kółko, miarkę, świnkę, kule i miejsce do ćwiczenia.
-        </p>
-        <p className="cue">„{mission.cue}”</p>
-        <p>
-          <b>Po co to robisz?</b> Budujesz powtarzalność i dane, które pomogą
-          porównać kolejne treningi.
-        </p>
       </section>
-      <div className="card">
-        <h2>Przed pierwszym rzutem</h2>
-        <p>
-          Rozruszaj się i wykonaj kilka swobodnych prób. Zaznacz kierunek każdej
-          kuli — mapa pomoże wybrać następne zadanie.
-        </p>
+      {state.draft ? (
+        <Link className="primary" to="/session">
+          Wznów otwarty trening
+        </Link>
+      ) : (
+        <button className="primary" disabled={busy} onClick={begin}>
+          Rozpocznij serię {attempts} prób <ArrowRight size={20} />
+        </button>
+      )}
+      <div className="mission-extras">
         {mission.mode === "lob" && (
           <LobSetup
             distance={distances[0]}
@@ -509,19 +502,6 @@ export function MissionDetail() {
           </Link>
         )}
       </div>
-      <p className="muted">
-        Misja zaliczona po zapisaniu wszystkich {attempts} prób. Pudła też są
-        częścią nauki.
-      </p>
-      {state.draft ? (
-        <Link className="primary" to="/session">
-          Wznów otwarty trening
-        </Link>
-      ) : (
-        <button className="primary" disabled={busy} onClick={begin}>
-          Rozpocznij serię {attempts} prób <ArrowRight size={20} />
-        </button>
-      )}
       <Link
         className="secondary"
         to={`/training/${mission.drillId}?level=easy`}
@@ -775,13 +755,6 @@ export function Tactics() {
     <div className="adventure-page">
       <AdventureBack />
       <AdventureHeading title="Taktyka" />
-      <p className="tactic-intro">
-        <b>
-          Twój wybór zostanie zapisany, a następnie zobaczysz zalety, ryzyko i
-          alternatywę.
-        </b>{" "}
-        To ćwiczenie decyzji, nie ocena skuteczności rzutu.
-      </p>
       <label>
         Sytuacja
         <select value={selected} onChange={(e) => setSelected(e.target.value)}>
@@ -799,7 +772,6 @@ export function Tactics() {
         </span>
       </div>
       <TacticBoard scenario={scenario} />
-      <h2>{scenario.title}</h2>
       <p>{scenario.description}</p>
       <CountBeforeChoice
         key={scenario.id}

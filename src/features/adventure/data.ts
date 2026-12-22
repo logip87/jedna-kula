@@ -16,7 +16,7 @@ export const missions: Mission[] = [
     drillId: "point-basic",
     mode: "point",
     distances: [6],
-    goal: "Ustaw świnkę na 6 m. Zapisz 6 prób, żeby poznać swój punkt startowy.",
+    goal: "Ustaw świnkę na 6 m. Zapisz 6 prób.",
     cue: "Sprawdź dystans. Rzuć spokojnie.",
     lesson: "one",
   },
@@ -74,7 +74,7 @@ export const missions: Mission[] = [
     drillId: "target",
     mode: "target",
     distances: [7],
-    goal: "Wyznacz cel i wykonaj pełną serię. Nie musisz trafiać za każdym razem, żeby zrobić postęp.",
+    goal: "Wyznacz cel i wykonaj pełną serię.",
     cue: "Powtarzam przygotowanie.",
   },
   {
@@ -115,7 +115,7 @@ export const missions: Mission[] = [
     drillId: "point-basic",
     mode: "point",
     distances: [8],
-    goal: "Zapisz serię na 8 m. Nie gonimy wyniku — poznajemy nową odległość.",
+    goal: "Zapisz serię na 8 m.",
     cue: "Więcej odległości, ten sam spokój.",
   },
   {

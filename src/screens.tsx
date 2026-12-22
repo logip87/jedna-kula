@@ -1,5 +1,4 @@
 import { InstallHelp } from "./InstallHelp";
-import { ScoringMeaning } from "./features/coaching/ScoringMeaning";
 import { usePauseWhenHidden } from "./usePauseWhenHidden";
 import { repeatTraining } from "./features/coaching/repeat";
 import { useThrowInput } from "./useThrowInput";
@@ -63,12 +62,7 @@ import {
   ChartNoAxesCombined,
   Check,
   Trophy,
-  CircleDot,
-  Crosshair,
-  Wind,
-  Shuffle,
   Flag,
-  Focus,
   Download,
   History,
   User,
@@ -128,20 +122,6 @@ const date = (s: string) =>
     month: "long",
     year: "numeric",
   });
-const iconMap: Record<string, typeof Target> = {
-  Puenta: CircleDot,
-  Strzał: Crosshair,
-  Lob: Wind,
-  "Gra przy linii": Flag,
-  "Różne odległości": Shuffle,
-  Precyzja: Focus,
-  "Gra sytuacyjna": Target,
-  "Trening mieszany": Shuffle,
-};
-function CategoryIcon({ category }: { category: string }) {
-  const Icon = iconMap[category] ?? Target;
-  return <Icon size={24} />;
-}
 function Heading({
   eyebrow,
   title,
@@ -307,7 +287,6 @@ export function Library() {
                   <h3>{drill.name}</h3>
                   <span className="tag">{drill.category}</span>
                 </div>
-                <p className="muted">{drill.description}</p>
                 <div className="recommendation-why">
                   <b>Dlaczego to widzisz</b>
                   <span>{item.reason}</span>
@@ -387,7 +366,6 @@ export function Library() {
               <h2>{d.name}</h2>
               <span className="tag">{d.category}</span>
             </div>
-            <p className="muted">{d.description}</p>
             <span className="drill-level">
               {beginnerIds.includes(d.id)
                 ? "Dobry pierwszy krok"
@@ -506,9 +484,7 @@ export function Detail() {
   return (
     <>
       <Back to={`/training${location.search}`} />
-      <Heading eyebrow={d.category.toUpperCase()} title={d.name}>
-        {d.description}
-      </Heading>
+      <h1 className="drill-name">{d.name}</h1>
       {d.test && (
         <p className="notice">
           TEST · ustalony plan 20 prób. Wynik pełnej serii porównamy z
@@ -559,20 +535,14 @@ export function Detail() {
               </select>
             </label>
           )}
-          <div className="direction-setting">
-            <label className="adventure-checkbox">
-              <input
-                type="checkbox"
-                checked={trackDirections}
-                onChange={(e) => setTrackDirections(e.target.checked)}
-              />
-              Zapisuj kierunki do mapy rzutów
-            </label>
-            <p className="muted small">
-              Ustawienia już czekają. Możesz po prostu zacząć lub dopasować je
-              do siebie.
-            </p>
-          </div>
+          <label className="adventure-checkbox">
+            <input
+              type="checkbox"
+              checked={trackDirections}
+              onChange={(e) => setTrackDirections(e.target.checked)}
+            />
+            Zapisuj kierunki do mapy rzutów
+          </label>
           <label>
             Poziom
             <select
@@ -590,10 +560,6 @@ export function Detail() {
               ))}
             </select>
           </label>
-          <p className="muted small">
-            Poziom ustawia proponowaną odległość i wielkość celu. Możesz je
-            zmienić.
-          </p>
           {isSharedSeriesDrill(d.id) ? (
             <SeriesFields
               distances={d.distances}
@@ -1107,20 +1073,6 @@ export function Active() {
       )}
       {(!d.timed || phase === 1 || phase === 2) && (
         <>
-          <div className="session-progress">
-            <span>
-              Rzut {s.results.length + 1}
-              {!d.timed && ` / ${s.plan.length}`}
-            </span>
-            <b>{s.score} pkt</b>
-          </div>
-          {!d.timed && (
-            <progress
-              aria-label="Postęp treningu"
-              value={s.results.length}
-              max={s.plan.length}
-            />
-          )}
           {item.phase && (
             <p className="eyebrow">
               {item.phase} {item.role && `· ${item.role}`}
@@ -1252,10 +1204,24 @@ export function Active() {
           )}
           {s.trackDirections && directionFields}
           <section className="throw-controls" aria-label="Zapis rzutu">
-            <h2 className="result-title">
-              {mode === "lob" ? "Gdzie zatrzymała się kula?" : "Jak poszło?"}
-            </h2>
-            <ScoringMeaning mode={mode} targetSize={s.targetSize} />
+            {mode === "lob" && (
+              <h2 className="result-title">Gdzie zatrzymała się kula?</h2>
+            )}
+            <div className="session-progress">
+              <span>
+                Rzut {s.results.length + 1}
+                {!d.timed && ` / ${s.plan.length}`}
+              </span>
+              <b>{s.score} pkt</b>
+            </div>
+            {!d.timed && (
+              <progress
+                aria-label="Postęp treningu"
+                value={s.results.length}
+                max={s.plan.length}
+              />
+            )}
+
             <div className="result-grid">
               {choices[mode].map((c, i) => (
                 <button
@@ -1282,22 +1248,11 @@ export function Active() {
               ))}
             </div>
             <p className="save-status" role="status">
-              {busy ? (
-                "Zapisywanie…"
-              ) : (
-                <>
-                  <span>
-                    Postęp: {s.results.length}/
-                    {d.timed ? "bez limitu" : s.plan.length} rzutów. Możesz
-                    wrócić.
-                  </span>
-                  <span>
-                    {s.results.length
-                      ? `Ostatni: ${s.results.at(-1)!.result}`
-                      : "\u00a0"}
-                  </span>
-                </>
-              )}
+              {busy
+                ? "Zapisywanie…"
+                : s.results.length
+                  ? `Ostatni: ${s.results.at(-1)!.result}`
+                  : ""}
             </p>
             <button
               className="undo"
@@ -1704,7 +1659,7 @@ function Result({
           <p>
             {masteryHits(session)}/10{" "}
             {d.mode === "lob" ? "trafień w lądowanie" : "trafień"} · cel 8/10 ·{" "}
-            {session.mastery.tier === "mastery" ? "Mastery" : "Legendary"}.{" "}
+            {session.mastery.tier === "mastery" ? "Mistrz" : "Legenda"}.{" "}
             {session.results.length !== 10
               ? "Niepełna seria nie odblokowuje oznaczenia."
               : readonly
@@ -1940,18 +1895,11 @@ export function HistoryPage() {
                       className="card history-item"
                       to={`/history/${s.id}`}
                     >
-                      <div className="icon-box">
-                        <CategoryIcon
-                          category={
-                            drills.find((d) => d.id === s.drillId)!.category
-                          }
-                        />
-                      </div>
                       <div>
                         <h3>{drills.find((d) => d.id === s.drillId)!.name}</h3>
                         <p className="muted">
-                          {date(s.completedAt!)} · {outcome.distances} ·{" "}
-                          {s.kind === "test" ? "TEST" : "TRENING"}
+                          {date(s.completedAt!)} · {outcome.distances}
+                          {s.kind === "test" && " · TEST"}
                           {s.drillId === "complete"
                             ? isCompletedTraining(s)
                               ? " · UKOŃCZONE ETAPY"
@@ -1961,8 +1909,7 @@ export function HistoryPage() {
                               : ""}
                         </p>
                         <p>
-                          {outcome.hits}/{s.results.length} {outcome.metric} ·{" "}
-                          {outcome.rate}% skuteczności
+                          {outcome.hits}/{s.results.length} · {outcome.rate}%
                         </p>
                         {delta !== null && (
                           <p className="muted small">
@@ -2313,7 +2260,7 @@ export function ProgressPage() {
         </Link>
       </section>
       <Link className="secondary" to="/coach/development">
-        Skill Tree · poziomy techniczne z testów
+        Umiejętności · poziomy techniczne z testów
       </Link>
       <p className="muted small">
         Poziomy puenty, strzału i lobu wymagają 2 pełnych testów kontrolnych w

@@ -406,7 +406,7 @@ export function awardDevelopment(
       if (!awards.some((a) => a.id === id))
         awards.push({
           id,
-          name: `${s.mastery.tier === "mastery" ? "Mastery" : "Legendary"} · ${drills.find((d) => d.id === s.drillId)?.name ?? "ćwiczenie"}`,
+          name: `${s.mastery.tier === "mastery" ? "Mistrz" : "Legenda"} · ${drills.find((d) => d.id === s.drillId)?.name ?? "ćwiczenie"}`,
           description: "8/10 w pełnej próbie jednej szansy.",
           unlockedAt: s.completedAt!,
           sourceSessionId: s.id,
@@ -436,7 +436,7 @@ export function awardDevelopment(
       )
         awards.push({
           id: `perfect:${milestone}`,
-          name: `Perfect Week × ${milestone}`,
+          name: `Pełny tydzień × ${milestone}`,
           description: `${milestone} ukończonych tygodni w serii.`,
           unlockedAt: now.toISOString(),
         });
@@ -472,22 +472,26 @@ export function exerciseProgress(state: State, drillId: string) {
     const key = conditionKey(s, mode, distance);
     groups.set(key, [...(groups.get(key) ?? []), s]);
   }
-  const sample = [...groups.values()]
-    .filter((g) => g.length >= 2)
+  const recent = [...groups.values()]
     .map((g) =>
       g
         .sort((a, b) => Date.parse(a.completedAt!) - Date.parse(b.completedAt!))
         .slice(-2),
     )
-    .filter(
-      (g) =>
-        g.reduce((n, s) => n + s.results.length, 0) >= 20 &&
-        g.every((s) => percent(masteryHits(s), s.results.length) >= 60),
-    )
+
     .sort(
       (a, b) =>
         Date.parse(b.at(-1)!.completedAt!) - Date.parse(a.at(-1)!.completedAt!),
-    )[0];
+    );
+  const qualifies = (s: Session) =>
+    percent(masteryHits(s), s.results.length) >= 60;
+  const sample = recent.find(
+    (g) =>
+      g.length === 2 &&
+      g.reduce((n, s) => n + s.results.length, 0) >= 20 &&
+      g.every(qualifies),
+  );
+  const previous = recent.map((g) => g.at(-1)!).find(qualifies);
   const passed = (tier: "mastery" | "legendary") =>
     !!state.awards?.some((a) => a.id === `${tier}:${drillId}`) ||
     state.sessions.some(
@@ -502,6 +506,7 @@ export function exerciseProgress(state: State, drillId: string) {
     legendary = passed("legendary");
   return {
     sample: sample?.at(-1) ?? null,
+    qualifyingSession: previous,
     unlocked: !!sample || mastery,
     mastery,
     legendary,

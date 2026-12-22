@@ -245,22 +245,21 @@ export function DuelTraining() {
   return (
     <div className="adventure-page field-duel">
       <AdventureBack />
-      <AdventureHeading
-        eyebrow={`RUNDA ${Math.floor(draft.scores.length / 2) + 1} / ${draft.rounds}`}
-        title={`Teraz: ${draft.names[player]}`}
-        subtitle={`${draft.mode === "point" ? "Puenta" : "Strzał"} · ${draft.distance} m · jedna kula, potem zmiana osoby`}
-      />
-      <progress
-        value={draft.scores.length}
-        max={draft.rounds * 2}
-        aria-label="Postęp treningu w parze"
-      />
+      <h1 className="sr-only" aria-live="polite">
+        Teraz: {draft.names[player]}
+      </h1>
+      <p className="duel-round">
+        Runda {Math.floor(draft.scores.length / 2) + 1}/{draft.rounds} ·{" "}
+        {draft.mode === "point" ? "Puenta" : "Strzał"} · {draft.distance} m
+      </p>
       <div className="duel-scoreboard">
         {draft.names.map((name, i) => (
           <div className={player === i ? "current" : ""} key={i}>
-            <small>{name}</small>
-            <strong>{scores[i]}</strong>
-            <span>pkt</span>
+            <small>
+              {player === i && <span aria-hidden="true">▶ </span>}
+              {name}
+            </small>
+            <strong>{scores[i]} pkt</strong>
           </div>
         ))}
       </div>
@@ -269,7 +268,11 @@ export function DuelTraining() {
           Wspólnie: {scores.reduce((a, b) => a + b, 0)} / {draft.target} pkt
         </p>
       )}
-      <h2>Jak poszło?</h2>
+      <progress
+        value={draft.scores.length}
+        max={draft.rounds * 2}
+        aria-label="Postęp treningu w parze"
+      />
       <div className="result-grid">
         {choices[draft.mode].map((c) => (
           <button
@@ -304,10 +307,6 @@ export function DuelTraining() {
       >
         <RotateCcw size={18} /> Cofnij ostatni wynik
       </button>
-      <p className="muted">
-        Wynik zapisuje się przed zmianą osoby. Możesz wyjść i wrócić do tej
-        samej próby.
-      </p>
       <ProgressionInfo fixedPlan="duel" />
     </div>
   );

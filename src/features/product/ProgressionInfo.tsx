@@ -28,7 +28,7 @@ export function ProgressionInfo({
           : fixedPlan === "duel"
             ? "W treningu w parze sami wybieracie odległość przed rozpoczęciem. Wynik pojedynku lub wspólny cel nie uruchamia automatycznej propozycji awansu."
             : session?.mastery
-              ? `Poziom ${session.mastery.tier === "mastery" ? "Mastery" : "Legendary"}: minimum 8 trafień na 10 prób (80%). Po zaliczeniu Mastery odblokujesz Legendary.`
+              ? `Poziom ${session.mastery.tier === "mastery" ? "Mistrz" : "Legenda"}: minimum 8 trafień na 10 prób (80%). Po zdobyciu Mistrza odblokujesz Legendę.`
               : session?.challenge
                 ? "To wyzwanie ma własny cel podany w instrukcji. Jego wynik nie uruchamia propozycji zmiany odległości."
                 : "Test ma ustalony plan i służy porównaniu wyników."}

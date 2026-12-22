@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
-  ArrowDown,
   ChevronLeft,
   Search,
   BookOpen,
@@ -303,9 +302,7 @@ function JackDecision() {
   const result = jackOutResult(choice, count);
   return (
     <section className="jack-decision" aria-labelledby="jack-decision-title">
-      <p className="eyebrow">SZYBKA DECYZJA · ART. 14</p>
-      <h2 id="jack-decision-title">Świnka wypadła na aut. Co teraz?</h2>
-      <p>Komu zostały niewyrzucone kule?</p>
+      <h2 id="jack-decision-title">Komu zostały niewyrzucone kule?</h2>
       <div className="jack-choices">
         {(
           [
@@ -344,18 +341,18 @@ function JackDecision() {
         </strong>
         <p>{result.message}</p>
       </div>
-      <p className="muted">
-        Przy anulowaniu prawo rzutu świnką zachowuje poprzednia drużyna
-        rozpoczynająca.
-      </p>
-      <Source rule={findRule("jack-out")!} />
+      {choice !== "one" && (
+        <p className="muted">
+          Przy anulowaniu prawo rzutu świnką zachowuje poprzednia drużyna
+          rozpoczynająca.
+        </p>
+      )}
     </section>
   );
 }
 export function RuleDetail() {
   const { id } = useParams();
   const rule = findRule(id ?? "");
-  const situation = quickHelp.find((q) => q.ruleId === id)?.situation;
   if (!rule)
     return (
       <>
@@ -367,20 +364,9 @@ export function RuleDetail() {
   return (
     <article className="rules-page">
       <Back />
-      <Badges rule={rule} />
-      <div className="page-heading">
-        <p className="eyebrow">
-          {categories.find((c) => c.id === rule.category)?.title}
-        </p>
-        <h1>{rule.title}</h1>
-      </div>
-      {situation && (
-        <div className="rule-situation">
-          <small>SYTUACJA</small>
-          <p>{situation}</p>
-          <ArrowDown size={20} />
-        </div>
-      )}
+      <h1 className="rule-title">
+        {id === "jack-out" ? "Świnka na aucie" : rule.title}
+      </h1>
       {rule.verification && (
         <div className="verification-note" role="note">
           <b>Wymaga weryfikacji</b>
@@ -390,24 +376,26 @@ export function RuleDetail() {
           </p>
         </div>
       )}
-      <section className="rule-answer">
-        <p className="eyebrow">CO MÓWI PRZEPIS</p>
-        <h2>{rule.shortAnswer}</h2>
-      </section>
-      {id === "jack-out" && <JackDecision />}
+      {id === "jack-out" ? (
+        <JackDecision />
+      ) : (
+        <section className="rule-answer">
+          <h2>{rule.shortAnswer}</h2>
+        </section>
+      )}
       {["boule-out", "lines", "jack-dead"].includes(id ?? "") && (
         <BoundaryDiagrams />
       )}
       {id?.startsWith("shoot-") && <ShootingDiagrams />}
-      <details className="rule-explanation" open>
-        <summary>Dlaczego i jakie są wyjątki?</summary>
+      <details className="rule-explanation">
+        <summary>Przepis, wyjątki i źródła</summary>
         <p>{rule.explanation}</p>
+        <section className="rule-action">
+          <p className="eyebrow">CO ROBISZ W MECZU</p>
+          <p>{rule.action}</p>
+        </section>
+        <Source rule={rule} />
       </details>
-      <section className="rule-action">
-        <p className="eyebrow">CO ROBISZ W MECZU</p>
-        <p>{rule.action}</p>
-      </section>
-      <Source rule={rule} />
       {rule.related?.length && (
         <>
           <h2 className="rules-section-title">Sprawdź też</h2>
@@ -433,10 +421,9 @@ export function QuickHelp() {
     <div className="rules-page">
       <Back />
       <h1 className="sr-only">Co się dzieje, gdy…?</h1>
-      <div className="quick-help-grid">
-        {quickHelp.map((item, i) => (
+      <div className="more-links quick-help">
+        {quickHelp.map((item) => (
           <Link key={item.ruleId} to={`/rules/rule/${item.ruleId}`}>
-            <span>{String(i + 1).padStart(2, "0")}</span>
             <b>{item.situation}</b>
             <ArrowRight size={20} />
           </Link>

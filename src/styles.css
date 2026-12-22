@@ -592,7 +592,7 @@ main {
   gap: 16px;
   align-items: center;
 }
-.history-item > div:nth-child(2) {
+.history-item > div {
   flex: 1;
   min-width: 0;
 }
@@ -897,8 +897,20 @@ main {
   gap: 20px;
   height: fit-content;
 }
-.direction-setting > .adventure-checkbox {
-  margin: 0;
+.drill-name {
+  font-size: 26px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.detail-layout .config {
+  gap: 12px;
+}
+.card.instructions:not([open]) {
+  padding-block: 0;
+  margin-bottom: 12px;
+}
+.instructions > summary {
+  align-content: center;
 }
 .config h2 {
   margin-bottom: 0;
@@ -2265,11 +2277,6 @@ summary {
     gap: 12px;
     padding: 18px;
   }
-  .history-item .icon-box {
-    width: 41px;
-    height: 41px;
-    border-radius: 12px;
-  }
   .history-item h3,
   .history-item h2 {
     font-size: 15px;
@@ -2741,14 +2748,10 @@ summary {
   min-height: 44px;
   color: #5d4a30;
 }
-.rule-situation {
-  border-left: 3px solid #1d1c18;
-  padding-left: 20px;
-  margin: 20px 0;
-}
-.rule-situation p {
-  font-size: 22px;
-  font-weight: 700;
+.rule-title {
+  font-size: 26px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
 }
 .verification-note {
   background: #ffe3d5;
@@ -2805,14 +2808,18 @@ summary {
   margin: 20px 0;
 }
 .jack-decision {
-  background: white;
-  border: 2px solid #1d1c18;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 22px;
   padding: 24px;
-  margin: 24px 0;
+  margin: 12px 0;
+}
+.jack-result + p {
+  margin-top: 12px;
 }
 .jack-decision h2 {
-  font-size: 25px;
+  font-size: 20px;
+  margin-bottom: 12px;
 }
 .jack-choices {
   display: grid;
@@ -2865,30 +2872,11 @@ summary {
   margin: 0;
   line-height: 1.5;
 }
-.quick-help-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+.quick-help a {
+  justify-content: space-between;
+  line-height: 1.35;
 }
-.quick-help-grid a {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background: white;
-  border: 1px solid #dedad1;
-  border-radius: 18px;
-  padding: 20px;
-  min-height: 95px;
-}
-.quick-help-grid a span {
-  font-size: 12px;
-  color: #534a3b;
-}
-.quick-help-grid a b {
-  flex: 1;
-  line-height: 1.5;
-}
-.quick-help-grid a svg {
+.quick-help svg {
   flex-shrink: 0;
 }
 @media (max-width: 800px) {
@@ -2909,9 +2897,6 @@ summary {
   }
   .boundary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .quick-help-grid {
-    grid-template-columns: 1fr;
   }
   .jack-decision {
     padding: 20px;
@@ -3106,12 +3091,6 @@ summary {
 .map-empty {
   margin: 24px 0;
 }
-.tactic-intro {
-  margin: 18px 0;
-  padding: 16px;
-  border-left: 4px solid #efbb32;
-  background: white;
-}
 .adventure-modules {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3282,7 +3261,6 @@ summary {
 .mission-path .secondary {
   min-height: 48px;
 }
-.mission-brief,
 .recommendation-card,
 .tactic-feedback,
 .precision-result,
@@ -3292,14 +3270,12 @@ summary {
   background: #ede3cf;
   margin: 24px 0;
 }
-.mission-brief h2,
 .recommendation-card h2,
 .precision-result h2,
 .duel-result h2 {
   font-size: 30px;
   line-height: 1.25;
 }
-.mission-brief p,
 .recommendation-card p,
 .tactic-feedback p {
   line-height: 1.7;
@@ -3407,6 +3383,16 @@ summary {
   background: #1d1c18;
   color: white;
 }
+.mission-brief {
+  padding: 16px;
+  margin-bottom: 4px;
+  border-radius: 16px;
+  background: var(--sand);
+}
+.mission-extras:not(:empty) {
+  display: grid;
+  gap: 10px;
+}
 .tactic-score {
   display: flex;
   justify-content: space-between;
@@ -3414,25 +3400,44 @@ summary {
   gap: 12px;
   background: #efbb32;
   border-radius: 18px;
-  padding: 20px;
-  margin: 20px 0;
+  padding: 12px;
+  margin: 10px 0;
 }
 .tactic-board {
   display: block;
   width: 100%;
-  max-width: 340px;
-  max-height: 440px;
-  margin: 20px auto;
+  max-height: 210px;
 }
+.tactic-field {
+  margin-bottom: 8px;
+}
+.tactic-key {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0;
+}
+.tactic-key span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  margin-right: 5px;
+  background: white;
+}
+.tactic-key span:nth-child(2)::before { background: var(--ink); }
+.tactic-key span:last-child::before { background: #e45615; }
 .tactic-options {
   display: grid;
-  gap: 12px;
-  margin: 20px 0;
+  gap: 8px;
+  margin: 12px 0;
 }
 .tactic-options .secondary {
   text-align: left;
   justify-content: flex-start;
-  min-height: 55px;
+  min-height: 48px;
 }
 .tactic-options [aria-pressed="true"] {
   background: #1d1c18;
@@ -3504,6 +3509,13 @@ summary {
 .precision-breakdown span {
   display: block;
   margin: 6px 0;
+}
+.duel-round {
+  font-weight: 700;
+}
+.field-duel > progress {
+  display: block;
+  margin: 12px 0;
 }
 .duel-scoreboard {
   display: grid;
@@ -3627,7 +3639,6 @@ summary {
   .precision-scores button strong {
     font-size: 30px;
   }
-  .mission-brief,
   .recommendation-card,
   .tactic-feedback,
   .precision-result,
@@ -3764,6 +3775,46 @@ summary {
   text-decoration: underline;
   font-weight: 600;
 }
+.config.compact-controls {
+  gap: 12px;
+  margin-bottom: 0;
+}
+.compact-controls > .secondary,
+.competition-form fieldset,
+.competition-form .filters,
+.competition-plan .coach-blocks {
+  margin: 0;
+}
+.competition-form legend { margin-bottom: 8px; }
+.competition-form .filters button {
+  flex: 1;
+  padding-inline: 5px;
+  white-space: nowrap;
+}
+.competition-form [aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--ink);
+}
+.competition-date, .date-control > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.date-control {
+  position: relative;
+  display: grid;
+}
+.date-control > span {
+  position: absolute;
+  inset: 1px;
+  padding-inline: 14px;
+  border-radius: 11px;
+  background: var(--surface);
+  pointer-events: none;
+}
+.date-control input:focus-visible + span { display: none; }
+.competition-plan .coach-blocks li { padding: 8px 0; }
 .coach-blocks {
   list-style: decimal;
   padding-left: 24px;
@@ -3816,13 +3867,23 @@ summary {
   }
 }
 
-.development-skills {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 20px;
+.skill-panel {
+  position: relative;
+  margin: 0;
 }
-.development-skills .card {
+.skill-panel > h2 {
+  margin-right: 40px;
+}
+.development-skills article {
+  padding-top: 12px;
+}
+.development-skills article + article {
+  border-top: 1px solid var(--border);
+}
+.development-skills .text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   margin: 0;
 }
 .development-skill-title {
@@ -3832,7 +3893,7 @@ summary {
   gap: 14px;
 }
 .development-skill-title strong {
-  font-size: 30px;
+  font-size: 20px;
 }
 .development-skill-title small {
   font-size: 14px;
@@ -3842,9 +3903,11 @@ summary {
 .development-xp progress {
   width: 100%;
   accent-color: var(--charcoal);
-  margin: 16px 0;
+  display: block;
+  margin: 6px 0;
 }
 .development-skills p {
+  margin-bottom: 12px;
   font-size: 14px;
 }
 .development-menu {
@@ -3861,6 +3924,58 @@ summary {
 }
 .development-menu h3 {
   flex: 1;
+}
+.week-card h2 {
+  font-size: 16px;
+}
+.week-card h2 strong {
+  font-size: 36px;
+  margin-right: 6px;
+}
+.week-card fieldset,
+.physical-picker fieldset,
+.physical-picker .filters {
+  margin: 0;
+}
+.card.week-card {
+  padding: 16px 10px;
+}
+.week-target {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.week-target button {
+  min-height: 48px;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 700;
+}
+.week-target button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.week-badges span {
+  flex: 1;
+  justify-content: center;
+}
+.physical-picker .filters button {
+  flex: 1;
+}
+.mastery-card .development-milestones span,
+.week-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.rules-notes.mastery-help {
+  margin: 0;
+  padding: 6px 16px;
+}
+.mastery-card p {
+  font-size: 14px;
 }
 .development-milestones {
   display: flex;
@@ -3883,10 +3998,12 @@ summary {
   font-size: 24px;
   font-weight: 600;
 }
-.development-xp {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.card.development-xp {
+  padding: 16px 20px 8px;
+  margin: 0;
+}
+.development-xp .eyebrow {
+  margin-bottom: 4px;
 }
 .development-xp summary {
   min-height: 44px;
@@ -3894,7 +4011,6 @@ summary {
   font-weight: 600;
 }
 @media (max-width: 650px) {
-  .development-skills,
   .development-menu {
     grid-template-columns: 1fr;
   }
@@ -4249,9 +4365,14 @@ summary {
 .current-form-area p {
   margin-top: 6px;
 }
+.history-month .history-item {
+  margin: 0;
+  padding: 12px 14px;
+  gap: 10px;
+}
 .history-month {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 .history-month h2 {
   text-transform: capitalize;
@@ -4385,7 +4506,7 @@ summary {
 .match-side {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: 1 / span 5;
+  grid-row: 1 / span 3;
   min-width: 0;
   text-align: center;
 }
@@ -4397,15 +4518,19 @@ summary {
 }
 .match-side h2 {
   overflow-wrap: anywhere;
-  font-size: 23px;
-  min-height: 3.75em;
+  font-size: 26px;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.match-side .eyebrow {
-  font-size: 10px;
-  margin-bottom: 8px;
+.match-board::after {
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-self: center;
+  width: 2px;
+  background: var(--border);
 }
 .match-score {
   font-size: clamp(64px, 12vw, 100px);
@@ -4418,7 +4543,7 @@ summary {
   color: #785000;
 }
 .match-colon {
-  grid-row: 3;
+  grid-row: 2;
   grid-column: 1 / -1;
   justify-self: center;
   align-self: center;
@@ -4426,22 +4551,28 @@ summary {
   font-size: 32px;
   color: var(--muted);
 }
-.match-ball-count {
-  font-size: 13px;
-  margin: 12px 0 8px;
-}
 .match-entry-heading {
   font-size: 20px;
   margin-bottom: 8px;
 }
 .match-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
+.match-actions .text-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+.match-page > .secondary {
+  width: 100%;
+}
 .match-page [role="status"] {
+  margin-bottom: 12px;
   overflow-wrap: anywhere;
 }
 .match-balls {
@@ -4486,17 +4617,14 @@ summary {
 }
 @media (max-width: 480px) {
   .match-board {
-    padding: 20px 8px;
-    gap: 12px;
+    padding: 20px 4px;
+    gap: 12px 20px;
   }
   .match-side h2 {
-    font-size: 18px;
-  }
-  .match-ball-count {
-    font-size: 12px;
+    font-size: 22px;
   }
 }
-@media (max-width: 350px) {
+@media (max-width: 359px) {
   .match-board {
     padding-inline: 2px;
     gap: 4px;
@@ -4511,8 +4639,12 @@ summary {
 }
 
 /* Keep the repeated field interaction together; explanations follow it. */
+.throw-controls > progress {
+  display: block;
+  margin: 0 0 12px;
+}
 .throw-controls .save-status {
-  min-height: 46px;
+  min-height: 22px;
   display: grid;
   align-content: center;
   margin: 8px 0;
@@ -4589,11 +4721,9 @@ summary {
     padding: 6px 2px;
     font-size: 12px;
   }
-  .field-duel .page-heading,
   .field-precision .page-heading {
     margin-bottom: 16px;
   }
-  .field-duel .page-heading h1,
   .field-precision .page-heading h1 {
     font-size: 26px;
   }
@@ -4786,7 +4916,6 @@ summary {
 @media (max-width: 700px) {
   /* Leave room for platform font differences without shrinking throw targets. */
   .active-training .cue { min-height: 72px; margin: 8px 0; padding: 8px 12px; }
-  .throw-controls .scoring-meaning { margin: 6px 0 8px; line-height: 1.4; }
 }
 
 /* Updating throw feedback must not anchor the viewport to content below it. */

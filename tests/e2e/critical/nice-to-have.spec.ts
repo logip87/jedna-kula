@@ -69,13 +69,14 @@ test.describe("nice-to-have refinements", { tag: "@showcase" }, () => {
     ).toContainText("2 pełnych testów kontrolnych w tych samych warunkach");
     await page
       .getByRole("link", {
-        name: "Skill Tree · poziomy techniczne z testów",
+        name: "Umiejętności · poziomy techniczne z testów",
         exact: true,
       })
       .click();
     await expect(
       page.getByRole("heading", { name: "Mój rozwój", exact: true }),
     ).toBeVisible();
+    await page.getByLabel("Jak liczymy poziomy umiejętności?").click();
     await expect(
       page.getByText(/^Poziomy puenty, strzału i lobu wymagają/),
     ).toContainText(
