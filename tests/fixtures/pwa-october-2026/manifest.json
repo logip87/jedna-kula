@@ -1,0 +1,303 @@
+{
+  "source": "release/backup-cal-20261026T205920208989Z",
+  "purpose": "Unmodified historical static files for real service worker upgrade regression; generated assets are test data, never deploy.",
+  "excluded": [
+    "api/",
+    ".vite/",
+    ".htaccess",
+    ".DS_Store"
+  ],
+  "archiveSha256": "4b66ed953b28b26d1a0b0f7c69b4bdc44cd8c87eb8cacb0dd0488fef9fe6c9cc",
+  "files": [
+    {
+      "path": "apple-touch-icon.png",
+      "bytes": 4580,
+      "sha256": "a0e60de57efcbc6e85bb08ee39a6f2ddfea311d28eb5f4bc64fa4b0c24834303"
+    },
+    {
+      "path": "assets/Adventure-D4C2EIwA.js",
+      "bytes": 20217,
+      "sha256": "096db1afcce968cff7a541c392c7a4485e387ae9146344eb220cea83aab99983"
+    },
+    {
+      "path": "assets/answer-key-ulGF6wso.js",
+      "bytes": 297,
+      "sha256": "0de8fd399b99e3db1fd2ea4d8d1a253170a9d76ce8098e382688a3951d3ac912"
+    },
+    {
+      "path": "assets/app-context-DPjS4Az8.js",
+      "bytes": 33443,
+      "sha256": "a8d14047051daccf7287232765a857ac1d80e909523e640c387ca7b4cb0cda76"
+    },
+    {
+      "path": "assets/arrow-up-right-D2BFtYoG.js",
+      "bytes": 165,
+      "sha256": "68a92a11da1ff3eaad30b072fa213ce7c9bee2781d9ff6d35d5784b618abc281"
+    },
+    {
+      "path": "assets/Board-BDwY-L_e.js",
+      "bytes": 2871,
+      "sha256": "581982e6555f45fd172c0ed961e8f7c8f35e89446c4ef184d8081395a82465be"
+    },
+    {
+      "path": "assets/book-open-SeaV-J1A.js",
+      "bytes": 278,
+      "sha256": "6d75046b3464a62966f1678e934241016b46f4157fa54726c19f5f8412fedf7c"
+    },
+    {
+      "path": "assets/check-DBEaTe5p.js",
+      "bytes": 124,
+      "sha256": "94ad8dd908286b55285a7fa99a3faea05dcddd37eedbdf74f7c814f8ba138be0"
+    },
+    {
+      "path": "assets/chevron-left-jMYAUaHT.js",
+      "bytes": 129,
+      "sha256": "cc31e91af62732ec985be4faeab45835025993783b358cb3d819d85d0413d009"
+    },
+    {
+      "path": "assets/Coaching-zzcjvoFE.js",
+      "bytes": 7926,
+      "sha256": "4ab6fdf97d12269a9327aaf692e09b55ea4e29cd32da0e7e969aa37adbe22f68"
+    },
+    {
+      "path": "assets/createLucideIcon-C4Ric6k-.js",
+      "bytes": 9617,
+      "sha256": "61244fba20272439457775ed9bfc57dfea117dc323975c8c714f56009a653970"
+    },
+    {
+      "path": "assets/Development-WBeuaBC_.js",
+      "bytes": 22341,
+      "sha256": "be5181a78dd5216cba914d85d7ceed78bcb583c0fed92aec1c95a2c48baf7c88"
+    },
+    {
+      "path": "assets/Duel-CqxEGek8.js",
+      "bytes": 5657,
+      "sha256": "a589ccbd580152823594b2deb2354b8e0216ff7f53c5e97c914123c43b910ab5"
+    },
+    {
+      "path": "assets/Feedback-2_rf_-Rb.js",
+      "bytes": 4366,
+      "sha256": "7701c3c5dcfcc09fa7724f0f2ea9faaf159c461c37fbc17027e7a9c1c5e6435f"
+    },
+    {
+      "path": "assets/Filters-B_eJFFOw.js",
+      "bytes": 811,
+      "sha256": "5175ad57752706808ebd5fc75ef68a47f9a96acda7ee9d02563a9f71f40d1c02"
+    },
+    {
+      "path": "assets/index-CqLL9AL8.js",
+      "bytes": 377493,
+      "sha256": "75701d41980565cfb9be76031be3564b7b2884d36a3194d69732302010246685"
+    },
+    {
+      "path": "assets/index-D25LVKyT.css",
+      "bytes": 65899,
+      "sha256": "72b699eb211f0d3a2b1099e1517e6a742539c584caa847b7088b5a9cd74ee1ac"
+    },
+    {
+      "path": "assets/Lessons-BtbcYu6Y.js",
+      "bytes": 3789,
+      "sha256": "9187fe90c3b53562c98681587eb4521b76efbf508148bec24e8bdf208edd564b"
+    },
+    {
+      "path": "assets/Match-BTy4ii1c.js",
+      "bytes": 6237,
+      "sha256": "c6c0b2a6080df96821f46fa52827059ea03026405b527925f9a4f25c67227c5c"
+    },
+    {
+      "path": "assets/model-D-lEYd9A.js",
+      "bytes": 26102,
+      "sha256": "fef6b54f7e26aa50972cde11881e167ac94dfb9bdd5e02ecd9a09409a20cda03"
+    },
+    {
+      "path": "assets/Precision-DUHqdVO5.js",
+      "bytes": 7072,
+      "sha256": "a7530b80a4eef449eede43c9cff80b4baade1148aa16d35d4ff339bc23d2585d"
+    },
+    {
+      "path": "assets/ProgressionInfo-DvKmPtyI.js",
+      "bytes": 1045,
+      "sha256": "025399c232ac692e9a0d4f954b0ea292b8a39f06d0c51a093f0ced8fe8dccd33"
+    },
+    {
+      "path": "assets/ResultInsights-TVNLb_WB.js",
+      "bytes": 2042,
+      "sha256": "4f72951558cc05724fab0dda6148a3fc0c2ca4fbc0fe5f443c3012bc9331e8b0"
+    },
+    {
+      "path": "assets/Rules-D8Kq70O5.js",
+      "bytes": 80427,
+      "sha256": "1f6907cda6af9d4a7808567d2963a3174d8ac98f4105c2bf011847a86ee06ec6"
+    },
+    {
+      "path": "assets/screens-GI3r1kjL.js",
+      "bytes": 64769,
+      "sha256": "f8e481f5d10b2fa1fefb0185cd33cd320960e80fe5cd8ebf088e4298f4f79ace"
+    },
+    {
+      "path": "assets/Situations-BwPmtB7I.js",
+      "bytes": 9143,
+      "sha256": "49001ccda7e2f278e67ab2a8de8dc70c55c1c62e6f1b0496e471ead93ccaae54"
+    },
+    {
+      "path": "assets/sparkles-D_k4MEP6.js",
+      "bytes": 674,
+      "sha256": "0e824b0389c15117b6c3da2b2d08388d0e9b8c1b509fa3ed829483aa0b2ab974"
+    },
+    {
+      "path": "assets/ui-DbrzKViR.js",
+      "bytes": 1853,
+      "sha256": "40fb9e014b4f0e8bed66237470c8136a0107ebff0580e4ee519cf6b16f9f2d75"
+    },
+    {
+      "path": "assets/users-Bg5LQctT.js",
+      "bytes": 304,
+      "sha256": "1403c280675047916395d177e9635624e3aec469076a48fa8522cc421de9858b"
+    },
+    {
+      "path": "assets/wind-eQk9Hjjv.js",
+      "bytes": 246,
+      "sha256": "b9684e7a44208acb26d56ff6f363681602d8f7d87044adb6a91b9f57d043f26d"
+    },
+    {
+      "path": "assets/workbox-window.prod.es5-Bd17z0YL.js",
+      "bytes": 5653,
+      "sha256": "17bcc17d60dc78f927834b880c39649b03af46fd1f5cdbb8c42c5ae2b515dce9"
+    },
+    {
+      "path": "assets/x-Du8lWgzd.js",
+      "bytes": 733,
+      "sha256": "6d1d6248e0955ffb60ccf8f20457b960a47eedaee00e62c279304d28a3489647"
+    },
+    {
+      "path": "icon-192.png",
+      "bytes": 5004,
+      "sha256": "b8487e7a2ffc255193fe273bcd90f2916b76d23b0271e55bea2cd31eda2d94a7"
+    },
+    {
+      "path": "icon-512.png",
+      "bytes": 17772,
+      "sha256": "bd46226464a07ef6eb960583ae87e7a6ee8b55391dbb8aa1631148bf4c8fef4d"
+    },
+    {
+      "path": "icon-maskable.png",
+      "bytes": 17772,
+      "sha256": "bd46226464a07ef6eb960583ae87e7a6ee8b55391dbb8aa1631148bf4c8fef4d"
+    },
+    {
+      "path": "icon.svg",
+      "bytes": 380,
+      "sha256": "cef27a38d73ec6078e2a485d08aace7bf1175886f5885fbfa0da35cc16c15694"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1138,
+      "sha256": "9a295b104be00ec0be87258a21a733fcc350d54c96153a4d0ce4d4ad77e90e1b"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 518,
+      "sha256": "ccb809f67bb0416b9b3425d8af8eee3dd28a922397912880bd171236eb3265e0"
+    },
+    {
+      "path": "rule-sources/2021.02_zasady_ogolne.pdf",
+      "bytes": 429442,
+      "sha256": "fbb240d62c3d90f58291b4ede1d1ee67526b3ff3b9d1cd60600d2fa79f0ef31b"
+    },
+    {
+      "path": "rule-sources/2024_12_1regulamin_ranking_aktualizacja_zatw.pdf",
+      "bytes": 448434,
+      "sha256": "550ae8a598ed08b3038434e3f4bfdb1c770a895df777481fcb83460ddca54210"
+    },
+    {
+      "path": "rule-sources/2025.04_regulamin_turnieje_rankingowe.pdf",
+      "bytes": 408912,
+      "sha256": "4c18c2bbbc9a4f514285098856e315a89ee58caf372f323486c4b84de2532857"
+    },
+    {
+      "path": "rule-sources/fipjp-petanque.pdf",
+      "bytes": 237458,
+      "sha256": "4a7972ef02105f775a85c326b05fd02163142d1cb3547caae2a7072440ce1e1e"
+    },
+    {
+      "path": "rule-sources/KMP.pdf",
+      "bytes": 175217,
+      "sha256": "7dc35ab94c39abe391ffa7714b6a50bd5095dd10ee154127d4b99f2c89eaadb1"
+    },
+    {
+      "path": "rule-sources/MMP-popr.pdf",
+      "bytes": 116335,
+      "sha256": "20852d8571b1b5fc91e27cd172cec629d507fb5cc546efcb8596f0c6647727f2"
+    },
+    {
+      "path": "rule-sources/MPJ-popr.pdf",
+      "bytes": 115348,
+      "sha256": "b53effd3677b7fcdc72f8f373e0298c0d5b52b9b5733f630940fdb53eca17ac2"
+    },
+    {
+      "path": "rule-sources/MPStrzal.pdf",
+      "bytes": 526021,
+      "sha256": "739dd69e35387063c8b7a13f7fe366581ef450979eaa8b1d761d72cf94ed549e"
+    },
+    {
+      "path": "rule-sources/system_rozgrywek_zdodanymi_mele_i_supermele_zatw.pdf",
+      "bytes": 736224,
+      "sha256": "d8c6c0b9115655d73e9f148c05723d2d7994b31db5981db98e91b9ca1b42cb95"
+    },
+    {
+      "path": "rule-sources/tlumaczenie_regulaminu_2021_zmiany_kolegium_sedziow_na_www.pdf",
+      "bytes": 274301,
+      "sha256": "5d91c3a4255c2c9f67a3f1cd9b9b22ebb96dc656e29b009020e9e98e69d6daa2"
+    },
+    {
+      "path": "rule-sources/zalacznik-1-impk-nowy.pdf",
+      "bytes": 137062,
+      "sha256": "1a5bc9591ee18e4e08718f92dd60c492f06835daf9cb4616469959460c702aea"
+    },
+    {
+      "path": "rule-sources/zalacznik-2-impm.pdf",
+      "bytes": 192372,
+      "sha256": "dd36737091e6da94eb67e383a8c7681c431c7659d85bd8e435da30afc797cd15"
+    },
+    {
+      "path": "rule-sources/Zalacznik-3-MPDK.pdf",
+      "bytes": 125938,
+      "sha256": "1635c7dbef92c8eeb653588eb517a40f628c2b20b4ddbbab7bac8156576572be"
+    },
+    {
+      "path": "rule-sources/zalacznik-4-mpmd.pdf",
+      "bytes": 162879,
+      "sha256": "04149f8729792f2fed46cc261c91b63de5d9c955de1cf9a2079955a078c6d682"
+    },
+    {
+      "path": "rule-sources/zalacznik-5-mptk.pdf",
+      "bytes": 148962,
+      "sha256": "c351c33c2726b16d947e1f591d09e2d1389cc014a24dd3b30baaa816d89f5c62"
+    },
+    {
+      "path": "rule-sources/zalacznik-6-mptm.pdf",
+      "bytes": 140093,
+      "sha256": "b45e999aa9bdb0cac4daf9cbbd402e6cbae30fbd1fb95605a60565904f5b0dd1"
+    },
+    {
+      "path": "rule-sources/zalacznik-7-mpmikstow.pdf",
+      "bytes": 137826,
+      "sha256": "eff321e4ff31b13b55ff6e9bb93c58228fdd3e1fb13b7037452679d06a3e56b8"
+    },
+    {
+      "path": "rule-sources/zalacznik-8-mpw.pdf",
+      "bytes": 107642,
+      "sha256": "29beda1464ebf346827b55baf3fc588b79d49f9af4e0a6a02d058e056bb3e8eb"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 4849,
+      "sha256": "a6847da253970587a7b85288f4d4eb2b78509a52e551f3fdfb179461c86212eb"
+    },
+    {
+      "path": "workbox-9c191d2f.js",
+      "bytes": 15112,
+      "sha256": "04b086f1b2f4215ee4b659a7bc9c76162894abdb43fa876247bc7c0bd6fd1c37"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { resolve, extname } from "node:path";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve, extname, dirname } from "node:path";
+import { gunzipSync } from "node:zlib";
 import { beginTraining, finishPointing } from "../../support/training";
 import { readStoredState } from "../../support/indexeddb";
 
@@ -206,9 +207,21 @@ test("@showcase beta readiness: feedback retains text on server failure and send
 test("@showcase beta readiness: actual October release updates to current build preserving history and draft", async ({
   page,
   context,
-}) => {
+}, testInfo) => {
   test.setTimeout(60_000);
-  const oldRoot = resolve("release/backup-cal-20261026T205920208989Z");
+  const oldRoot = testInfo.outputPath("october-release");
+  const oldFiles: Record<string, string> = JSON.parse(
+    gunzipSync(
+      await readFile("tests/fixtures/pwa-october-2026/static-files.json.gz"),
+    ).toString("utf8"),
+  );
+  await Promise.all(
+    Object.entries(oldFiles).map(async ([name, content]) => {
+      const target = resolve(oldRoot, name);
+      await mkdir(dirname(target), { recursive: true });
+      await writeFile(target, Buffer.from(content, "base64"));
+    }),
+  );
   const nextRoot = resolve("dist");
   let root = oldRoot;
   const types: Record<string, string> = {
