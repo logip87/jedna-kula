@@ -7,7 +7,6 @@ import { beginTraining, cachedApp } from "../../support/training";
 // since Playwright would otherwise scroll it into view and hide the regression.
 async function inThumbView(page: Page, controls: Locator) {
   await expect(controls.first()).toBeVisible();
-  await expect(controls.first()).toBeEnabled();
   const boxes = await controls.evaluateAll((elements) =>
     elements.map((e) => {
       const r = e.getBoundingClientRect();
@@ -82,6 +81,7 @@ test.describe("field training P1", { tag: "@showcase" }, () => {
         await inThumbView(page, controls);
         const initial = await page.locator(".result-grid").boundingBox();
         for (let i = 0; i < length; i++) {
+          await expect(controls.first()).toBeEnabled();
           await inThumbView(page, controls);
           const box = await page.locator(".result-grid").boundingBox();
           expect(box!.y).toBeCloseTo(initial!.y, 1);
@@ -223,6 +223,7 @@ test.describe("field training P1", { tag: "@showcase" }, () => {
         await expect(
           page.getByText(`STRZAŁ ${i + 1} / 20`, { exact: true }),
         ).toBeVisible();
+        await expect(page.locator(".precision-scores button").first()).toBeEnabled();
         await inThumbView(page, page.locator(".precision-scores button"));
         await expect(
           page.getByRole("button", { name: "Gotowy do strzału", exact: true }),
