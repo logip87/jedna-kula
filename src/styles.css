@@ -670,6 +670,24 @@ main {
   font-size: 16px;
   max-width: 650px;
 }
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+}
+.action-group > :is(button, a),
+.card .action-group > .secondary {
+  flex: 1 1 auto;
+  margin: 0;
+}
+[role="alert"] > p + .action-group {
+  margin-top: 16px;
+}
+.action-stack {
+  flex-direction: column;
+}
+
 .filters {
   display: flex;
   gap: 8px;
@@ -2322,7 +2340,6 @@ summary {
     min-height: 48px;
   }
   .filters {
-    gap: 7px;
     flex-wrap: wrap;
     margin-bottom: 17px;
   }
@@ -4517,7 +4534,7 @@ summary {
 .match-balls {
   display: grid;
   grid-template-columns: repeat(3, 44px);
-  gap: 4px;
+  gap: 8px;
   justify-content: center;
 }
 .match-balls button {
@@ -4562,10 +4579,6 @@ summary {
   .match-side h2 {
     font-size: 18px;
   }
-  .match-balls {
-    grid-template-columns: repeat(3, 44px);
-    gap: 2px;
-  }
   .match-ball-count {
     font-size: 12px;
   }
@@ -4576,7 +4589,11 @@ summary {
     gap: 4px;
   }
   .match-balls {
-    gap: 0;
+    grid-template-columns: repeat(2, 44px);
+  }
+  .match-balls button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
   }
 }
 

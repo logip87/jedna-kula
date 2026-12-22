@@ -837,83 +837,87 @@ export function PracticeActive() {
           </select>
         </label>
       )}
-      <button
-        className="button"
-        disabled={busy}
-        onClick={async () => {
-          if (
-            await save(
-              advancePractice(
-                state,
-                last && draft.kind === "mental" && after !== ""
-                  ? after
-                  : undefined,
-              ),
-            )
-          ) {
-            if (last)
-              navigate(
-                draft.kind === "physical"
-                  ? `/coach/practice/physical?completed=${draft.id}`
-                  : `/coach/practice/${draft.kind}`,
-              );
-          }
-        }}
-      >
-        {last ? "Zakończ i zapisz moduł" : "Wykonane · następny krok"}
-      </button>
-      {draft.step > 0 && (
+      <div className="action-group action-stack">
         <button
-          className="secondary"
+          className="button"
           disabled={busy}
-          onClick={() =>
-            void save({
-              ...state,
-              coaching: {
-                weeklyGoals: [],
-                ...state.coaching,
-                practiceDraft: { ...draft, step: draft.step - 1 },
-              },
-            })
-          }
+          onClick={async () => {
+            if (
+              await save(
+                advancePractice(
+                  state,
+                  last && draft.kind === "mental" && after !== ""
+                    ? after
+                    : undefined,
+                ),
+              )
+            ) {
+              if (last)
+                navigate(
+                  draft.kind === "physical"
+                    ? `/coach/practice/physical?completed=${draft.id}`
+                    : `/coach/practice/${draft.kind}`,
+                );
+            }
+          }}
         >
-          Wróć do poprzedniego kroku
+          {last ? "Zakończ i zapisz moduł" : "Wykonane · następny krok"}
         </button>
-      )}
-      <Link className="secondary" to="/">
-        Przerwa · wróć do Dzisiaj
-      </Link>
-      <button className="secondary" onClick={() => setConfirm(true)}>
-        Przerwij moduł
-      </button>
+        {draft.step > 0 && (
+          <button
+            className="secondary"
+            disabled={busy}
+            onClick={() =>
+              void save({
+                ...state,
+                coaching: {
+                  weeklyGoals: [],
+                  ...state.coaching,
+                  practiceDraft: { ...draft, step: draft.step - 1 },
+                },
+              })
+            }
+          >
+            Wróć do poprzedniego kroku
+          </button>
+        )}
+        <Link className="secondary" to="/">
+          Przerwa · wróć do Dzisiaj
+        </Link>
+        <button className="secondary" onClick={() => setConfirm(true)}>
+          Przerwij moduł
+        </button>
+      </div>
       {confirm && (
         <div className="notice">
           <p>
             Przerwany moduł nie zostanie zaliczony. Możesz wrócić do tego modułu
             później.
           </p>
-          <button
-            className="danger"
-            disabled={busy}
-            onClick={async () => {
-              if (
-                await save({
-                  ...state,
-                  coaching: {
-                    weeklyGoals: [],
-                    ...state.coaching,
-                    practiceDraft: undefined,
-                  },
-                })
-              )
-                navigate(`/coach/practice/${draft.kind}`);
-            }}
-          >
-            Tak, przerwij moduł
-          </button>
-          <button className="secondary" onClick={() => setConfirm(false)}>
-            Wróć do ćwiczenia
-          </button>
+          <div className="action-group">
+            <button
+              className="danger"
+              disabled={busy}
+              onClick={async () => {
+                if (
+                  await save({
+                    ...state,
+                    coaching: {
+                      weeklyGoals: [],
+                      ...state.coaching,
+                      practiceDraft: undefined,
+                    },
+                  })
+                )
+                  navigate(`/coach/practice/${draft.kind}`);
+              }}
+            >
+              Tak, przerwij moduł
+            </button>
+            <button className="secondary" onClick={() => setConfirm(false)}>
+              Wróć do ćwiczenia
+            </button>
+          </div>
         </div>
       )}
     </div>

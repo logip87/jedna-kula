@@ -187,12 +187,14 @@ export function MatchMode() {
               </section>
             </>
           )}
-          <Link className="secondary" to="/coach/development">
-            Przerwa — postęp jest zapisany
-          </Link>
-          <button className="secondary" onClick={() => setConfirm(true)}>
-            Przerwij trening decyzji
-          </button>
+          <div className="action-group">
+            <Link className="secondary" to="/coach/development">
+              Przerwa — postęp jest zapisany
+            </Link>
+            <button className="secondary" onClick={() => setConfirm(true)}>
+              Przerwij trening decyzji
+            </button>
+          </div>
           {confirm && (
             <section className="notice">
               <p>Usunąć rozpoczęty szkic? Ukończona historia pozostanie.</p>

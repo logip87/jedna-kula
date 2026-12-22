@@ -59,27 +59,29 @@ export function BackupControls() {
             {state.sessions.length} obecnych sesji. Stan sprzed importu
             zachowamy lokalnie.
           </p>
-          <button
-            className="danger"
-            disabled={busy}
-            onClick={async () => {
-              if (await restore(candidate)) {
-                setCandidate(null);
-                setMessage(
-                  "Kopia przywrócona. Stan sprzed importu możesz pobrać poniżej.",
-                );
-              }
-            }}
-          >
-            Tak, zastąp dane kopią
-          </button>
-          <button
-            className="secondary"
-            disabled={busy}
-            onClick={() => setCandidate(null)}
-          >
-            Anuluj import
-          </button>
+          <div className="action-group">
+            <button
+              className="danger"
+              disabled={busy}
+              onClick={async () => {
+                if (await restore(candidate)) {
+                  setCandidate(null);
+                  setMessage(
+                    "Kopia przywrócona. Stan sprzed importu możesz pobrać poniżej.",
+                  );
+                }
+              }}
+            >
+              Tak, zastąp dane kopią
+            </button>
+            <button
+              className="secondary"
+              disabled={busy}
+              onClick={() => setCandidate(null)}
+            >
+              Anuluj import
+            </button>
+          </div>
         </div>
       )}
       {message && <p role="status">{message}</p>}

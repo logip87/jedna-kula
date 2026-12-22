@@ -2710,19 +2710,21 @@ export function SettingsPage() {
               Czy usunąć całą historię treningów? Nie można tego cofnąć. Profil
               i lekcje zostaną.
             </p>
-            <button
-              className="danger"
-              disabled={busy}
-              onClick={async () => {
-                await save({ ...state, sessions: [] });
-                setConfirm(false);
-              }}
-            >
-              Tak, usuń historię
-            </button>
-            <button className="secondary" onClick={() => setConfirm(false)}>
-              Anuluj
-            </button>
+            <div className="action-group">
+              <button
+                className="danger"
+                disabled={busy}
+                onClick={async () => {
+                  await save({ ...state, sessions: [] });
+                  setConfirm(false);
+                }}
+              >
+                Tak, usuń historię
+              </button>
+              <button className="secondary" onClick={() => setConfirm(false)}>
+                Anuluj
+              </button>
+            </div>
           </div>
         ) : (
           <button className="danger" onClick={() => setConfirm(true)}>
