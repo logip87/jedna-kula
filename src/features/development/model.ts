@@ -126,7 +126,7 @@ export function skillScores(state: State, now = new Date()): SkillScore[] {
           : null,
       rate: null,
       samples: correct + situations,
-      evidence: `${correct} poprawnych odpowiedzi zasad · ${situations} przeanalizowanych sytuacji. Poziom wiedzy; decyzji sytuacyjnych nie oceniamy jako jednoznacznie dobrych.${lessonEvidence("tactical")}`,
+      evidence: `${correct ? `${correct} poprawnych odpowiedzi z zasad · ` : ""}${situations} przeanalizowanych sytuacji. Poziom wiedzy; decyzji sytuacyjnych nie oceniamy jako jednoznacznie dobrych.${lessonEvidence("tactical")}`,
     },
     {
       id: "mental",
@@ -426,15 +426,6 @@ export function awardDevelopment(
     (id) => !previous.lessons.includes(id),
   ))
     add(`lesson:${lesson}`, "lesson", 10, now.toISOString(), 1);
-  const quiz = next.rulesQuiz;
-  if (
-    quiz &&
-    correctRuleAnswers(quiz.answers) >= 3 &&
-    (!previous.rulesQuiz ||
-      previous.rulesQuiz.startedAt !== quiz.startedAt ||
-      correctRuleAnswers(previous.rulesQuiz.answers) < 3)
-  )
-    add(`quiz:${quiz.startedAt}`, "quiz", 15, now.toISOString(), 1);
   const week = weeklyProgress(next, now);
   if (week.perfect) {
     add(`week:${week.week}`, "week", 30, now.toISOString(), 1);

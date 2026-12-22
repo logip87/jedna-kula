@@ -57,17 +57,13 @@ const stressLevels = [
   "Bardzo duży stres",
 ];
 
-function PageTitle({ title, caption }: { title: string; caption: string }) {
+function PageTitle({ title }: { title: string }) {
   return (
     <>
       <Link className="back" to="/">
         ← Dzisiaj
       </Link>
-      <div className="page-heading">
-        <p className="eyebrow">TWÓJ PROGRES. TWOJA GRA.</p>
-        <h1>{title}</h1>
-        <p className="muted">{caption}</p>
-      </div>
+      <h1 className="sr-only">{title}</h1>
     </>
   );
 }
@@ -84,10 +80,7 @@ export function Development() {
     : undefined;
   return (
     <div className="coach-page">
-      <PageTitle
-        title="Mój rozwój"
-        caption="Poziomy techniczne z testów kontrolnych. XP za wykonaną pracę."
-      />
+      <PageTitle title="Mój rozwój" />
       <section className="card development-xp">
         <p className="eyebrow">POZIOM AKTYWNOŚCI · {level.name}</p>
         <h2>
@@ -108,7 +101,7 @@ export function Development() {
             Pełna seria minimum 6 rzutów: 35 XP, test: 50 XP. Bonus za rekord,
             powrót do priorytetu lub misję. Maksymalnie dwie serie nagradzane
             dziennie. Mental i ciało: po 20 XP, najwyżej raz dziennie dla
-            każdego rodzaju. Quiz i nowe lekcje też mają limit. Import i ponowne
+            każdego rodzaju. Nowe lekcje też mają limit. Import i ponowne
             otwarcie wyniku nie dodają XP.
           </p>
         </details>
@@ -194,10 +187,7 @@ export function Week() {
   const challenge = weeklyChallenge(state);
   return (
     <div className="coach-page">
-      <PageTitle
-        title="Mój tydzień"
-        caption="Nie musisz trenować codziennie. Ustal rytm, który możesz utrzymać."
-      />
+      <PageTitle title="Mój tydzień" />
       <section className="card config">
         <h2>
           {week.count} / {week.target} sesji w tym tygodniu
@@ -301,10 +291,7 @@ export function Goals() {
   const canAdd = createMicroGoal(state) !== state;
   return (
     <div className="coach-page">
-      <PageTitle
-        title="Mikrocele"
-        caption="Mała zmiana, którą sprawdzisz w swoich wynikach."
-      />
+      <PageTitle title="Mikrocele" />
       <section className="card config">
         <h2>Wybierz następny krok</h2>
         <button
@@ -369,10 +356,7 @@ export function Mastery() {
   const [error, setError] = useState("");
   return (
     <div className="coach-page">
-      <PageTitle
-        title="Próby mistrzowskie"
-        caption="Poznaj → trenuj → utrwal → test → Mastery → Legendary."
-      />
+      <PageTitle title="Próby mistrzowskie" />
       <p className="notice">
         Odblokowanie: dwie pełne serie w tych samych warunkach, razem minimum 20
         prób, każda z minimum 60% trafień. Mastery: 8/10. Legendary: 8/10 na
@@ -486,11 +470,6 @@ export function PracticeLibrary({ kind }: { kind: "mental" | "physical" }) {
     <div className="coach-page">
       <PageTitle
         title={kind === "mental" ? "Mental w praktyce" : "Ciało do gry"}
-        caption={
-          kind === "mental"
-            ? "Krótkie zadanie na 2 minuty. Uwaga wraca do następnej kuli."
-            : "Krótki moduł ruchowy do pétanque, bez ciężarów i treningu do wyczerpania."
-        }
       />
       {completedPractice && (
         <section
@@ -769,10 +748,7 @@ export function PracticeActive() {
   if (!draft)
     return (
       <div className="coach-page">
-        <PageTitle
-          title="Wybierz moduł"
-          caption="Krótki mental lub ruch przed treningiem."
-        />
+        <PageTitle title="Wybierz moduł" />
         <Link className="button" to="/coach/practice/mental">
           Mental
         </Link>
@@ -940,10 +916,7 @@ export function Competition() {
   };
   return (
     <div className="coach-page">
-      <PageTitle
-        title="Mam zawody"
-        caption="Przed startem liczy się jakość, rutyna i pewność. Objętość maleje bliżej zawodów."
-      />
+      <PageTitle title="Mam zawody" />
       <form
         className="card config"
         onSubmit={async (e) => {

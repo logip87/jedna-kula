@@ -30,14 +30,7 @@ export interface Rule {
   additionalSources?: { sourceId: string; article: string }[];
   verification?: "REQUIRES_RULE_VERIFICATION";
 }
-export interface QuizQuestion {
-  id: string;
-  situation: string;
-  options: string[];
-  correct: number;
-  ruleId: string;
-  explanation: string;
-}
+// Legacy backups can still contain progress from the retired quiz.
 export interface RulesQuizProgress {
   version: string;
   ids: string[];
@@ -48,7 +41,6 @@ export interface RulesQuizProgress {
 export const verifiedAt = "2026-10-26";
 export const rulesVersion = "PFP/FIPJP-2026-10-26";
 export const verifiedOn = verifiedAt;
-export const contentVersion = rulesVersion;
 export const normalize = (text: string) =>
   text
     .toLocaleLowerCase("pl")

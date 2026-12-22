@@ -53,10 +53,7 @@ export function DuelTraining() {
     return (
       <div className="adventure-page">
         <AdventureBack />
-        <AdventureHeading
-          title="Trening w parze"
-          subtitle="Jeden telefon, dwie osoby. Zmierzcie się albo zagrajcie do wspólnego celu."
-        />
+        <AdventureHeading title="Trening w parze" />
         {last && (
           <section className="duel-result">
             <Trophy size={32} />

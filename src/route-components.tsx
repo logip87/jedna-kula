@@ -85,11 +85,6 @@ export const QuickHelp = lazy(() =>
     default: module.QuickHelp,
   })),
 );
-export const RulesQuiz = lazy(() =>
-  import("./features/rules/Rules").then((module) => ({
-    default: module.RulesQuiz,
-  })),
-);
 export const AdventureHome = lazy(() =>
   import("./features/adventure/Adventure").then((module) => ({
     default: module.AdventureHome,

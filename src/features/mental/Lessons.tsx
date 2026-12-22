@@ -42,14 +42,7 @@ export function LessonList() {
   const current = mentalCompetencies.find((c) => c.id === next.competency)!;
   return (
     <>
-      <div className="page-heading">
-        <p className="eyebrow">PRZYGOTOWANIE DO GRY</p>
-        <h1>Trening mentalny</h1>
-        <p className="muted">
-          Pięć kompetencji. Trzy poziomy. Wybierz zadanie i sprawdź je na
-          boisku.
-        </p>
-      </div>
+      <h1 className="sr-only">Trening mentalny</h1>
       <section className="card">
         <h2>Plan → Oddech → Wykonanie → Reset</h2>
         <p>{routineDescription}</p>

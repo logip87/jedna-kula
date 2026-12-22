@@ -80,7 +80,7 @@ for (const enabled of [false, true]) {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 412, height: 915 });
     await page.goto("/");
-    const setup = page.getByText("Ustawienie ćwiczenia i sposób zapisu", {
+    const setup = page.getByText("Jak ćwiczyć?", {
       exact: true,
     });
     const directions = page.getByRole("checkbox", {

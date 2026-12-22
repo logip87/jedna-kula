@@ -2,15 +2,7 @@ import { ScoringMeaning } from "./ScoringMeaning";
 import { SeriesFields } from "./SeriesFields";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  ArrowRight,
-  CircleDot,
-  Crosshair,
-  MoveUpRight,
-  PanelLeft,
-  Brain,
-  Route,
-} from "lucide-react";
+import { ArrowRight, Brain, Route } from "lucide-react";
 import { useApp } from "../../app-context";
 import { drills } from "../../data";
 import {
@@ -22,8 +14,6 @@ import {
 } from "./selection";
 import { modeNames } from "./model";
 import { LobSetup } from "../../LobSetup";
-
-const icons = [CircleDot, Crosshair, MoveUpRight, PanelLeft];
 
 export function TrainingPicker() {
   const { state, save, busy } = useApp();
@@ -55,8 +45,7 @@ export function TrainingPicker() {
         role="group"
         aria-label="Rodzaj treningu"
       >
-        {trainingChoices.map((choice, index) => {
-          const Icon = icons[index];
+        {trainingChoices.map((choice) => {
           return (
             <button
               key={choice.id}
@@ -67,7 +56,6 @@ export function TrainingPicker() {
               aria-pressed={selection.drillId === choice.id}
               onClick={() => choose(choice.id)}
             >
-              <Icon size={24} aria-hidden="true" />
               <span>
                 <b>{choice.title}</b>
                 <small id={`choice-${choice.id}`}>{choice.description}</small>
@@ -122,7 +110,7 @@ export function TrainingPicker() {
           </p>
         )}
         <details className="rules-notes" key={selection.drillId}>
-          <summary>Ustawienie ćwiczenia i sposób zapisu</summary>
+          <summary>Jak ćwiczyć?</summary>
           <p className="muted small">
             Poziom: {selection.difficulty}. Zachowujemy ostatnie ustawienia tego
             ćwiczenia.

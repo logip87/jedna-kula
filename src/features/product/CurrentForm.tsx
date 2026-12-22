@@ -1,3 +1,4 @@
+import { Info } from "lucide-react";
 import type { State } from "../../domain";
 import { drills } from "../../data";
 import { currentForm } from "./model";
@@ -22,7 +23,17 @@ export function CurrentForm({ state }: { state: State }) {
       <p>
         <strong className="current-form-rate">{area.rate}%</strong> skuteczności
       </p>
-      <p>
+      <ol className="form-chart" aria-label="Skuteczność od najstarszej sesji">
+        {area.rates.map((rate, i) => (
+          <li key={i}>
+            <span>{rate}%</span>
+            <div aria-hidden="true">
+              <div style={{ height: rate + "%" }} />
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="small">
         {area.sessions} ostatnich porównywalnych sesji · {area.count} prób
       </p>
       <p className="muted small">
@@ -45,11 +56,16 @@ export function CurrentForm({ state }: { state: State }) {
           rekomendacje. Dystans nadal wybierasz sam.
         </p>
       )}
-      <p className="muted small">
-        Ostatnie maksymalnie 5 pełnych sesji w tych samych warunkach. Lob:
-        pierwsze lądowanie. Średnie całej historii znajdziesz w szczegółach
-        postępu.
-      </p>
+      <details className="form-info">
+        <summary aria-label="Jak liczymy skuteczność?">
+          <Info size={20} />
+        </summary>
+        <p className="muted small">
+          Liczymy trafienia ze wszystkich prób w maksymalnie 5 ostatnich pełnych
+          sesjach w tych samych warunkach. Przy lobie liczy się pierwsze
+          lądowanie. Słupki pokazują kolejne sesje od najstarszej.
+        </p>
+      </details>
       {areas.length ? (
         <>
           {areas.slice(0, 3).map(renderArea)}

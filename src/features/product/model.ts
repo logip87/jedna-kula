@@ -54,11 +54,12 @@ export function currentForm(state: State, now = new Date()) {
     .filter((area) => area.session.kind !== "test")
     .map((area) => {
       const sessions = area.sessions.slice(-5);
-      const attempts = sessions.flatMap((session) =>
+      const series = sessions.map((session) =>
         session.results.filter(
           (a) => a.mode === area.mode && a.distance === area.distance,
         ),
       );
+      const attempts = series.flat();
       const firstAt = sessions[0].completedAt!;
       const lastAt = sessions.at(-1)!.completedAt!;
       return {
@@ -71,6 +72,9 @@ export function currentForm(state: State, now = new Date()) {
         boundary: area.session.boundary,
         count: attempts.length,
         sessions: sessions.length,
+        rates: series.map((group) =>
+          percent(group.filter(successfulAttempt).length, group.length),
+        ),
         rate: percent(
           attempts.filter(successfulAttempt).length,
           attempts.length,

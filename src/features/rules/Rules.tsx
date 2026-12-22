@@ -20,22 +20,13 @@ import {
   Users,
   Medal,
   HelpCircle,
-  Sparkles,
   Check,
   X,
   ExternalLink,
   WifiOff,
 } from "lucide-react";
-import { useApp } from "../../app-context";
 import { categories, rules, findRule, quickHelp, sources } from "./catalog";
-import {
-  contentVersion,
-  jackOutResult,
-  normalize,
-  verifiedOn,
-  type Rule,
-} from "./model";
-import { newQuiz, questions, quizScore } from "./quiz";
+import { jackOutResult, normalize, verifiedOn, type Rule } from "./model";
 import { BoundaryDiagrams, ShootingDiagrams } from "./diagrams";
 const icons: Record<string, typeof Target> = {
   Target,
@@ -52,7 +43,6 @@ const icons: Record<string, typeof Target> = {
   Users,
   Medal,
   HelpCircle,
-  Sparkles,
 };
 const displayDate = (value: string) =>
   new Date(value + "T12:00:00").toLocaleDateString("pl-PL");
@@ -84,8 +74,9 @@ function Source({ rule }: { rule: Rule }) {
               {ref.article && `, ${ref.article}`}
             </b>
             <span>
-              {source.currentStatus ?? `Data dokumentu: ${displayDate(source.date)}`} · weryfikacja:{" "}
-              {displayDate(verifiedOn)}
+              {source.currentStatus ??
+                `Data dokumentu: ${displayDate(source.date)}`}{" "}
+              · weryfikacja: {displayDate(verifiedOn)}
             </span>
             <div>
               <a
@@ -149,11 +140,7 @@ export function RulesHome() {
   );
   return (
     <div className="rules-page">
-      <div className="page-heading">
-        <p className="eyebrow">PEWNIEJ NA BOISKU</p>
-        <h1>Zasady gry</h1>
-        <p className="muted">Krótka odpowiedź. Jasny ruch. Spokojna gra.</p>
-      </div>
+      <h1 className="sr-only">Zasady gry</h1>
       <Trust />
       <label className="rules-search">
         <Search size={22} />
@@ -210,11 +197,7 @@ export function RulesHome() {
               return (
                 <Link
                   key={cat.id}
-                  to={
-                    cat.id === "quiz"
-                      ? "/rules/quiz"
-                      : `/rules/category/${cat.id}`
-                  }
+                  to={`/rules/category/${cat.id}`}
                   className={`rules-category tone-${i % 4}`}
                 >
                   <span className="rules-category-icon">
@@ -242,9 +225,9 @@ export function RulesHome() {
               przez federacje.
             </p>
             <p>
-              Niepotwierdzone warunki oznaczamy „Wymaga weryfikacji”; nie są
-              używane do oceniania quizu. Kopie PDF są dostępne offline po
-              przygotowaniu aplikacji do pracy bez internetu.
+              Niepotwierdzone warunki oznaczamy „Wymaga weryfikacji”. Kopie PDF
+              są dostępne offline po przygotowaniu aplikacji do pracy bez
+              internetu.
             </p>
           </details>
         </>
@@ -267,11 +250,7 @@ export function RulesCategory() {
   return (
     <div className="rules-page">
       <Back />
-      <div className="page-heading">
-        <p className="eyebrow">ZASADY W PRAKTYCE</p>
-        <h1>{cat.title}</h1>
-        <p className="muted">{cat.description}</p>
-      </div>
+      <h1 className="sr-only">{cat.title}</h1>
       <Trust />
       {category === "out" && (
         <>
@@ -453,13 +432,7 @@ export function QuickHelp() {
   return (
     <div className="rules-page">
       <Back />
-      <div className="page-heading">
-        <p className="eyebrow">SZYBKA POMOC</p>
-        <h1>Co się dzieje, gdy…?</h1>
-        <p className="muted">
-          Wybierz sytuację. Zobacz przepis i następny krok.
-        </p>
-      </div>
+      <h1 className="sr-only">Co się dzieje, gdy…?</h1>
       <div className="quick-help-grid">
         {quickHelp.map((item, i) => (
           <Link key={item.ruleId} to={`/rules/rule/${item.ruleId}`}>
@@ -469,189 +442,6 @@ export function QuickHelp() {
           </Link>
         ))}
       </div>
-    </div>
-  );
-}
-export function RulesQuiz() {
-  const { state, save, busy } = useApp();
-  const [feedback, setFeedback] = useState("");
-  const progress = state.rulesQuiz;
-  const compatible =
-    progress?.version === contentVersion &&
-    progress.ids.every((id) => questions.some((q) => q.id === id));
-  const start = async (length: number) => {
-    setFeedback("");
-    await save({ ...state, rulesQuiz: newQuiz(length) });
-  };
-  if (!progress || !compatible)
-    return (
-      <div className="rules-page">
-        <Back />
-        <div className="page-heading">
-          <p className="eyebrow">NAUKA PRZEZ GRĘ</p>
-          <h1>Quiz z zasad</h1>
-          <p className="muted">Sytuacje, które naprawdę spotkasz na boisku.</p>
-        </div>
-        <div className="quiz-intro">
-          <Sparkles size={36} />
-          <h2>Jedna decyzja na raz.</h2>
-          <p>
-            Po każdej odpowiedzi zobaczysz wyjaśnienie i źródło. Postęp zapisuje
-            się na tym urządzeniu.
-          </p>
-          {progress && (
-            <p>
-              Treści zostały zaktualizowane. Rozpocznij nowy quiz, aby korzystać
-              z aktualnych odpowiedzi.
-            </p>
-          )}
-          <button className="primary" disabled={busy} onClick={() => start(5)}>
-            Szybka runda · 5 pytań
-          </button>
-          <button
-            className="secondary"
-            disabled={busy}
-            onClick={() => start(questions.length)}
-          >
-            Pełny quiz · {questions.length} pytań
-          </button>
-        </div>
-        <Trust />
-      </div>
-    );
-  const current = questions.find(
-    (q) => q.id === progress.ids[progress.currentIndex],
-  );
-  if (!current)
-    return (
-      <div className="rules-page">
-        <Back />
-        <div className="quiz-intro">
-          <Trophy size={40} />
-          <p className="eyebrow">RUNDA ZAKOŃCZONA</p>
-          <h1>
-            {quizScore(progress)} / {progress.ids.length}
-          </h1>
-          <p>Każda sytuacja to okazja, by lepiej poznać grę.</p>
-          <button className="primary" disabled={busy} onClick={() => start(5)}>
-            Nowa szybka runda
-          </button>
-          <button
-            className="secondary"
-            disabled={busy}
-            onClick={() => start(questions.length)}
-          >
-            Pełny quiz · {questions.length} pytań
-          </button>
-        </div>
-        <h2 className="rules-section-title">Twoje odpowiedzi</h2>
-        {progress.ids.map((id) => {
-          const q = questions.find((q) => q.id === id)!;
-          return (
-            <div className="quiz-review" key={id}>
-              <b>
-                {progress.answers[id] === q.correct ? "✓" : "✕"} {q.situation}
-              </b>
-              <p>Prawidłowo: {q.options[q.correct]}</p>
-              <Link to={`/rules/rule/${q.ruleId}`}>Przeczytaj zasadę</Link>
-            </div>
-          );
-        })}
-      </div>
-    );
-  const selected = progress.answers[current.id];
-  const answered = selected !== undefined;
-  const rule = findRule(current.ruleId)!;
-  const answer = async (index: number) => {
-    if (answered || busy) return;
-    const ok = await save({
-      ...state,
-      rulesQuiz: {
-        ...progress,
-        answers: { ...progress.answers, [current.id]: index },
-      },
-    });
-    if (ok)
-      setFeedback(
-        index === current.correct
-          ? "Dobra decyzja!"
-          : "Zobacz, jak rozstrzyga to przepis.",
-      );
-  };
-  const next = async () => {
-    if (
-      await save({
-        ...state,
-        rulesQuiz: { ...progress, currentIndex: progress.currentIndex + 1 },
-      })
-    )
-      setFeedback("");
-  };
-  return (
-    <div className="rules-page">
-      <Back />
-      <div className="quiz-heading">
-        <p className="eyebrow">QUIZ Z ZASAD</p>
-        <span>
-          {progress.currentIndex + 1} / {progress.ids.length}
-        </span>
-      </div>
-      <progress
-        aria-label="Postęp quizu"
-        max={progress.ids.length}
-        value={progress.currentIndex + (answered ? 1 : 0)}
-      />
-      <h1 className="quiz-question">{current.situation}</h1>
-      <div className="quiz-options">
-        {current.options.map((option, i) => (
-          <button
-            key={option}
-            disabled={answered || busy}
-            className={
-              answered
-                ? i === current.correct
-                  ? "correct"
-                  : i === selected
-                    ? "incorrect"
-                    : ""
-                : ""
-            }
-            onClick={() => answer(i)}
-          >
-            <span>{String.fromCharCode(65 + i)}</span>
-            <b>{option}</b>
-            {answered && i === current.correct && <Check size={22} />}
-          </button>
-        ))}
-      </div>
-      {answered && (
-        <div className="quiz-feedback" role="status">
-          <h2>
-            {feedback ||
-              (selected === current.correct
-                ? "Dobra decyzja!"
-                : "Zobacz, jak rozstrzyga to przepis.")}
-          </h2>
-          <p>
-            <b>Prawidłowo: {current.options[current.correct]}</b>
-          </p>
-          <p>{current.explanation}</p>
-          <details>
-            <summary>Wyjątki i szczegóły</summary>
-            <p>{rule.explanation}</p>
-          </details>
-          <Source rule={rule} />
-          <button className="primary" disabled={busy} onClick={next}>
-            {progress.currentIndex === progress.ids.length - 1
-              ? "Zobacz wynik"
-              : "Następne pytanie"}
-            <ArrowRight size={20} />
-          </button>
-        </div>
-      )}
-      <p className="muted quiz-save-note">
-        Możesz wyjść i wrócić. Runda zapisuje się po odpowiedzi.
-      </p>
     </div>
   );
 }

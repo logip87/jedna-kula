@@ -6,12 +6,11 @@ test("first contact: beginner starts without setup gates and understands the sav
 }, testInfo) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto("/");
-  await expect(
-    page.getByText("TRENING PÉTANQUE NA BOISKU", { exact: true }),
-  ).toBeVisible();
+  const heading = page.getByRole("heading", { name: "Dzisiaj", level: 1 });
+  await expect(heading).toHaveClass("sr-only");
   await expect(
     page.getByText(/Dla początkujących i graczy klubowych/),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(page.getByText("Blisko celu.", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("region", { name: "Uzupełnij profil" }),
@@ -36,9 +35,10 @@ test("first contact: beginner starts without setup gates and understands the sav
   expect(helpBox!.y).toBeGreaterThanOrEqual(0);
   expect(helpBox!.y + helpBox!.height).toBeLessThanOrEqual(nav!.y);
   expect(helpBox!.height).toBeGreaterThanOrEqual(44);
-  await page.screenshot({
-    path: testInfo.outputPath("first-contact-start.png"),
-  });
+  if (process.env.CI)
+    await page.screenshot({
+      path: testInfo.outputPath("first-contact-start.png"),
+    });
   await start.click();
   await expect(page.getByText(/Zmierz odległość kuli od świnki/)).toBeVisible();
   await expect(
@@ -85,10 +85,10 @@ test("first contact: beginner starts without setup gates and understands the sav
     .getByRole("button", { name: "Zapisz wynik", exact: true })
     .boundingBox();
   expect(saveBox!.y + saveBox!.height).toBeLessThanOrEqual(summaryNav!.y);
-  await page.screenshot({
-    path: testInfo.outputPath("first-contact-summary.png"),
-    fullPage: true,
-  });
+  if (process.env.CI)
+    await page.screenshot({
+      path: testInfo.outputPath("first-contact-summary.png"),
+    });
   await page.getByRole("button", { name: "Zapisz wynik", exact: true }).click();
   await expect(
     page.getByText("ZAPISANY TRENING", { exact: true }),
@@ -238,6 +238,11 @@ for (const outcome of ["accepted", "dismissed", "error"] as const) {
   }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto("/more");
+    await expect(page.locator(".more-links a[href='/match']")).toHaveCount(0);
+    await page
+      .locator(".more-links")
+      .getByRole("link", { name: "Ustawienia" })
+      .click();
     await expect(
       page.getByRole("heading", {
         name: "Dodaj do ekranu telefonu",
@@ -288,3 +293,18 @@ for (const outcome of ["accepted", "dismissed", "error"] as const) {
     }
   });
 }
+
+test("chapter checks start with the task and retain an accessible title", async ({
+  page,
+}) => {
+  await page.goto("/coach/boss");
+  const heading = page.getByRole("heading", {
+    level: 1,
+    name: "Sprawdziany rozdziałów",
+  });
+  await expect(heading).toHaveCSS("position", "absolute");
+  await expect(page.getByText(/Każde 5 ukończonych misji/)).toHaveCount(0);
+  const task = page.getByText(/10 kul, cel 6 trafień/).first();
+  await expect(task).toBeInViewport();
+  expect((await task.boundingBox())!.y).toBeLessThan(200);
+});

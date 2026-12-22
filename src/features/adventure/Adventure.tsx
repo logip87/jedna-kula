@@ -83,10 +83,7 @@ export function AdventureHome() {
   ];
   return (
     <div className="adventure-page">
-      <AdventureHeading
-        title="Plan treningowy"
-        subtitle="Jeden następny krok na teraz. Pozostałe treningi wybierasz po swojemu."
-      />
+      <AdventureHeading title="Plan treningowy" />
       <section className="adventure-hero adventure-now">
         <span className="eyebrow">NA TERAZ</span>
         <h2>
@@ -268,10 +265,7 @@ export function MissionPath() {
   return (
     <div className="adventure-page">
       <AdventureBack />
-      <AdventureHeading
-        title="Moja ścieżka"
-        subtitle={`${config.audience === "junior" ? "Krótka seria" : "Standardowa seria"} · ${config.length} treningów. Każda misja to jedna zapisana sesja.`}
-      />
+      <AdventureHeading title="Moja ścieżka" />
       <div className="mission-passport">
         <Trophy size={30} />
         <div>
@@ -572,11 +566,6 @@ export function NextTraining() {
         title={
           r.personalized ? "Mój następny trening" : "Pierwszy trening bazowy"
         }
-        subtitle={
-          r.personalized
-            ? "Jedna propozycja z zapisanych wyników. Możesz ćwiczyć w swoim tempie."
-            : "Zaczynamy od prostego wariantu, zanim rekomendacje zaczną korzystać z historii."
-        }
       />
       <section className="recommendation-card">
         <Sparkles size={30} />
@@ -671,10 +660,7 @@ export function ErrorMap() {
   return (
     <div className="adventure-page">
       <AdventureBack />
-      <AdventureHeading
-        title="Mapa moich rzutów"
-        subtitle="Kierunki z zapisanych treningów. Lądowanie i koniec lotu to dwa różne pomiary."
-      />
+      <AdventureHeading title="Mapa moich rzutów" />
       {allDirections.total < minimumMapSample ? (
         <section className="map-empty card">
           <Map size={30} />
@@ -788,10 +774,7 @@ export function Tactics() {
   return (
     <div className="adventure-page">
       <AdventureBack />
-      <AdventureHeading
-        title="Taktyka"
-        subtitle="Wybierz zagranie na planszy i poznaj korzyści oraz ryzyko. Decyzja zależy także od terenu i Twoich umiejętności."
-      />
+      <AdventureHeading title="Taktyka" />
       <p className="tactic-intro">
         <b>
           Twój wybór zostanie zapisany, a następnie zobaczysz zalety, ryzyko i

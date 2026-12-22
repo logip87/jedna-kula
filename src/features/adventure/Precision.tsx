@@ -100,10 +100,7 @@ export function PrecisionTraining() {
     return (
       <div className="adventure-page">
         <AdventureBack />
-        <AdventureHeading
-          title="20 strzałów"
-          subtitle="5 figur × 4 odległości. Zapisuj 0, 1, 3 lub 5 punktów; maksimum 100."
-        />
+        <AdventureHeading title="20 strzałów" />
         {last && (
           <section className="precision-result">
             <Trophy size={32} />
@@ -166,7 +163,7 @@ export function PrecisionTraining() {
             )}
           </section>
         )}
-        <section className="card">
+        <section className="card precision-setup">
           <Crosshair size={28} />
           <h2>Ustaw tor</h2>
           <p>

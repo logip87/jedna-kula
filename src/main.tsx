@@ -34,7 +34,6 @@ import {
   RulesCategory,
   RuleDetail,
   QuickHelp,
-  RulesQuiz,
   AdventureHome,
   MissionPath,
   MissionDetail,
@@ -60,6 +59,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BrowserRouter,
+  Navigate,
   NavLink,
   Link,
   Route,
@@ -354,7 +354,10 @@ function App() {
                   <Route path="/adventure/duel" element={<DuelTraining />} />
                   <Route path="/rules" element={<RulesHome />} />
                   <Route path="/rules/quick" element={<QuickHelp />} />
-                  <Route path="/rules/quiz" element={<RulesQuiz />} />
+                  <Route
+                    path="/rules/quiz"
+                    element={<Navigate to="/rules" replace />}
+                  />
                   <Route
                     path="/rules/category/:category"
                     element={<RulesCategory />}

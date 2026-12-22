@@ -91,8 +91,8 @@ test.describe("nice-to-have refinements", { tag: "@showcase" }, () => {
       page.getByRole("link", { name: "Wykonaj test", exact: true }),
     ).toHaveCount(3);
     await page.goto("/more");
-    await expect(page.getByRole("link", { name: /Mój rozwój/ })).toContainText(
-      "Poziomy techniczne z testów kontrolnych",
+    await expect(page.getByRole("link", { name: "Mój rozwój" })).toHaveText(
+      "Mój rozwój",
     );
   });
 

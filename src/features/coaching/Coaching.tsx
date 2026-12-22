@@ -27,13 +27,7 @@ export function Weaknesses() {
       <Link className="back" to="/">
         ← Dzisiaj
       </Link>
-      <div className="page-heading">
-        <p className="eyebrow">Z WYNIKÓW DO DZIAŁANIA</p>
-        <h1>Do poprawy</h1>
-        <p className="muted">
-          Minimum 20 prób w 2 sesjach. Porównujemy takie same warunki.
-        </p>
-      </div>
+      <h1 className="sr-only">Do poprawy</h1>
       {!entries.length && (
         <div className="card">
           <h2>Najpierw zbierzmy dane</h2>
@@ -216,10 +210,7 @@ export function Generator() {
       <Link className="back" to="/">
         ← Dzisiaj
       </Link>
-      <div className="page-heading">
-        <p className="eyebrow">TWÓJ CZAS. TWÓJ PLAN.</p>
-        <h1>Generator treningu</h1>
-      </div>
+      <h1 className="sr-only">Generator treningu</h1>
       <section className="card config">
         <fieldset>
           <legend>Mam…</legend>
@@ -365,10 +356,7 @@ export function SelfChallenge() {
       <Link className="back" to="/">
         ← Dzisiaj
       </Link>
-      <div className="page-heading">
-        <p className="eyebrow">TWÓJ WŁASNY PUNKT ODNIESIENIA</p>
-        <h1>Pokonaj siebie</h1>
-      </div>
+      <h1 className="sr-only">Pokonaj siebie</h1>
       <section className="card">
         <Trophy size={28} />
         {session && previous ? (

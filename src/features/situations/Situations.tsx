@@ -40,10 +40,7 @@ export function MatchMode() {
   return (
     <div className="adventure-page">
       <Back />
-      <AdventureHeading
-        title="Trening decyzji"
-        subtitle="Policz kule, uwzględnij wynik, porównaj korzyść, ryzyko i alternatywę. Przećwicz sposób analizy przed kolejnym meczem."
-      />
+      <AdventureHeading title="Trening decyzji" />
       {m && params.has("case") && (
         <p className="notice">
           Kontynuujesz zapisany trening decyzji. Powiązaną sytuację możesz
@@ -275,10 +272,7 @@ export function BossTests() {
   return (
     <div className="coach-page">
       <Back />
-      <AdventureHeading
-        title="Sprawdziany rozdziałów"
-        subtitle="Każde 5 ukończonych misji otwiera próbę kończącą rozdział."
-      />
+      <AdventureHeading title="Sprawdziany rozdziałów" />
       <p className="notice">
         10 kul, cel 6 trafień. Wynik zapisujesz po pełnej serii. Możesz poprawić
         ostatni wpis. Zaliczenia pozostają zapisane. To dodatkowy sprawdzian —
@@ -375,10 +369,7 @@ export function ExtraChallenges() {
   return (
     <div className="coach-page">
       <Back />
-      <AdventureHeading
-        title="Wyzwania własne"
-        subtitle="Porównuj się ze sobą. Wybierz jedno zadanie, bez presji codziennego treningu."
-      />
+      <AdventureHeading title="Wyzwania własne" />
       {error && <p role="alert">{error}</p>}
       {cards.map((c) => (
         <section className="card config" key={c.kind}>

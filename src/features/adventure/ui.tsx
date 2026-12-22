@@ -11,12 +11,13 @@ export function AdventureBack() {
 export function AdventureHeading({
   title,
   subtitle,
-  eyebrow = "ROŚNIJ Z KAŻDĄ KULĄ",
+  eyebrow,
 }: {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   eyebrow?: string;
 }) {
+  if (!eyebrow && !subtitle) return <h1 className="sr-only">{title}</h1>;
   return (
     <div className="page-heading">
       <p className="eyebrow">{eyebrow}</p>

@@ -117,13 +117,7 @@ export function Feedback() {
       <Link className="back" to="/more">
         ← Więcej
       </Link>
-      <div className="page-heading">
-        <p className="eyebrow">POMÓŻ ULEPSZYĆ JEDNĄ KULĘ</p>
-        <h1>Zgłoś pomysł / problem</h1>
-        <p className="muted">
-          Masz pomysł albo coś nie działa? Napisz, co możemy poprawić.
-        </p>
-      </div>
+      <h1 className="sr-only">Zgłoś pomysł / problem</h1>
       {sent ? (
         <section className="card" role="status">
           <h2>Dziękujemy za zgłoszenie!</h2>

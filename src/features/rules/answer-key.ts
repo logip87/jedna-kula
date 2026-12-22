@@ -1,5 +1,4 @@
-// Lightweight scoring metadata shared by progression and the deferred quiz UI.
-// Question text and rule explanations stay outside the startup dependency graph.
+// Preserve tactical progress recorded before the quiz was retired.
 export const ruleAnswerKey: Readonly<Record<string, number>> = {
   q01: 0,
   q02: 1,

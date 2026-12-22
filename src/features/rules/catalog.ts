@@ -198,12 +198,6 @@ export const categories = [
     description: "Spokojnie ustal, co robić",
     icon: "HelpCircle",
   },
-  {
-    id: "quiz",
-    title: "Quiz z zasad",
-    description: "Sprawdź się w sytuacjach z boiska",
-    icon: "Sparkles",
-  },
 ];
 export const rules: Rule[] = [
   {

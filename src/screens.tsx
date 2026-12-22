@@ -151,6 +151,7 @@ function Heading({
   title: string;
   children?: React.ReactNode;
 }) {
+  if (!eyebrow && !children) return <h1 className="sr-only">{title}</h1>;
   return (
     <div className="page-heading">
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
@@ -182,9 +183,7 @@ export function Start() {
   return (
     <>
       <Back to="/more" />
-      <Heading title="Pierwsze kroki">
-        Poznaj podstawy i zapisz pierwszą serię.
-      </Heading>
+      <Heading title="Pierwsze kroki" />
       <BeginnerGuide expanded />
       <Link className="secondary" to="/">
         Przejdź do treningu na dziś
@@ -234,32 +233,11 @@ export function Library() {
   );
   return (
     <>
-      <Heading eyebrow="WYJDŹ. SPRÓBUJ. POWTÓRZ." title="Wybierz trening">
-        Biblioteka ćwiczeń na boisko. Na Dzisiaj uruchomisz szybką serię, tutaj
-        wybierzesz także inne warianty. Zapisz serię i powtórz ją w tych samych
-        warunkach, aby sprawdzić postęp.
-      </Heading>
-      <Link className="secondary" to="/coach/generator">
-        Ułóż trening na 10, 20 lub 30 minut
-      </Link>
+      <Heading title="Wybierz trening" />
       <div className="library-start">
-        <span className="icon-box">
-          <Compass />
-        </span>
-        <div>
-          <b>
-            {hasHistory
-              ? "Wybierz kolejny trening"
-              : "Nie wiesz, od czego zacząć?"}
-          </b>
-          <p>
-            {hasHistory
-              ? personalized
-                ? "Zobacz propozycję opartą na Twoich wynikach albo wybierz dowolne ćwiczenie z biblioteki."
-                : "Powtórz znany wariant lub wybierz inne podstawowe ćwiczenie."
-              : "Sześć spokojnych rzutów na 6 metrów to dobry pierwszy krok."}
-          </p>
-        </div>
+        <Link className="secondary" to="/coach/generator">
+          Ułóż trening na 10, 20 lub 30 minut
+        </Link>
         {!hasHistory ? (
           <FirstTrainingAction
             className="secondary"
@@ -300,13 +278,6 @@ export function Library() {
       >
         <div className="section-title">
           <div>
-            <p className="eyebrow">
-              {personalized
-                ? "NA PODSTAWIE TWOICH WYNIKÓW"
-                : hasHistory
-                  ? "PROPOZYCJE DO POWTARZANIA"
-                  : "NA DOBRY POCZĄTEK"}
-            </p>
             <h2 id="recommended-training">
               {personalized
                 ? "Polecane dla Ciebie"
@@ -333,12 +304,9 @@ export function Library() {
                 }
               >
                 <div className="drill-top">
-                  <div className="icon-box">
-                    <CategoryIcon category={drill.category} />
-                  </div>
+                  <h3>{drill.name}</h3>
                   <span className="tag">{drill.category}</span>
                 </div>
-                <h3>{drill.name}</h3>
                 <p className="muted">{drill.description}</p>
                 <div className="recommendation-why">
                   <b>Dlaczego to widzisz</b>
@@ -416,12 +384,9 @@ export function Library() {
             to={trainingHref(d.id)}
           >
             <div className="drill-top">
-              <div className="icon-box">
-                <CategoryIcon category={d.category} />
-              </div>
+              <h2>{d.name}</h2>
               <span className="tag">{d.category}</span>
             </div>
-            <h2>{d.name}</h2>
             <p className="muted">{d.description}</p>
             <span className="drill-level">
               {beginnerIds.includes(d.id)
@@ -594,18 +559,20 @@ export function Detail() {
               </select>
             </label>
           )}
-          <label className="adventure-checkbox">
-            <input
-              type="checkbox"
-              checked={trackDirections}
-              onChange={(e) => setTrackDirections(e.target.checked)}
-            />
-            Zapisuj kierunki do mapy rzutów
-          </label>
-          <p className="muted small">
-            Ustawienia już czekają. Możesz po prostu zacząć lub dopasować je do
-            siebie.
-          </p>
+          <div className="direction-setting">
+            <label className="adventure-checkbox">
+              <input
+                type="checkbox"
+                checked={trackDirections}
+                onChange={(e) => setTrackDirections(e.target.checked)}
+              />
+              Zapisuj kierunki do mapy rzutów
+            </label>
+            <p className="muted small">
+              Ustawienia już czekają. Możesz po prostu zacząć lub dopasować je
+              do siebie.
+            </p>
+          </div>
           <label>
             Poziom
             <select
@@ -1615,18 +1582,21 @@ function Result({
   return (
     <>
       <Back to="/history" />
-      <Heading
-        eyebrow={
-          readonly
-            ? session.kind === "test"
-              ? "ZAPISANY TEST"
-              : "ZAPISANY TRENING"
-            : "DOBRA ROBOTA"
-        }
-        title={readonly ? d.name : "Kolejny krok za Tobą."}
-      >
-        {readonly ? date(session.completedAt!) : d.name}
-      </Heading>
+      {readonly ? (
+        <Heading
+          eyebrow={
+            session.kind === "test" ? "ZAPISANY TEST" : "ZAPISANY TRENING"
+          }
+          title={d.name}
+        >
+          {date(session.completedAt!)}
+        </Heading>
+      ) : (
+        <>
+          <Heading title="Kolejny krok za Tobą." />
+          <h2>{d.name}</h2>
+        </>
+      )}
       {!simplePresentation && saveActions}
       {session.missionId && (
         <section className="mission-passport">
@@ -1669,7 +1639,7 @@ function Result({
         <section className="notice">
           <h2>Wróć do treningu z ekranu telefonu</h2>
           <p>Możesz dodać ikonę Jednej Kuli. Instalacja jest opcjonalna.</p>
-          <Link className="secondary" to="/more#install">
+          <Link className="secondary" to="/settings#install">
             Dodaj do ekranu telefonu
           </Link>
         </section>
@@ -1816,7 +1786,7 @@ function Result({
       />
       {readonly ? (
         <>
-          <details className="card">
+          <details className="card session-fold">
             <summary>Twoja głowa podczas treningu</summary>
             <p>Samopoczucie: {session.stressLevel ?? "brak odpowiedzi"}</p>
             <p>
@@ -1830,7 +1800,7 @@ function Result({
             <p>Powrót po błędzie: {session.recovery ?? "brak odpowiedzi"}</p>
             {session.mentalExerciseDone && <p>Ćwiczenie mentalne: zaliczone</p>}
           </details>
-          <details className="card">
+          <details className="card session-fold">
             <summary>Wszystkie rzuty ({session.results.length})</summary>
             <ol className="attempts">
               {session.results.map((a) => (
@@ -1936,9 +1906,7 @@ export function HistoryPage() {
   const months = historyMonths(visible);
   return (
     <>
-      <Heading eyebrow="KAŻDY TRENING SIĘ LICZY" title="Historia treningów">
-        Twoje wyniki zapisane na tym urządzeniu.
-      </Heading>
+      <Heading title="Historia treningów" />
       {sessions.length === 0 ? (
         <div className="empty">
           <History />
@@ -2125,15 +2093,17 @@ export function ProgressPage() {
   const awards = achievements(state);
   return (
     <>
-      <Heading eyebrow="TWÓJ WŁASNY RYTM" title="Twój postęp">
-        Sprawdź, co zmienia się w Twoich wynikach i co trenować dalej.
-      </Heading>
+      <Heading title="Twój postęp" />
       <CurrentForm state={state} />
       <section className="card" aria-labelledby="progress-analysis-title">
         <h2 id="progress-analysis-title">Historia i analiza</h2>
-        <div className="coach-links">
-          <Link to="/history">Zobacz historię treningów</Link>
-          <Link to="/adventure/map">Mapa moich rzutów</Link>
+        <div className="analysis-actions">
+          <Link to="/history" aria-label="Zobacz historię treningów">
+            Historia
+          </Link>
+          <Link to="/adventure/map" aria-label="Mapa moich rzutów">
+            Mapa
+          </Link>
           <Link to="/coach/weaknesses">Do poprawy</Link>
         </div>
       </section>
@@ -2398,11 +2368,7 @@ export function Profile() {
   return (
     <>
       <Back to="/more" />
-      <Heading eyebrow="BEZ KONTA. PO SWOJEMU." title="Twój profil">
-        Wybierz, jak dziś grasz i nad czym chcesz pracować. Cel pomaga zacząć;
-        kolejne propozycje uwzględniają Twoje wyniki. Każde ćwiczenie pozostaje
-        dostępne.
-      </Heading>
+      <Heading title="Twój profil" />
       <form
         className="card config profile-form"
         onSubmit={async (e) => {
@@ -2515,103 +2481,30 @@ export function Profile() {
 export function More() {
   return (
     <>
-      <Heading eyebrow="TWOJA APLIKACJA" title="Po swojemu">
-        Dzisiaj to szybki start, a Trening to biblioteka ćwiczeń. Treningi i
-        postęp zapisujemy na tym urządzeniu.
-      </Heading>
-      <InstallHelp />
+      <Heading title="Po swojemu" />
       <div className="more-links">
-        {[
+        {(
           [
-            "/match",
-            Trophy,
-            "Licznik meczu",
-            "Wynik, kule i rozgrywki · 1 na 1, 2 na 2, 3 na 3",
-          ],
-          [
-            "/profile",
-            User,
-            "Twój profil",
-            "Sposób gry, cel treningu, poziom i rola",
-          ],
-          [
-            "/coach/development",
-            Trophy,
-            "Mój rozwój",
-            "Poziomy techniczne z testów kontrolnych · XP za aktywność",
-          ],
-          [
-            "/coach/competition",
-            Timer,
-            "Mam zawody",
-            "Krótki plan przed startem",
-          ],
-          [
-            "/start",
-            Home,
-            "Pierwsze kroki",
-            "Podstawy i wprowadzenie do świadomego treningu",
-          ],
-          [
-            "/coach/weaknesses",
-            Target,
-            "Do poprawy",
-            "Priorytety z Twoich wyników",
-          ],
-          [
-            "/coach/challenge",
-            Trophy,
-            "Pokonaj siebie",
-            "Powtórz własny wynik w tych samych warunkach",
-          ],
-          ["/history", History, "Historia treningów", "Każda zapisana kula"],
-          ["/lessons", BookOpen, "Lekcje", "Rutyna i koncentracja"],
-          ["/rules", Compass, "Zasady", "Przepisy i quiz"],
-          [
-            "/progress",
-            ChartNoAxesCombined,
-            "Postęp",
-            "Wyniki zapisanych treningów i osiągnięcia",
-          ],
-          [
-            "/adventure",
-            Sparkles,
-            "Plan treningowy",
-            "Misje krok po kroku oraz dodatkowe sposoby treningu",
-          ],
-          [
-            "/feedback",
-            MessageSquare,
-            "Zgłoś pomysł / problem",
-            "Napisz, co możemy poprawić",
-          ],
-          ["/settings", Settings, "Ustawienia", "Dane i działanie offline"],
-        ].map(([path, Icon, title, description]) => {
-          const I = Icon as typeof User;
-          return (
-            <Link
-              className="card history-item"
-              aria-label={String(title)}
-              aria-describedby={`more-${String(path).replaceAll("/", "-")}`}
-              key={String(path)}
-              to={String(path)}
-            >
-              <div className="icon-box">
-                <I />
-              </div>
-              <div>
-                <h2>{String(title)}</h2>
-                <p
-                  className="muted"
-                  id={`more-${String(path).replaceAll("/", "-")}`}
-                >
-                  {String(description)}
-                </p>
-              </div>
-              <ChevronRight />
-            </Link>
-          );
-        })}
+            ["/profile", User, "Twój profil"],
+            ["/coach/development", Trophy, "Mój rozwój"],
+            ["/coach/competition", Timer, "Mam zawody"],
+            ["/start", Home, "Pierwsze kroki"],
+            ["/coach/weaknesses", Target, "Do poprawy"],
+            ["/coach/challenge", Trophy, "Pokonaj siebie"],
+            ["/history", History, "Historia treningów"],
+            ["/lessons", BookOpen, "Lekcje"],
+            ["/rules", Compass, "Zasady"],
+            ["/progress", ChartNoAxesCombined, "Postęp"],
+            ["/adventure", Sparkles, "Plan treningowy"],
+            ["/feedback", MessageSquare, "Zgłoś pomysł / problem"],
+            ["/settings", Settings, "Ustawienia"],
+          ] as const
+        ).map(([path, Icon, title]) => (
+          <Link key={path} to={path}>
+            <Icon size={20} aria-hidden="true" />
+            <b>{title}</b>
+          </Link>
+        ))}
       </div>
       <details className="card rules-notes">
         <summary>O aplikacji</summary>

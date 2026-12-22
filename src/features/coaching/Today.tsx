@@ -105,15 +105,7 @@ export function Today({ guide }: { guide?: ReactNode }) {
   };
   return (
     <div className="coach-page product-today">
-      <div className="greeting">
-        <div>
-          <p className="eyebrow">TRENING PÉTANQUE NA BOISKU</p>
-          <h1>Dzisiaj</h1>
-          <p className="muted">
-            Dla początkujących i graczy klubowych. Zapisuj rzuty.
-          </p>
-        </div>
-      </div>
+      <h1 className="sr-only">Dzisiaj</h1>
       {resumableModules.map(({ title, progress, to }) => (
         <section
           key={to}

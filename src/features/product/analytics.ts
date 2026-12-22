@@ -169,7 +169,6 @@ export function analyticsScreen(path: string) {
     "/adventure/duel",
     "/rules",
     "/rules/quick",
-    "/rules/quiz",
     "/coach/match",
     "/coach/boss",
     "/coach/extras",

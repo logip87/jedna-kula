@@ -101,7 +101,7 @@ export function InstallProvider({ children }: { children: ReactNode }) {
 export function InstallShortcut() {
   const { available, installed } = useContext(InstallContext);
   return available && !installed ? (
-    <Link className="install" to="/more#install">
+    <Link className="install" to="/settings#install">
       <Download size={16} /> Dodaj aplikację
     </Link>
   ) : null;

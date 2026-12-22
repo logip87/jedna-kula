@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Pencil, RotateCcw, Trophy } from "lucide-react";
+import { ArrowRight, Pencil, RotateCcw } from "lucide-react";
 
 type Pair = [number, number];
 type Game = {
@@ -101,13 +101,7 @@ export function Match() {
 
   return (
     <div className="match-page">
-      <div className="page-heading">
-        <p className="eyebrow">NA BOISKU</p>
-        <h1>Licznik meczu</h1>
-        <p className="muted">
-          Po rozdaniu dotknij liczby zdobytych punktów. Skup się na grze.
-        </p>
-      </div>
+      <h1 className="sr-only">Licznik meczu</h1>
       {storageError && (
         <p className="notice" role="alert">
           Nie udało się zapisać meczu na urządzeniu. Pozostaw tę stronę otwartą,
@@ -142,11 +136,6 @@ export function Match() {
               ))}
             </div>
           </fieldset>
-          <p className="muted">
-            {size === 1
-              ? "Po 3 kule na zawodnika."
-              : `Po 6 kul na drużynę · ${size === 2 ? "3" : "2"} kule na zawodnika.`}
-          </p>
           {[0, 1].map((side) => (
             <label key={side}>
               {size === 1 ? `Zawodnik ${side + 1}` : `Drużyna ${side + 1}`}
@@ -176,30 +165,18 @@ export function Match() {
         </form>
       ) : (
         <>
-          <div className="match-meta">
-            <span className="pill">
-              <Trophy size={16} /> {game.size} na {game.size}
-            </span>
-            <b>
-              {finished && editing === null
-                ? "Wynik końcowy"
-                : `Rozdanie ${editing !== null ? editing + 1 : game.ends.length}`}
-            </b>
-          </div>
-          <h2 ref={boardHeading} tabIndex={-1} className="match-entry-heading">
-            {editing !== null
-              ? `Popraw wynik rozdania ${editing + 1}`
-              : finished
-                ? "Mecz zakończony"
-                : "Ile punktów po rozdaniu?"}
-          </h2>
-          <p className="muted match-hint">
-            {editing !== null
-              ? "Dotknij poprawnej liczby punktów pod zwycięzcą rozdania."
-              : finished
-                ? `Wygrywa ${game.names[winner]} wynikiem ${totals[winner]}:${totals[1 - winner]}. Gramy do 13 punktów.`
-                : "Dotknij liczby pod zwycięzcą rozdania. Wynik zapisze się od razu."}
-          </p>
+          {editing !== null ? (
+            <h2 ref={boardHeading} tabIndex={-1} className="match-entry-heading">
+              Popraw wynik rozdania {editing + 1}
+            </h2>
+          ) : finished ? (
+            <>
+              <h2 className="match-entry-heading">Mecz zakończony</h2>
+              <p className="muted match-hint">
+                {`Wygrywa ${game.names[winner]} wynikiem ${totals[winner]}:${totals[1 - winner]}. Gramy do 13 punktów.`}
+              </p>
+            </>
+          ) : null}
           <section className="card match-board" aria-label="Tablica meczu">
             {game.names.map((name, side) => (
               <div className="match-side" key={side}>

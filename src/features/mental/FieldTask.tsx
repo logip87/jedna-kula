@@ -19,7 +19,7 @@ export function FieldTaskAction({ lessonId }: { lessonId: string }) {
       s.completedAt && s.mentalCueLessonId === lessonId && s.lessonReflection,
   );
   return (
-    <section className="card config">
+    <section className="card config lesson-task">
       <h2>Lekcja → boisko</h2>
       <p>{lesson.exercise}</p>
       <p className="muted">
