@@ -1,0 +1,5 @@
+npm notice run jedna-kula@1.0.0 qa:generate:check
+npm notice run npm run qa:generate -- --check
+npm notice run jedna-kula@1.0.0 qa:generate
+npm notice run node --experimental-strip-types scripts/qa-generate.ts --check
+Reviewed generated artifact matches its plan.

@@ -1,0 +1,11 @@
+npm notice run jedna-kula@1.0.0 test
+npm notice run vitest run
+
+ RUN  v5.0.3 /Users/plogasz/Documents/trening-petanque
+
+
+ Test Files  30 passed | 1 skipped (31)
+      Tests  540 passed | 52 skipped (592)
+   Start at  11:33:02
+   Duration  624ms (transform 43%, import 28%, tests 26%, worker 3%)
+

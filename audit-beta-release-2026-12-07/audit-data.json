@@ -1,0 +1,164 @@
+{
+  "title": "Jedna Kula — Beta Release Readiness Audit",
+  "date": "2026-12-07",
+  "audience": "Pierwsi 20–30 zewnętrzni testerzy",
+  "verdict": "NO-GO",
+  "revision": "main · d98f66a61e95a98d790ad8c4278d8fbab9744049 (odczyt ref; git blokowany przez licencję Xcode)",
+  "summary": "Aplikacja pozwala samodzielnie trenować i działa offline. Rzeczywista aktualizacja starej PWA zachowała dane. Start bety blokuje ciche nadpisywanie historii przez drugą kartę. Przed włączeniem pomiaru dla testerów trzeba poprawić kolejkę oraz ograniczyć przesyłane ścieżki.",
+  "method": "Lokalny produkcyjny build bieżącego repozytorium. Istniejące playwright.config.ts i playwright.showcase.config.ts, projekt mobile-chromium (Pixel 7), bez dodatkowych projektów i macierzy urządzeń. Dodatkowe celowane próby wykonano w tej samej konfiguracji; źródła zarchiwizowano poza automatycznym suite. Nie zmieniano kodu aplikacji, nie wdrażano niczego i nie wysyłano zgłoszeń ani zdarzeń do produkcji.",
+  "checks": [
+    {
+      "area": "Krytyczne ścieżki mobilne",
+      "status": "Działają; jedna niestabilna asercja geometrii",
+      "detail": "Pełna istniejąca regresja: 75/76 zaliczonych. Start bez profilu i zgody, puenta i strzał, cofanie, wznowienie, zapis i historia, mental, ruch, Przygoda i taktyka przeszły. Test 60 strzałów precyzyjnych zwrócił szerokość 0 przy zmianie figury; wynik izolowanego powtórzenia podano w logu followup.log. Nie uznano tego automatycznie za błąd produktu. Izolowane powtórzenie oryginału ponownie nie przeszło przy przejściu 16→17. Dodatkowy test czekający na właściwy numer rzutu przeszedł wszystkie 60 prób, geometrię ≥44 px bez przewijania oraz korektę wyniku po reloadzie. To wskazuje na synchronizację testu, nie trwały błąd układu."
+    },
+    {
+      "area": "Poprawność danych i obliczeń",
+      "status": "Pozytywna",
+      "detail": "528 zaliczonych testów Vitest, 52 pominięte. Testy obejmują punktację, testy standaryzowane, porównywalność, niepełne serie, progres i rekomendacje. Uszkodzona baza oraz sfałszowana suma punktów dają kontrolowany błąd; nie zastępują danych. Pominiętych przypadków nie wliczano do zaliczonych."
+    },
+    {
+      "area": "Trwałość historii",
+      "status": "BLOCKER",
+      "detail": "Pojedyncza karta zachowuje treningi i szkice po odświeżeniu i ponownym otwarciu strony. Opóźnione transakcje i szybkie wielokrotne dotknięcia nie tworzą duplikatów. Druga karta ma jednak osobną, nieaktualną kopię całego stanu i potrafi nadpisać historię — B1."
+    },
+    {
+      "area": "Działanie offline",
+      "status": "Pozytywna po przygotowaniu cache",
+      "detail": "3/3 istniejących scenariuszy PWA przeszły: shell i manifest, wejście do wcześniej nieotwartego modułu, pełny trening przy wyłączonej sieci, szkic i wynik w nowej stronie tego samego kontekstu. Brak internetu przed ukończeniem pierwszego cache nie daje gwarancji kompletnej aplikacji; ScreenBoundary zapewnia komunikat awarii ekranu."
+    },
+    {
+      "area": "Aktualizacja PWA i utrata treningów",
+      "status": "Pozytywna w wykonanej próbie",
+      "detail": "Prawdziwy build z release/backup-cal-20261026T205920208989Z uruchomiono na lokalnym originie. Zapisano trening, rozpoczęto drugi i zapisano pierwszy rzut. Serwer przełączono na obecny dist z zachowaniem starych zasobów. Nowy worker przeszedł do waiting; odświeżenie zachowało szkic 1/6 i historię, a przycisk aktualizacji był ukryty podczas aktywnego szkicu. Po ukończeniu drugiej serii przycisk uruchomił nowy build (inna nazwa pliku wejściowego). Stan IndexedDB pozostał identyczny; dwa treningi były dostępne offline. To dowód dla tej pary wydań, nie gwarancja dla wszystkich przyszłych zmian schematu ani fizycznego telefonu."
+    },
+    {
+      "area": "Migracje i zgodność starszych danych",
+      "status": "Pozytywna w sprawdzonym zakresie",
+      "detail": "IndexedDB nadal ma wersję 1 i ten sam store/key, bez niszczącej migracji. Stary stan przeszedł rzeczywistą aktualizację. 5 dodatkowych prób odczytu kopii wersji 2–6 zachowało trening bez zmiany; to syntetyczna ta sama reprezentatywna sesja w pięciu kopertach, a nie pięć historycznych fixture z rzeczywistych wydań. Walidator zależy od bieżących katalogów identyfikatorów; przyszłe usuwanie ćwiczeń lub lekcji wymaga migracji."
+    },
+    {
+      "area": "Eksport i import",
+      "status": "Pozytywna",
+      "detail": "Pobrano rzeczywisty plik JSON zawierający historię i szkic, zmieniono profil i przywrócono pobrany plik. Trening i szkic były identyczne po imporcie i reloadzie. Pobrana kopia sprzed importu zgadzała się z poprzednim stanem. Istniejące testy potwierdzają anulowanie, odrzucenie fałszywej punktacji i atomowy rollback obu wpisów przy awarii drugiego zapisu. Licznik rzeczywistego meczu jest osobno w localStorage i zgodnie z opisem UI nie wchodzi do kopii treningów."
+    },
+    {
+      "area": "Obsługa błędów",
+      "status": "Wystarczająca na betę z uwagami",
+      "detail": "Symulacja QuotaExceededError przy zapisie rzutu zostawiła 0 rzutów w bazie i ekran pierwszej próby; ponowienie zapisało dokładnie jeden rzut. Uszkodzona baza nie jest kasowana. Awaria analityki nie zablokowała ukończenia i zapisu treningu. Brakuje łatwej ścieżki pobrania surowych danych, gdy start zatrzyma walidator — D3."
+    },
+    {
+      "area": "Prywatność i zgoda",
+      "status": "Podstawa poprawna; FIX BEFORE BETA",
+      "detail": "Domyślnie brak wysyłek i brak identyfikatora tworzonego przez trackEvent bez zgody. Odmowa i wyłączenie pomiaru przetrwały reload; zwykła próba nie wysłała kolejnych zdarzeń. Profil, wiek, wyniki, historia i treść formularza nie są dodawane do eventów. Pomiar zawiera jednak trwały losowy clientId, dokładny czas, wersję, typ urządzenia i surowy pathname. Szczegóły historii ujawniają niepotrzebny identyfikator treningu; copy nazywa pomiar anonimowym mimo możliwości łączenia aktywności instalacji. Query string i hash nie są dodawane przez kod analityki. Logów hostingu, retencji kopii i konfiguracji operatora nie audytowano."
+    },
+    {
+      "area": "Analityka",
+      "status": "FIX BEFORE BETA",
+      "detail": "Kolejka ograniczona do 100, lokalne liczniki do 90 dni; brak sieci buforuje zdarzenia. Wysyłka nie jest awaitowana przez zapis treningu. Serwer ma whitelistę pól i kontekstu. Dwa równoległe flush wysyłają te same zdarzenia i usuwają kolejkę na podstawie długości; celowana próba wykazała utratę niewysłanego training_complete. Późna odpowiedź po odmowie odtwarza pusty klucz kolejki, bez nowej wysyłki. Endpoint dopisuje NDJSON bez rotacji/retencji widocznej w kodzie."
+    },
+    {
+      "area": "Wydajność",
+      "status": "Wystarczająca na betę",
+      "detail": "Build i budżet JS przeszły: graf startowy 463 590 B, gzip 150 785 B; 32 pliki JS, łącznie 720 432 B. Istniejący skrypt pomiarowy: mediana gotowego Dzisiaj 1259 ms, 3 świeże konteksty, CPU ×4, 100 ms RTT, 200 kB/s, gzip, SW wyłączony. Pomiary syntetyczne, bez telefonicznego testu terenowego. 100 wpisów historii obsługiwane w istniejącej regresji. Zapas budżetu grafu do 475 000 B wynosi 11 410 B."
+    },
+    {
+      "area": "Zgłaszanie problemów",
+      "status": "UI i błędy sprawdzone; doręczenie poczty niepotwierdzone",
+      "detail": "Celowany test zachował treść po 503 i offline; payload zawierał wyłącznie csrf, email, kind, message, website. W kodzie serwera: CSRF, kontrola originu, walidacja, honeypot i limity; treść idzie do ustalonego odbiorcy bez treningów. Odczyt produkcji: strona 200, GET feedback 200 z tokenem, GET analytics 405 zgodnie z kontraktem, HEAD /private-analytics/events.ndjson 404. Vite nie uruchamia PHP; sukces poczty i faktyczne doręczenie do właściciela nie zostały sprawdzone. Formularz udostępnia adres kontaktowy. Nie wysyłano wiadomości podczas audytu."
+    }
+  ],
+  "findings": [
+    {
+      "id": "B1",
+      "severity": "BLOCKER",
+      "title": "Druga karta cicho usuwa zapisane treningi",
+      "evidence": "Otwórz A na Dzisiaj i B na profilu. W A ukończ i zapisz 6 rzutów (historia ma 1 trening). W B zapisz profil bez przeładowania. IndexedDB ma 0 treningów, a UI B pokazuje sukces. Celowany test zakończył się expected length 1 / received 0.",
+      "cause": "src/storage.ts:32 zapisuje cały obiekt bez kontroli aktualnej rewizji; src/main.tsx:154 blokuje zapis tylko w obrębie jednej instancji React.",
+      "fix": "Dodaj sprawdzenie rewizji i zapis w jednej transakcji IndexedDB. Nieaktualna karta ma odmówić zapisu i poprosić o odświeżenie. Alternatywnie skutecznie dopuść jedną aktywną instancję zapisującą. Sam BroadcastChannel bez atomowej kontroli nie usuwa wyścigu.",
+      "acceptance": "Dwie karty, a także PWA i karta tego samego originu, nie mogą nadpisać nowszego treningu starym stanem; sprawdź też import i szkic.",
+      "source": "src/storage.ts:32"
+    },
+    {
+      "id": "F1",
+      "severity": "FIX BEFORE BETA",
+      "title": "Równoległe wysyłki dublują zdarzenia i gubią zakończenie treningu",
+      "evidence": "Kolejka [A]; flush 1 wysyła [A]; po B flush 2 wysyła [A,B]; offline dopisuje C. Potwierdzenie pierwszego usuwa 1 element, drugiego 2 elementy: C znika, choć nie było wysłane. A trafiło do obu paczek.",
+      "cause": "src/features/product/analytics.ts:68 — brak blokady trwającej wysyłki; potwierdzanie przez slice(events.length).",
+      "fix": "Jedna trwająca wysyłka, potwierdzanie konkretnych elementów partii i sprawdzanie generacji zgody po odpowiedzi. Dodaj ograniczony timeout. Nie uzależniaj treningu od endpointu. Jeżeli analityka ma poczekać, wyłącz ją całkowicie dla pierwszej bety.",
+      "acceptance": "Opóźnione i odwrócone odpowiedzi nie usuwają niewysłanych eventów ani nie dublują równoległych partii; offline i wycofanie zgody nadal działają.",
+      "source": "src/features/product/analytics.ts:68"
+    },
+    {
+      "id": "F2",
+      "severity": "FIX BEFORE BETA",
+      "title": "Pomiar ujawnia zbędne ID treningu; opis anonimowości jest zbyt mocny",
+      "evidence": "history_view na /history/private-session-123 zawiera dokładnie ten pathname w currentScreen. Stały losowy clientId pozwala łączyć zdarzenia tej samej instalacji. Nie wykryto wysyłki imienia, wieku ani punktów.",
+      "cause": "src/features/product/analytics.ts:82 używa location.pathname; Product.tsx opisuje pomiar jako anonimowy.",
+      "fix": "Przesyłaj nazwę ekranu lub wzorzec /history/:id, bez identyfikatorów rekordów; opisz losowy identyfikator instalacji i zakres zdarzeń w informacji o zgodzie. Rozważ credentials: omit oraz politykę referrer, żeby ograniczyć metadane żądania. Nie stwierdzono fingerprintingu.",
+      "acceptance": "Przechwycony payload i jego kontekst nie zawierają ID sesji ani danych profilu; domyślna odmowa, późna odmowa i ponowne otwarcie nadal nie wysyłają nowych zdarzeń.",
+      "source": "src/features/product/analytics.ts:82"
+    },
+    {
+      "id": "D1",
+      "severity": "FIX DURING BETA",
+      "title": "Późna odpowiedź po odmowie odtwarza pustą kolejkę",
+      "evidence": "Po enableMeasurement(false) zakończenie wcześniejszego fetch zapisuje klucz kolejki jako []. Nie zawiera danych i nie inicjuje wysyłki.",
+      "fix": "W ramach naprawy F1 sprawdź zgodę/generację przed zapisem odpowiedzi. Samo odtworzenie pustego klucza nie blokuje bety.",
+      "source": "src/features/product/analytics.ts:74"
+    },
+    {
+      "id": "D2",
+      "severity": "FIX DURING BETA",
+      "title": "Brak rozróżnienia buildów i ograniczenia archiwum zdarzeń",
+      "evidence": "appVersion jest na stałe 1.0.0. PHP dopisuje events.ndjson bez widocznego usuwania starych wpisów; 90 dni dotyczy tylko lokalnych liczników.",
+      "fix": "Wstrzyknij identyfikator wydania i wprowadź prostą rotację/retencję oraz kontrolę rozmiaru pliku. Opisz faktyczną retencję dla testerów.",
+      "source": "public/api/analytics.php"
+    },
+    {
+      "id": "D3",
+      "severity": "FIX DURING BETA",
+      "title": "Po błędzie odczytu brakuje samodzielnego odzyskiwania danych",
+      "evidence": "Błędny rekord zachowuje bazę i pokazuje komunikat, ale App bez state nie renderuje ustawień, eksportu ani formularza pomocy. Nie stwierdzono korupcji wywoływanej normalnym treningiem.",
+      "fix": "Dodaj kontakt i pobranie surowej kopii na ekranie awarii, bez kasowania bazy; zabezpiecz kopię jako prywatną.",
+      "source": "src/main.tsx:181"
+    },
+    {
+      "id": "D4",
+      "severity": "FIX DURING BETA",
+      "title": "Zgłoszenie znika po opuszczeniu ekranu; brak timeoutu wysyłki",
+      "evidence": "Treść i e-mail istnieją tylko w lokalnym stanie React. Błąd/offline zachowują formularz na ekranie, ale nawigacja lub reload go tracą. Fetch nie ma limitu czasu.",
+      "fix": "Zachowaj szkic za jawnym wyborem użytkownika albo ostrzegaj przed opuszczeniem; dodaj możliwość ponowienia po timeout. Potwierdź jednorazowo odbiór kontrolowanego zgłoszenia u właściciela.",
+      "source": "src/features/feedback/Feedback.tsx"
+    },
+    {
+      "id": "D5",
+      "severity": "FIX DURING BETA",
+      "title": "Test geometrii mierzy przyciski przed ustabilizowaniem nowego rzutu",
+      "evidence": "Oryginalny test dwukrotnie zwrócił szerokość 0 przy zmianie figury 4→5 (rzut 16→17). Osobna próba w tej samej konfiguracji czekająca na właściwy numer rzutu przeszła wszystkie 60 rzutów i korektę po reloadzie, z niezmienionymi progami ≥44 px i brakiem przewijania. Screenshot pokazuje trzy prawidłowe przyciski figury 5. Wskazuje to na synchronizację pomiaru z przebudową DOM.",
+      "fix": "Synchronizuj pomiar z właściwym numerem rzutu i stabilnym, aktualnym zestawem przycisków. Zachowaj próg 44 px i kontrolę braku przewijania.",
+      "source": "tests/e2e/critical/field-training.spec.ts:8"
+    },
+    {
+      "id": "L1",
+      "severity": "BACKLOG",
+      "title": "Skalowanie historii i walidacja bardzo dużej bazy",
+      "evidence": "Każdy zapis kopiuje cały State; odczyt bazy używa parsera importu z limitem 10 MiB. Rozbudowana historia może kiedyś osiągnąć limit; nie wystąpiło to przy sprawdzonych 100 sesjach.",
+      "fix": "Rozdziel limit importowanego pliku od walidacji własnej bazy i rozważ przechowywanie sesji jako osobnych rekordów. Nie wymaga przebudowy przed małą betą.",
+      "source": "src/features/coaching/backup.ts:562"
+    }
+  ],
+  "minimum": [
+    "Usunąć B1: atomowo odrzucać zapis nieaktualnego stanu z drugiej karty; potwierdzić zachowanie historii i szkiców.",
+    "Przed udostępnieniem opcjonalnej analityki poprawić F1 i F2: kolejkę i minimalizację ścieżek oraz informację o identyfikatorze. Dopuszczalny skrót do bety: całkowicie wyłączyć analitykę i opcję jej włączenia.",
+    "Po tych zmianach powtórzyć celowane próby oraz istniejący zestaw ryzyka. Wykonać krótkie sprawdzenie instalacji/uruchomienia z ikony na fizycznym telefonie w deklarowanym zakresie bety i potwierdzić kanał kontaktu. Nie potrzeba nowej macierzy urządzeń."
+  ],
+  "limits": [
+    "Bez natywnej instalacji PWA na fizycznym Androidzie lub iPhonie; WebKit/Safari nie były objęte istniejącą konfiguracją. Nie należy deklarować ich zweryfikowania.",
+    "Lokalna aktualizacja używa autentycznego zachowanego starego buildu i nowego dist; nie przeprowadzono wdrożenia na produkcję ani aktualizacji z każdej wcześniejszej wersji.",
+    "Brak testu doręczenia e-maila i przyjęcia produkcyjnej partii analityki; endpointy produkcyjne sprawdzono wyłącznie odczytem.",
+    "Nie sprawdzano logów hostingu, ustawień serwera ani zewnętrznych kopii; komentarz w PHP o braku IP nie oznacza braku logowania żądań przez hosting.",
+    "Git nie uruchamia się przez niezaakceptowaną licencję Xcode; nie zmieniano tej konfiguracji. Weryfikacja oparta na plikach roboczych i odczycie ref main.",
+    "To audyt gotowości małej bety, a nie certyfikacja bezpieczeństwa, wszystkich platform lub wszystkich przyszłych migracji."
+  ]
+}

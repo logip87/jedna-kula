@@ -1,0 +1,65 @@
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'vitest' run tests/unit/beta-readiness-analytics.test.ts
+
+ RUN  v5.0.3 /Users/plogasz/Documents/trening-petanque
+
+ ❯ tests/unit/beta-readiness-analytics.test.ts (8 tests | 3 failed) 17ms
+   × audit: overlapping analytics flushes must not remove an unsent event 13ms
+   × audit: withdrawing consent while an old request resolves must leave no queue 1ms
+   × audit: analytics sends a screen template without training identifiers 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/beta-readiness-analytics.test.ts > audit: overlapping analytics flushes must not remove an unsent event
+AssertionError: expected [] to include 'training_complete'
+ ❯ tests/unit/beta-readiness-analytics.test.ts:43:56
+     41|   await Promise.resolve();
+     42|   expect(sent).toEqual([["today_view"], ["today_view", "training_start…
+     43|   expect(queuedEvents().map(event => event.eventName)).toContain("trai…
+       |                                                        ^
+     44| });
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/beta-readiness-analytics.test.ts > audit: withdrawing consent while an old request resolves must leave no queue
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/beta-readiness-analytics.test.ts:56:52
+     54|   complete({ ok: true });
+     55|   await request;
+     56|   expect(values.has("jedna-kula-analytics-queue")).toBe(false);
+       |                                                    ^
+     57| });
+     58|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/beta-readiness-analytics.test.ts > audit: analytics sends a screen template without training identifiers
+AssertionError: expected '/history/private-session-123' to be '/history/:id' // Object.is equality
+
+Expected: "/history/:id"
+Received: "/history/private-session-123"
+
+ ❯ tests/unit/beta-readiness-analytics.test.ts:63:43
+     61|   vi.stubGlobal("location", { pathname: "/history/private-session-123"…
+     62|   trackEvent("history_view");
+     63|   expect(queuedEvents()[0].currentScreen).toBe("/history/:id");
+       |                                           ^
+     64| });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  11:08:20
+   Duration  165ms (transform 67%, tests 17%, import 14%, worker 2%)
+

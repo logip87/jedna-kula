@@ -1,0 +1,15 @@
+{
+  "player": {
+    "id": "returning",
+    "name": "returning",
+    "preferredRole": "puenter",
+    "preferredHand": "prawa",
+    "createdAt": "2026-05-01",
+    "level": "advanced",
+    "audience": "athlete",
+    "trainingGoal": "next"
+  },
+  "lessons": [],
+  "sessions": [],
+  "draft": null
+}

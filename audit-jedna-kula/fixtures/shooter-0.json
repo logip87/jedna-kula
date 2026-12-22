@@ -1,0 +1,15 @@
+{
+  "player": {
+    "id": "shooter",
+    "name": "shooter",
+    "preferredRole": "strzelec",
+    "preferredHand": "prawa",
+    "createdAt": "2026-05-01",
+    "level": "advanced",
+    "audience": "athlete",
+    "trainingGoal": "shoot"
+  },
+  "lessons": [],
+  "sessions": [],
+  "draft": null
+}

@@ -1,0 +1,402 @@
+{
+  "title": "Jedna Kula — telefon na boisku",
+  "date": "3 grudnia 2026",
+  "revision": "f4cb5b1",
+  "verdict": "Zapis pojedynczej puenty jest prosty, ale cały trening nadal wymaga zbyt wiele patrzenia i przewijania. Najpierw należy utrzymać wyniki i cofanie w zasięgu kciuka, zabezpieczyć pomyłki i uprościć kolejne serie.",
+  "method": "Lokalny podgląd produkcyjny, jeden viewport 412 × 915 CSS px. Ręczne przejścia przez interfejs, pomiary DOM i CSS, przegląd mechanizmów zapisu oraz 8 istniejących testów Chromium na emulowanym Pixelu 7. Dane treningowe użyte w audycie są syntetyczne. Bez zmian w kodzie aplikacji.",
+  "counts": [
+    [
+      "Puenta / strzał, 10 × 6",
+      "60 wyników + 10 startów + 10 zapisów = 80",
+      "Pełny przebieg UI; domyślna długość 6."
+    ],
+    [
+      "Puenta / strzał, 3 × 20",
+      "60 wyników + 3 starty + 3 zapisy = 66",
+      "Pełny przebieg UI; dodatkowo zmiana istniejącego selektora na 20."
+    ],
+    [
+      "Lob bez kierunków, 3 × 20",
+      "120 ocen + 3 starty + 3 zapisy = 126",
+      "Ekstrapolacja z przebiegu pojedynczego rzutu: lądowanie i pozycja końcowa."
+    ],
+    [
+      "Puenta z kierunkami, 3 × 20",
+      "120 wpisów + 6 startów/zapisów = 126",
+      "Ekstrapolacja; kierunek jest wymagany także dla trafień."
+    ],
+    [
+      "Strzał precyzyjny bez zegara, 3 × 20",
+      "180 operacji na rzutach + 3 starty = 183",
+      "Ekstrapolacja z pełnej serii 20 strzałów: gotowy → oddany → punkty; ostatni zapis automatyczny."
+    ]
+  ],
+  "countNote": "Liczymy aktywacje przycisków od gotowego wyboru ćwiczenia. Nie liczymy przewijania, wejścia do biblioteki, zamykania zachęt profilowych/analitycznych, korekt ani wyborów z natywnego menu. Zmiana selecta jest dodatkową interakcją (na telefonie zwykle otwarcie i wybór). 66 nie jest więc pełną liczbą dotknięć ekranu od uruchomienia aplikacji. Serie po 20 są już dostępne — nowa opcja 60 nie jest potrzebna do pierwszego uproszczenia.",
+  "findings": [
+    {
+      "id": "F1",
+      "p": "P1",
+      "title": "Wyniki wypadają poza ekran podstawowego treningu",
+      "evidence": "Przy 412 × 915, bez przewijania: górny rząd wyników zaczyna się na y=721 px; dolny na y=852 i kończy na y=970. Przyciski mają 179,5 × 118 px, odstęp 13 px. To problem ułożenia, nie zbyt małych kafli. Cofnij pojawia się jeszcze niżej.",
+      "impact": "Użytkownik po odłożeniu telefonu szuka wyniku, przewija albo zmienia chwyt. Obszar u góry jest zajęty m.in. dystansem o kroju 86 px i dwiema sekcjami szczegółów.",
+      "fix": "Zmniejszyć dystans do zwartego nagłówka z numerem rzutu. Przenieść szczegóły pod wyniki. Zachować duże pola dotyku; cztery wyniki i Cofnij mają mieścić się razem w istniejącym widoku.",
+      "accept": "Na 412 × 915 od pierwszego rzutu wszystkie wyniki i Cofnij są widoczne bez przewijania i nie zmieniają położenia między zwykłymi rzutami.",
+      "sources": [
+        [
+          "src/screens.tsx",
+          1016
+        ],
+        [
+          "src/screens.tsx",
+          1234
+        ],
+        [
+          "src/styles.css",
+          1021
+        ],
+        [
+          "src/styles.css",
+          1097
+        ]
+      ]
+    },
+    {
+      "id": "F2",
+      "p": "P1",
+      "title": "Dwuklik zapisuje dwa rzeczywiste rzuty",
+      "evidence": "Na świeżym treningu strzału dwuklik „Pudło” zmienił Rzut 1/6 na Rzut 3/6 i status na 2 zapisane rzuty. Blokada save() działa tylko podczas transakcji; po szybkim zapisie pole od razu przyjmuje następny dotyk. Test opóźnionej transakcji przechodzi i nie obejmuje tego przypadku.",
+      "impact": "Przypadkowe drugie dotknięcie zmienia historię, a gracz może tego nie zauważyć.",
+      "fix": "Odfiltrować drugi dotyk z tego samego krótkiego gestu, bez pytania o każdy rzut. Dodać krótkie potwierdzenie „Rzut 7: Pudło · Cofnij” przy wynikach; zachować możliwość szybkiego świadomego wpisywania serii.",
+      "accept": "Dwuklik na jednym wyniku daje jeden wpis. Następne świadome naciśnięcie zapisuje kolejny; Cofnij usuwa wyłącznie omyłkowy wpis.",
+      "sources": [
+        [
+          "src/main.tsx",
+          170
+        ],
+        [
+          "src/screens.tsx",
+          846
+        ],
+        [
+          "tests/resilience/commit.spec.ts",
+          50
+        ]
+      ]
+    },
+    {
+      "id": "F3",
+      "p": "P1",
+      "title": "Zakaz cofania w testach myli pomyłkę palca z powtórzeniem rzutu",
+      "evidence": "Test puenty 20 prób: po pierwszym wpisie brak Cofnij. canUndoLastThrow wyłącza korektę dla testu, mastery, challenge, coach.oneChance i końcowego testu planu. W zwykłej serii można poprawić ostatni rzut także przed finalnym zapisem.",
+      "impact": "Jedno nietrafione kliknięcie fałszuje porównanie treningów lub zaliczenie.",
+      "fix": "Dopuścić korektę ostatniego wpisu przed kolejnym rzeczywistym rzutem, zachowując zasadę jednej próby sportowej. Dla protokołów wymagających rygoru wynik skorygowany można oznaczyć w istniejących szczegółach.",
+      "accept": "Także w teście da się poprawić omyłkowy wpis bez rozpoczynania testu od nowa i bez dodania próby do planu.",
+      "sources": [
+        [
+          "src/features/coaching/session.ts",
+          3
+        ],
+        [
+          "src/screens.tsx",
+          1266
+        ],
+        [
+          "src/screens.tsx",
+          1631
+        ]
+      ]
+    },
+    {
+      "id": "F4",
+      "p": "P1",
+      "title": "Ostatniego wyniku pary i strzału precyzyjnego nie można poprawić",
+      "evidence": "W parze po szóstym wyniku szkic znika i pojawia się końcowy remis 9:9; Cofnij jest dostępne tylko podczas szkicu. Pełne 20 strzałów precyzyjnych też kończy się automatycznie; Popraw ostatni wynik znika.",
+      "impact": "Ostatni dotyk jest mniej bezpieczny niż wszystkie poprzednie. Zapisany błąd może zmienić zwycięzcę lub rekord.",
+      "fix": "Na istniejącym podsumowaniu pozostawić „Popraw ostatni wynik”, które otworzy ostatnią próbę i przeliczy ten sam zapis. Bez dodatkowego ekranu i bez duplikatu historii.",
+      "accept": "Po 6. wyniku pary i 20. strzale można poprawić ostatni wpis; suma, rekord i zwycięzca zostają przeliczone.",
+      "sources": [
+        [
+          "src/features/adventure/Duel.tsx",
+          200
+        ],
+        [
+          "src/features/adventure/Duel.tsx",
+          256
+        ],
+        [
+          "src/features/adventure/Precision.tsx",
+          61
+        ],
+        [
+          "src/features/adventure/Precision.tsx",
+          280
+        ]
+      ]
+    },
+    {
+      "id": "F5",
+      "p": "P1",
+      "title": "Trzy kliknięcia na każdy strzał nawet bez zegara",
+      "evidence": "Pełna seria 20 strzałów bez limitu: przed każdym wynikiem konieczne Gotowy do strzału i Rzut oddany. 61 aktywacji wraz ze startem. UI zapisuje każdą fazę osobno.",
+      "impact": "Telefon wymaga uwagi tuż przed i tuż po wykonaniu rzutu. Dla 60 prób aż 120 dodatkowych operacji poza punktami.",
+      "fix": "Przy wyłączonym zegarze pokazywać od razu punkty. Ręczne start/stop pozostawić w już istniejącym wariancie z zegarem.",
+      "accept": "Bez zegara: 20 punktacji + 1 start = 21 aktywacji na serię; 63 na trzy serie, zamiast 183.",
+      "sources": [
+        [
+          "src/features/adventure/Precision.tsx",
+          227
+        ],
+        [
+          "src/features/adventure/model.ts",
+          224
+        ]
+      ]
+    },
+    {
+      "id": "F6",
+      "p": "P2",
+      "title": "Zapis i ponowne rozpoczęcie przerywają rytm co sześć rzutów",
+      "evidence": "Dwa pełne scenariusze: 10 × 6 = 80 aktywacji, 3 × 20 = 66 plus zmiana długości. W podsumowaniu zwykłej serii Zapisz wynik zaczynało się na y=868 i kończyło na y=922, częściowo pod dolną nawigacją. Powtórzenie jest na kolejnym widoku historii.",
+      "impact": "Gracz wielokrotnie ogląda podsumowania i przewija pomiędzy seriami. Zapisane rzuty nadal czekają w szkicu, dopóki nie naciśnie finalnego zapisu.",
+      "fix": "Przenieść końcowy zapis ponad analizę. W tym samym podsumowaniu udostępnić jedno „Zapisz i kolejna seria” obok „Zakończ”; uruchamiać te same warunki. Zachować istniejące 6/10/20 i pamięć wyboru.",
+      "accept": "Dla 10 × 6: 60 wyników + pierwszy start + 10 domknięć = 71 aktywacji, bez szukania Powtórz w historii. Dla 3 × 20: 64, plus ewentualna zmiana długości. To cel projektowy, nie wdrożony wynik.",
+      "sources": [
+        [
+          "src/screens.tsx",
+          1631
+        ],
+        [
+          "src/features/coaching/RepeatActions.tsx",
+          27
+        ],
+        [
+          "src/features/coaching/selection.ts",
+          28
+        ]
+      ]
+    },
+    {
+      "id": "F7",
+      "p": "P2",
+      "title": "Misja po cichu zwiększa koszt następnego zwykłego treningu",
+      "evidence": "Po pełnej misji 1 (12 prób z kierunkami) wybór Puenta na Dzisiaj odziedziczył trackDirections=true. Zaczynam uruchomiło serię z nieaktywnymi wynikami, wymagającymi kierunku. Opcja była schowana w Ustawieniu ćwiczenia. lastSelectedTraining nie wyklucza missionId. Dodatkowo etykieta mówi o kierunkach nietrafionych rzutów, lecz ready wymaga ich również dla trafień.",
+      "impact": "Dotychczasowe jedno kliknięcie staje się dwoma bez świadomej decyzji zawodnika; dla 60 rzutów dochodzi 60 dotknięć.",
+      "fix": "Zwykły wybór ma pamiętać świadome ustawienia zwykłego treningu, bez narzuconych parametrów misji. W zwykłej sesji nie blokować dobrego wyniku wymaganiem kierunku błędu; w misji zachować pomiar, jeśli jest celem zadania.",
+      "accept": "Po zaliczeniu misji zwykła Puenta startuje z poprzednim świadomym wyborem kierunków. Tekst opcji odpowiada faktycznemu zachowaniu.",
+      "sources": [
+        [
+          "src/features/coaching/selection.ts",
+          32
+        ],
+        [
+          "src/features/coaching/selection.ts",
+          96
+        ],
+        [
+          "src/features/coaching/TrainingPicker.tsx",
+          169
+        ],
+        [
+          "src/screens.tsx",
+          840
+        ]
+      ]
+    },
+    {
+      "id": "F8",
+      "p": "P2",
+      "title": "Lob rozdziela powiązane oceny dużą ilością treści",
+      "evidence": "Pierwszy rzut: dolny wynik zaczynał się na y=1810, przy ekranie 915 px. Po pierwszym wpisie instrukcja się zwija, ale Tak, w kole nadal ma dokumentowe y≈796, a końcowa pozycja jest poniżej. Każdy rzut prawidłowo wymaga dwóch niezależnych ocen.",
+      "impact": "Wpisanie dwóch sensownych danych wymaga przewijania i ponownego szukania pól. Po odświeżeniu niezapisane jeszcze lądowanie trzeba zaznaczyć ponownie (lokalny useState).",
+      "fix": "Ułożyć dwie oceny blisko siebie: krótki wybór lądowania oraz wyniki końcowe poniżej. Instrukcję trzymać pod tą grupą; udostępniać ją przy przygotowaniu i zmianie dystansu. Nie usuwać pomiaru lądowania.",
+      "accept": "Dwie oceny i Cofnij mieszczą się razem na 412 × 915 po przygotowaniu stanowiska. Zachowane rozróżnienie lądowania i zatrzymania.",
+      "sources": [
+        [
+          "src/screens.tsx",
+          724
+        ],
+        [
+          "src/screens.tsx",
+          1114
+        ],
+        [
+          "src/screens.tsx",
+          1194
+        ]
+      ]
+    },
+    {
+      "id": "F9",
+      "p": "P2",
+      "title": "Powrót do szkicu zależy od rodzaju treningu",
+      "evidence": "Dzisiaj ma duże Wznów dla state.draft i osobne wznowienie modułu fizycznego. Brak analogicznego wejścia dla precisionDraft, duelDraft, rozpoczętego modułu mentalnego i treningu decyzji. Ich zapis istnieje; trzeba wrócić do właściwego modułu. Potwierdzono odświeżenie kroku fizycznego i mentalnego oraz etapu strzału i rozgrywki decyzji.",
+      "impact": "Po połączeniu lub ponownym otwarciu strony gracz może widzieć Zacznij trening mimo istniejącej innej sesji.",
+      "fix": "Wykorzystać już istniejącą sekcję wznowienia na Dzisiaj dla rozpoczętych modułów. Pokazać nazwę i ostatni zapisany krok; nie tworzyć centrum zarządzania sesjami.",
+      "accept": "Z Dzisiaj jednym naciśnięciem wraca się do rozpoczętego strzału, pary, modułu mentalnego lub decyzji.",
+      "sources": [
+        [
+          "src/features/coaching/Today.tsx",
+          43
+        ],
+        [
+          "src/features/coaching/Today.tsx",
+          90
+        ],
+        [
+          "src/features/coaching/Today.tsx",
+          144
+        ]
+      ]
+    },
+    {
+      "id": "F10",
+      "p": "P2",
+      "title": "Zegary nadal liczą czas po odejściu od telefonu",
+      "evidence": "W treningu 30 min pozostały czas wynika z różnicy Date.now i phaseStartedAt. W precyzyjnym strzale faza aim liczy czas od shotStartedAt także po odświeżeniu. Nie znaleziono obsługi visibilitychange/pagehide ani pauzy po powrocie. Wniosek z kodu, bez fizycznego połączenia i blokady ekranu.",
+      "impact": "Rozmowa może zużyć czas etapu lub limit przygotowania, mimo że gracz nie trenuje. Nie powoduje utraty już zapisanych rzutów.",
+      "fix": "Dla treningowego zegara zatrzymać odliczanie po ukryciu aplikacji i po powrocie pokazać Wznów w istniejącym miejscu zegara. Jasno zachować odmienną zasadę, jeśli protokół ma świadomie liczyć czas ciągły.",
+      "accept": "Po 2 minutach połączenia wynik pozostaje ten sam, a treningowy czas nie ucieka niezauważenie. Sprawdzić na fizycznym telefonie przed uznaniem za rozwiązane.",
+      "sources": [
+        [
+          "src/screens.tsx",
+          789
+        ],
+        [
+          "src/features/adventure/model.ts",
+          217
+        ],
+        [
+          "src/main.tsx",
+          128
+        ]
+      ]
+    },
+    {
+      "id": "F11",
+      "p": "P2",
+      "title": "Decyzja i kroki modułu są podatne na pomyłkę bez cofnięcia",
+      "evidence": "W Treningu decyzji po wskazaniu opcji wszystkie opcje są disabled, jeszcze przed zapisem rozgrywki. W module ruchowym i mentalnym Wykonane przechodzi dalej bez możliwości powrotu do poprzedniego kroku. Odświeżenie utrwala także omyłkowo przesunięty krok.",
+      "impact": "Pomyłka palca staje się trwałą deklaracją sportową lub zaliczonym ćwiczeniem.",
+      "fix": "Pozwolić zmienić decyzję do zapisu rozgrywki; pod przyciskiem kolejnego kroku użyć zwykłego Wróć do poprzedniego kroku. Bez dialogu przy każdym kroku.",
+      "accept": "Błędną opcję można poprawić przed finalnym zapisem, a przypadkowe Wykonane cofnąć jednym dotykiem.",
+      "sources": [
+        [
+          "src/features/situations/Situations.tsx",
+          126
+        ],
+        [
+          "src/features/development/Development.tsx",
+          835
+        ]
+      ]
+    },
+    {
+      "id": "F12",
+      "p": "P3",
+      "title": "Dobry kontrast tekstu, słabe granice pól i drobny status",
+      "evidence": "Z CSS: tekst #1d1c18 na #fffdf8 ≈16,77:1; tekst #413321 na złotym #efbb32 ≈6,87:1. Obramowanie #d9d5cb względem powierzchni ≈1,44:1 — bardzo subtelne w słońcu. Status zapisu ma 13 px, Cofnij 14 px i pole o wysokości 48 px. Wyniki mają duży tekst i duże pola dotyku.",
+      "impact": "Tekst nie wymaga wymiany palety, ale gracz może słabiej rozróżniać pola i przeoczyć stan zapisu. Jasność i odblaski urządzenia nie zostały zmierzone.",
+      "fix": "Wzmocnić obrys wyników i aktywnego wyboru, utrzymać ciemny tekst na jasnym tle, zwiększyć status do czytelnego rozmiaru. Wyświetlać ostatnio zapisany wynik obok Cofnij; nie dodawać motywu terenowego w ustawieniach.",
+      "accept": "Zachowane duże pola dotyku i odstępy; w słońcu gracz rozpoznaje wynik, stan wyboru i Cofnij bez przybliżania. Walidacja fizyczna pozostaje konieczna.",
+      "sources": [
+        [
+          "src/styles.css",
+          1102
+        ],
+        [
+          "src/styles.css",
+          1138
+        ],
+        [
+          "src/styles.css",
+          1521
+        ]
+      ]
+    }
+  ],
+  "coverage": [
+    [
+      "Dzisiaj → zwykła seria → zapis → powtórzenie",
+      "UI: dwa pełne przebiegi 60 rzutów; cofnięcie, odświeżenie i wznawianie."
+    ],
+    [
+      "Puenta, strzał, przy linii",
+      "UI: zapis wyników, pełna seria przy linii, częściowy strzał, dwuklik; wspólny silnik Active."
+    ],
+    [
+      "Lob",
+      "UI: lądowanie + pozycja, drugi rzut, odświeżenie i zapis częściowy; pomiary układu."
+    ],
+    [
+      "Misja Przygody",
+      "UI: cała misja 1 (12 prób), wymagany kierunek, zapis; sprawdzenie wpływu na zwykłą sesję."
+    ],
+    [
+      "Testy i presja",
+      "UI: cały test puenty (20), cały strzał pod presją (5). Warianty testu strzału/lobu, mastery i challenge: wspólne warunki korekty sprawdzone z kodu, nie osobne pełne przebiegi."
+    ],
+    [
+      "Mieszany i generator",
+      "UI: wejście do ról i zapis częściowy; pełny generator 20 min/6 rzutów z rozgrzewką i końcowym resetem. Nie symulowano fizycznego upływu 20 minut."
+    ],
+    [
+      "Trening kompletny 30 min",
+      "UI: rozgrzewka → puenta, wpis rzutu, powrót z Dzisiaj i zapis częściowy. Zachowanie zegara w tle: analiza kodu."
+    ],
+    [
+      "Strzał precyzyjny",
+      "UI: pełne 20 bez zegara; korekta wcześniejszego wyniku, odświeżenie fazy aim i automatyczny finał."
+    ],
+    [
+      "Trening w parze",
+      "UI: pełne 3 rundy / 6 wpisów i automatyczny finał; 1 klik/wynik; cofanie dostępne podczas serii."
+    ],
+    [
+      "Taktyka i Trening decyzji",
+      "UI: wybór na planszy, zachowanie po reload; start Treningu decyzji, wybór, zapis rozgrywki i wznowienie drugiej."
+    ],
+    [
+      "Mental i ciało",
+      "UI: lekcja mentalna, moduł mentalny do kroku 2/4 i reload; cały moduł ruchowy 6 kroków, reload i powrót do kroku 2/6."
+    ],
+    [
+      "Warianty dystansów, testy lobu/strzału, mastery i boss",
+      "Analiza wspólnego silnika, konfiguracji i blokad. Nie badano każdej z 31 pozycji ani każdej kombinacji profilu. Licznik meczu, przepisy i quiz są poza zakresem treningowego audytu."
+    ]
+  ],
+  "strengths": [
+    "Zwykły wynik zapisuje się po jednym dotyku, bez osobnego OK i bez wymuszonej samooceny.",
+    "Każdy ukończony wpis trafia do IndexedDB przed przejściem do następnego rzutu. Brak oczekiwania na sieć. Testy potwierdziły offline i powrót w nowej karcie.",
+    "Zwykłe Cofnij działa, a ostatni wpis można poprawić na podsumowaniu przed zapisem.",
+    "Krzyżyk kończenia zwykłego treningu najpierw pokazuje możliwość powrotu; rozpoczęty szkic chroni przed nadpisaniem nową sesją.",
+    "Duże wyniki, czytelna punktacja, jasne tło i ciemny tekst są dobrym punktem wyjścia. Samoocena jest zwinięta i opcjonalna.",
+    "Generator zmienia bloki rzutowe automatycznie. Moduły zachowują ukończone kroki."
+  ],
+  "checks": [
+    [
+      "Offline",
+      "3/3 zaliczone: worker/cache, pełna seria i historia bez sieci, szkic i zapis po otwarciu nowej karty w tym samym kontekście. Pierwsze otwarcie bez wcześniejszego cache nie zostało obiecane."
+    ],
+    [
+      "Zapis i przerwanie",
+      "3/3 zaliczone: opóźnione potwierdzenie transakcji blokuje wielokrotne kliknięcie; odejście podczas zapisu ostatniego rzutu i wyniku zachowuje dane. Nie jest to dowód odporności na zabicie procesu w trakcie zapisu."
+    ],
+    [
+      "Dostępność",
+      "2/2 zaliczone: axe bez serious/critical, nazwy kontrolek, fokus i aktywacja klawiaturą. Nie dowodzi wygodnej obsługi w słońcu."
+    ],
+    [
+      "Budowanie",
+      "npm run build zaliczone; TypeScript i produkcyjny pakiet bez błędu. Brak zmian w aplikacji."
+    ]
+  ],
+  "limits": [
+    "To audyt ekspercki i test przeglądarkowy, nie obserwacja zawodników na fizycznym boisku. Jedna ręka i minimalna uwaga zostały ocenione przez położenie kontrolek, liczbę operacji i analizę ryzyka.",
+    "Nie wykonano prawdziwego połączenia, blokady ekranu ani zabicia procesu Android/iOS. Odświeżenie i nowa karta testują odzyskanie zapisanych danych, nie całą semantykę systemu telefonu.",
+    "Nie zmierzono luminancji, odblasków, czasu spojrzenia, zasięgu konkretnego kciuka ani opóźnień na słabym urządzeniu. Kontrast jest obliczeniem z sRGB, nie pomiarem w słońcu.",
+    "Zapis był płynny w lokalnych scenariuszach; brak miarodajnego p95 czasu zapisu na telefonie oraz próby z wieloletnią historią. Kod przelicza osiągnięcia i zapisuje cały stan po każdej operacji — potencjalny koszt, bez potwierdzonej usterki wydajności.",
+    "Nie znaleziono podstaw do P0. P1 oznacza duży wpływ na uwagę lub wiarygodność wyniku, P2 tarcie i odporność na przerwę, P3 dopracowanie czytelności. Priorytety są oceną audytora, bez danych o częstości na produkcji."
+  ],
+  "order": "1. F1–F4: widoczne wyniki i cofanie, ochrona gestu, poprawianie końcowego wpisu. 2. F5–F8: jeden dotyk w strzale bez zegara, krótsza droga do kolejnej serii, kierunki i zwarty lob. 3. F9–F12: wspólne wznowienie, zegary, korekty kroków i czytelność. Wszystko w istniejących widokach.",
+  "validation": "Po poprawkach powtórzyć na tym samym 412 × 915: 60 rzutów przy niskich i wysokich wynikach, z odłożeniem telefonu co 3 rzuty; dwuklik; błąd w ostatniej próbie; przejście offline; połączenie i wygaszenie na fizycznym telefonie. Cel: zero przewijania podczas zwykłego wpisu i poprawki, jeden dotyk na wynik, czytelne wznowienie, brak utraty potwierdzonych danych. Nie dodawać potwierdzenia po każdym rzucie, kolejnego pulpitu ani nowych ustawień."
+}

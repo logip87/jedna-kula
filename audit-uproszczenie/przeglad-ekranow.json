@@ -1,0 +1,724 @@
+[
+  {
+    "route": "/",
+    "title": [
+      "Dzisiaj"
+    ],
+    "headings": [
+      "Co dziś trenujesz?",
+      "Zanim rzucisz: poznaj rutynę",
+      "Propozycja na podstawie wyników",
+      "Aktualna forma",
+      "Czy robię postęp?",
+      "Ostatni trening",
+      "Jedna kula dnia",
+      "Twój kolejny krok"
+    ],
+    "buttons": [
+      "PuentaKontrola długości i bliskość świnki.",
+      "StrzałTrafienie, usunięcie kuli i carreau.",
+      "LobMiejsce lądowania i końcowa pozycja.",
+      "Przy liniiBezpieczny kierunek i kontrola długości.",
+      "ZACZNIJ TRENING "
+    ]
+  },
+  {
+    "route": "/start",
+    "title": [
+      "Cześć ✦"
+    ],
+    "headings": [
+      "Od graniado trenowania.",
+      "Technika + spokojna głowa",
+      "Każda rola ma znaczenie",
+      "Trzy kroki na start",
+      "Ostatni trening"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/match",
+    "title": [
+      "Mecz"
+    ],
+    "headings": [],
+    "buttons": [
+      "1 na 1",
+      "2 na 2",
+      "3 na 3",
+      "Rozpocznij mecz "
+    ]
+  },
+  {
+    "route": "/coach/match",
+    "title": [
+      "Tryb meczowy"
+    ],
+    "headings": [
+      "Wynik początkowy"
+    ],
+    "buttons": [
+      "Zacznij trening meczowy"
+    ]
+  },
+  {
+    "route": "/coach/boss",
+    "title": [
+      "Sprawdziany rozdziałów"
+    ],
+    "headings": [
+      "Puenta 6 m",
+      "Strzał 7 m",
+      "Lądowanie 6 m",
+      "Puenta i strzał"
+    ],
+    "buttons": [
+      "Zacznij Sprawdzian rozdziału",
+      "Zacznij Sprawdzian rozdziału",
+      "Zacznij Sprawdzian rozdziału",
+      "Zacznij Sprawdzian rozdziału"
+    ]
+  },
+  {
+    "route": "/coach/extras",
+    "title": [
+      "Wyzwania własne"
+    ],
+    "headings": [
+      "Jedna kula dnia",
+      "Drabinka dystansów",
+      "Presja 2/3"
+    ],
+    "buttons": [
+      "Zacznij: Jedna kula dnia",
+      "Zacznij: Drabinka dystansów",
+      "Zacznij: Presja 2/3"
+    ]
+  },
+  {
+    "route": "/coach/development",
+    "title": [
+      "Mój rozwój"
+    ],
+    "headings": [
+      "Poziom 1 · 0 XP",
+      "Skill Tree"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/coach/week",
+    "title": [
+      "Mój tydzień"
+    ],
+    "headings": [
+      "0 / 2 sesji w tym tygodniu",
+      "3 różne dystanse"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/coach/goals",
+    "title": [
+      "Mikrocele"
+    ],
+    "headings": [
+      "Wybierz następny krok"
+    ],
+    "buttons": [
+      "Zapisz cel dla słabszego elementu",
+      "Rutyna w 3 pełnych sesjach"
+    ]
+  },
+  {
+    "route": "/coach/mastery",
+    "title": [
+      "Próby mistrzowskie"
+    ],
+    "headings": [
+      "Puenta podstawowa",
+      "Strzał podstawowy",
+      "Puenta do celu",
+      "Lob podstawowy"
+    ],
+    "buttons": [
+      "Próba Mastery",
+      "Próba Legendary",
+      "Próba Mastery",
+      "Próba Legendary",
+      "Próba Mastery",
+      "Próba Legendary",
+      "Próba Mastery",
+      "Próba Legendary"
+    ]
+  },
+  {
+    "route": "/coach/practice/mental",
+    "title": [
+      "Mental w praktyce"
+    ],
+    "headings": [
+      "Rutyna przed rzutem",
+      "Decyzja przed kołem",
+      "Gdzie kieruję uwagę",
+      "Powrót do koncentracji",
+      "Koncentracja w długim turnieju",
+      "Reset po błędzie",
+      "Reset po sukcesie",
+      "Krótka analiza bez rozpamiętywania",
+      "Jak nie budować serii błędów",
+      "Zarządzanie energią mentalną",
+      "Co robić przed ważnym rzutem",
+      "Wynik i cena błędu",
+      "Gra przy wysokiej stracie",
+      "Mocny przeciwnik",
+      "Presja ostatniej kuli",
+      "Zaufanie wytrenowanemu ruchowi",
+      "Nie poprawiaj wszystkiego w trakcie meczu",
+      "Pewność po słabszej serii",
+      "Dialog wewnętrzny w grze",
+      "Utrzymaj rytm dobrej serii",
+      "Zmiana roli w drużynie",
+      "Kiedy strzelać, a kiedy puentować",
+      "Jak pomagać drużynie",
+      "Komunikacja przed meną",
+      "Przygotowanie przed meczem",
+      "Złość nie rzuca następnej kuli",
+      "Cena ryzyka",
+      "Policz, zanim wybierzesz",
+      "Zmień plan z powodu informacji",
+      "Teren jest informacją",
+      "Zła decyzja czy złe wykonanie?"
+    ],
+    "buttons": [
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł"
+    ]
+  },
+  {
+    "route": "/coach/practice/physical",
+    "title": [
+      "Ciało do gry"
+    ],
+    "headings": [
+      "Mobilność",
+      "Mobilność do rzutu",
+      "Stabilne koło",
+      "Nogi bez pośpiechu",
+      "Bark i ramię",
+      "Ruch, stop, rzut",
+      "Twoje moduły ruchowe"
+    ],
+    "buttons": [
+      "Zacznij: mobilność",
+      "Około 5 min",
+      "Około 10 min",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł",
+      "Zacznij moduł"
+    ]
+  },
+  {
+    "route": "/coach/practice/session",
+    "title": [
+      "Wybierz moduł"
+    ],
+    "headings": [],
+    "buttons": []
+  },
+  {
+    "route": "/coach/competition",
+    "title": [
+      "Mam zawody"
+    ],
+    "headings": [],
+    "buttons": [
+      "1 dzień",
+      "3 dni",
+      "7 dni",
+      "14 dni",
+      "Zapisz termin zawodów"
+    ]
+  },
+  {
+    "route": "/coach/generator",
+    "title": [
+      "Generator treningu"
+    ],
+    "headings": [
+      "Plan na 20 minut"
+    ],
+    "buttons": [
+      "10 minut",
+      "20 minut",
+      "30 minut",
+      "45 minut",
+      "60 minut",
+      "ZACZNIJ TRENING "
+    ]
+  },
+  {
+    "route": "/coach/weaknesses",
+    "title": [
+      "Do poprawy"
+    ],
+    "headings": [
+      "Najpierw zbierzmy dane"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/coach/challenge",
+    "title": [
+      "Pokonaj siebie"
+    ],
+    "headings": [
+      "Pierwszy wynik przed Tobą"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/training",
+    "title": [
+      "Wybierz trening"
+    ],
+    "headings": [
+      "Polecane na start",
+      "Wszystkie ćwiczenia",
+      "Puenta podstawowa",
+      "Puenta z pozycji kucającej",
+      "Puenta na różne odległości",
+      "Gra przy linii",
+      "Puenta do celu",
+      "Lob podstawowy",
+      "Lob nad przeszkodą",
+      "Strzał podstawowy",
+      "Strzał seryjny",
+      "Strzał po zmianie odległości",
+      "Strzał pod presją",
+      "Co robisz?",
+      "Strzelec + puenter",
+      "Trening kompletny 30 min",
+      "Drabina puenty 6–10 m",
+      "Drabina w górę i w dół",
+      "Korytarz",
+      "Puenta za przeszkodę",
+      "Puenta przed przeszkodę",
+      "Jedna kula",
+      "Trzy kule",
+      "Drabina strzału 6–10 m",
+      "Strzał 3 × 3",
+      "Match point",
+      "Carreau challenge",
+      "Kula częściowo zasłonięta",
+      "Lob: seria pięciu",
+      "Lob: zmiana dystansu",
+      "Test strzału",
+      "Test puenty",
+      "Test lobu"
+    ],
+    "buttons": [
+      " Na dobry początek",
+      "Wszystkie",
+      "Puenta",
+      "Różne odległości",
+      "Gra przy linii",
+      "Precyzja",
+      "Lob",
+      "Strzał",
+      "Gra sytuacyjna",
+      "Trening mieszany",
+      "Testy"
+    ]
+  },
+  {
+    "route": "/training/point-basic",
+    "title": [
+      "Puenta podstawowa"
+    ],
+    "headings": [
+      "Ustawienia treningu"
+    ],
+    "buttons": [
+      "Zaczynam "
+    ]
+  },
+  {
+    "route": "/session",
+    "title": [
+      "Wybierz swój trening"
+    ],
+    "headings": [],
+    "buttons": []
+  },
+  {
+    "route": "/summary",
+    "title": [
+      "Nie znaleziono tej strony"
+    ],
+    "headings": [],
+    "buttons": []
+  },
+  {
+    "route": "/lessons",
+    "title": [
+      "Trening mentalny"
+    ],
+    "headings": [
+      "Plan → Oddech → Wykonanie → Reset",
+      "Rutyna przed rzutem",
+      "Aktualny moduł: Koncentracja",
+      "Koncentracja",
+      "Reset",
+      "Presja",
+      "Pewność gry",
+      "Zawodnik kompletny"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/lessons/routine",
+    "title": [
+      "Rutyna przed rzutem"
+    ],
+    "headings": [
+      "Jedna zasada",
+      "Na boisku",
+      "Lekcja → boisko"
+    ],
+    "buttons": [
+      "Wybierz zadanie na boisko",
+      "Zaliczone · zapamiętuję "
+    ]
+  },
+  {
+    "route": "/progress",
+    "title": [
+      "Twój postęp"
+    ],
+    "headings": [
+      "Aktualna forma",
+      "Zacznij od pierwszego treningu",
+      "Spokojna głowa"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/history",
+    "title": [
+      "Historia treningów"
+    ],
+    "headings": [
+      "Tu zaczyna się Twoja historia"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/history/point-basic",
+    "title": [
+      "Nie znaleziono tej strony"
+    ],
+    "headings": [],
+    "buttons": []
+  },
+  {
+    "route": "/profile",
+    "title": [
+      "Twój profil"
+    ],
+    "headings": [],
+    "buttons": [
+      "Zapisz profil "
+    ]
+  },
+  {
+    "route": "/more",
+    "title": [
+      "Po swojemu"
+    ],
+    "headings": [
+      "Mecz",
+      "Twój profil",
+      "Mój rozwój",
+      "Mam zawody",
+      "Pierwsze kroki",
+      "Do poprawy",
+      "Pokonaj siebie",
+      "Historia treningów",
+      "Lekcje",
+      "Zasady",
+      "Postęp",
+      "Przygoda z pétanque",
+      "Zgłoś pomysł / problem",
+      "Ustawienia",
+      "Od grania do trenowania.",
+      "Kto tworzy Jedną Kulę?",
+      "Dobierz rolę do zadania drużyny."
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/feedback",
+    "title": [
+      "Zgłoś pomysł / problem"
+    ],
+    "headings": [],
+    "buttons": [
+      "Wyślij"
+    ]
+  },
+  {
+    "route": "/settings",
+    "title": [
+      "Ustawienia"
+    ],
+    "headings": [
+      "Trening bez internetu",
+      "Kopia Twoich danych",
+      "Anonimowy pomiar użycia w becie",
+      "Import kopii JSON",
+      "Historia treningów"
+    ],
+    "buttons": [
+      "Chroń dane na urządzeniu",
+      "Pobierz kopię ",
+      "Pokaż lokalne liczniki",
+      "",
+      "Pobierz stan sprzed importu",
+      "Usuń historię treningów"
+    ]
+  },
+  {
+    "route": "/adventure",
+    "title": [
+      "Plan treningowy"
+    ],
+    "headings": [
+      "Pierwszy ślad",
+      "Misje i rekomendacje",
+      "Inne sposoby treningu"
+    ],
+    "buttons": [
+      "Krótka seria",
+      "Standardowa seria",
+      "10 treningów",
+      "15 treningów",
+      "20 treningów",
+      "Zapisz wybór ścieżki"
+    ]
+  },
+  {
+    "route": "/adventure/missions",
+    "title": [
+      "Moja ścieżka"
+    ],
+    "headings": [
+      "Pierwszy ślad",
+      "Następne",
+      "Pierwszy ślad",
+      "Poczuj długość",
+      "Wybierz kierunek",
+      "Pierwsze trafienie",
+      "Miękkie lądowanie",
+      "Zmieniam odległość",
+      "Odzyskaj punkt",
+      "Mniejszy cel",
+      "Spokojnie przy linii",
+      "Sprawdzam swój postęp",
+      "Strzał o metr dalej",
+      "Lob za znacznikiem",
+      "Poznaj 8 metrów",
+      "Zagraj z planem",
+      "Zmieniam rolę"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/adventure/mission/1",
+    "title": [
+      "Pierwszy ślad"
+    ],
+    "headings": [
+      "Twoje zadanie",
+      "Przed pierwszym rzutem"
+    ],
+    "buttons": [
+      "Rozpocznij serię 12 prób "
+    ]
+  },
+  {
+    "route": "/adventure/next",
+    "title": [
+      "Pierwszy trening bazowy"
+    ],
+    "headings": [
+      "Puenta na 6 m"
+    ],
+    "buttons": [
+      "10 min",
+      "20 min",
+      "30 min",
+      "Rozpocznij trening"
+    ]
+  },
+  {
+    "route": "/adventure/map",
+    "title": [
+      "Mapa moich rzutów"
+    ],
+    "headings": [
+      "Zobacz, gdzie uciekają kule"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/adventure/tactics",
+    "title": [
+      "Co zagrasz?"
+    ],
+    "headings": [
+      "Rywal trzyma punkt"
+    ],
+    "buttons": [
+      "Puentuję bliżej",
+      "Strzelam kulę rywala",
+      "Próbuję przesunąć świnkę"
+    ]
+  },
+  {
+    "route": "/adventure/precision",
+    "title": [
+      "20 strzałów"
+    ],
+    "headings": [
+      "Ustaw tor",
+      "Zasady zaliczenia"
+    ],
+    "buttons": [
+      "Rozpocznij serię 20 strzałów"
+    ]
+  },
+  {
+    "route": "/adventure/duel",
+    "title": [
+      "We dwoje"
+    ],
+    "headings": [
+      "Ustaw wyzwanie",
+      "Zasady zaliczenia"
+    ],
+    "buttons": [
+      "Pojedynek",
+      "Wspólny cel",
+      "Rozpocznij wyzwanie"
+    ]
+  },
+  {
+    "route": "/rules",
+    "title": [
+      "Zasady gry"
+    ],
+    "headings": [
+      "Co się dzieje, gdy…?",
+      "Podstawy gry",
+      "Kółko",
+      "Świnka",
+      "Rzucanie kul",
+      "Punktacja",
+      "Aut i linie",
+      "Mierzenie",
+      "Przeszkody i teren",
+      "Czas gry",
+      "Kary i kartki",
+      "Kule i sprzęt",
+      "Juniorzy",
+      "Turnieje",
+      "Strzał precyzyjny",
+      "Sytuacje sporne",
+      "Quiz z zasad"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/rules/quick",
+    "title": [
+      "Co się dzieje, gdy…?"
+    ],
+    "headings": [],
+    "buttons": []
+  },
+  {
+    "route": "/rules/quiz",
+    "title": [
+      "Quiz z zasad"
+    ],
+    "headings": [
+      "Jedna decyzja na raz."
+    ],
+    "buttons": [
+      "Szybka runda · 5 pytań",
+      "Pełny quiz · 36 pytań"
+    ]
+  },
+  {
+    "route": "/rules/category/shooting",
+    "title": [
+      "Strzał precyzyjny"
+    ],
+    "headings": [
+      "20 strzałów, maksymalnie 100 pkt",
+      "Kiedy strzał jest ważny?",
+      "Punktacja 0 / 1 / 3 / 5",
+      "Kartki w MPSP mają szczególny skutek"
+    ],
+    "buttons": []
+  },
+  {
+    "route": "/rules/rule/jack-out",
+    "title": [
+      "Świnka wypadła na aut. Co teraz?"
+    ],
+    "headings": [
+      "Obie strony lub żadna z kulami: 0 pkt. Jedna strona: tyle punktów, ile ma kul.",
+      "Świnka wypadła na aut. Co teraz?",
+      "Sprawdź też",
+      "Kiedy świnka jest martwa?"
+    ],
+    "buttons": [
+      "Obu drużynom",
+      "Tylko jednej",
+      "Żadnej"
+    ]
+  }
+]

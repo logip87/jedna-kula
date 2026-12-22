@@ -1,0 +1,8 @@
+# Binarne dowody zachowane w prywatnym archiwum migracji.
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.webm
+*.mp4
+.DS_Store

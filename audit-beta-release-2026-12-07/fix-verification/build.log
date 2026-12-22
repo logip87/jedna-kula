@@ -1,0 +1,71 @@
+npm notice run jedna-kula@1.0.0 build
+npm notice run tsc -b && vite build && node scripts/check-bundle.mjs
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 1650 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/manifest.webmanifest                          0.51 kB
+dist/index.html                                    1.13 kB │ gzip:   0.55 kB
+dist/.vite/manifest.json                           8.93 kB │ gzip:   1.29 kB
+dist/assets/index-CzuAdFzu.css                    73.34 kB │ gzip:  15.15 kB
+dist/assets/check-DMsK07yX.js                      0.11 kB │ gzip:   0.13 kB
+dist/assets/chevron-left-Dxm7jwUk.js               0.12 kB │ gzip:   0.14 kB
+dist/assets/arrow-up-right-DgUUHVfa.js             0.16 kB │ gzip:   0.15 kB
+dist/assets/wind-DFvZsxu8.js                       0.24 kB │ gzip:   0.19 kB
+dist/assets/book-open-MefFA5UC.js                  0.27 kB │ gzip:   0.19 kB
+dist/assets/answer-key-ulGF6wso.js                 0.29 kB │ gzip:   0.18 kB
+dist/assets/users-BehvWVOr.js                      0.29 kB │ gzip:   0.22 kB
+dist/assets/usePauseWhenHidden-C5VWkl79.js         0.44 kB │ gzip:   0.29 kB
+dist/assets/sparkles-15i0d87J.js                   0.66 kB │ gzip:   0.39 kB
+dist/assets/x-CjWFHhjW.js                          0.72 kB │ gzip:   0.38 kB
+dist/assets/Filters-csrDgV5T.js                    0.80 kB │ gzip:   0.36 kB
+dist/assets/AccuracyGoalDetails-Bz5J6pJK.js        1.26 kB │ gzip:   0.75 kB
+dist/assets/useThrowInput-eYP3TcCZ.js              1.49 kB │ gzip:   0.90 kB
+dist/assets/ui-aGLlcTlE.js                         1.84 kB │ gzip:   0.84 kB
+dist/assets/ResultInsights-BdPMRWwR.js             2.46 kB │ gzip:   1.21 kB
+dist/assets/Board-66vlILUT.js                      2.86 kB │ gzip:   1.36 kB
+dist/assets/Lessons-DPEuO0V6.js                    3.78 kB │ gzip:   1.48 kB
+dist/assets/workbox-window.prod.es5-Bd17z0YL.js    5.65 kB │ gzip:   2.20 kB
+dist/assets/Duel-Dt2XbBGf.js                       6.21 kB │ gzip:   2.37 kB
+dist/assets/Match-QeNt4eZZ.js                      6.24 kB │ gzip:   2.47 kB
+dist/assets/Feedback-DHMzFaFr.js                   6.49 kB │ gzip:   2.83 kB
+dist/assets/Coaching-sUHeA7ml.js                   8.21 kB │ gzip:   3.07 kB
+dist/assets/Precision-mhX3w6s5.js                  8.46 kB │ gzip:   3.17 kB
+dist/assets/Situations-BWQyfRSW.js                 9.16 kB │ gzip:   3.56 kB
+dist/assets/jsx-runtime-K5-WIeO-.js                9.61 kB │ gzip:   3.74 kB
+dist/assets/Adventure-T8tRJWAt.js                 20.85 kB │ gzip:   7.02 kB
+dist/assets/Development-D_3Wvpe1.js               22.54 kB │ gzip:   7.09 kB
+dist/assets/model-BPEpnNx2.js                     28.52 kB │ gzip:  10.07 kB
+dist/assets/app-context-oHbH8Szh.js               34.65 kB │ gzip:  12.62 kB
+dist/assets/screens-CGpAI9VN.js                   67.22 kB │ gzip:  20.25 kB
+dist/assets/Rules-BNDQUH0j.js                     80.42 kB │ gzip:  23.64 kB
+dist/assets/index-Cpbe4zAg.js                    395.80 kB │ gzip: 127.29 kB
+
+✓ built in 221ms
+
+PWA v1.3.0
+mode      generateSW
+precache  62 entries (5340.26 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+{
+  "entry": {
+    "key": "index.html",
+    "file": "assets/index-Cpbe4zAg.js",
+    "bytes": 395807,
+    "gzipBytes": 126139
+  },
+  "startupBytes": 468906,
+  "startupGzipBytes": 152620,
+  "totalJsBytes": 727973,
+  "startupFiles": [
+    "assets/answer-key-ulGF6wso.js",
+    "assets/app-context-oHbH8Szh.js",
+    "assets/jsx-runtime-K5-WIeO-.js",
+    "assets/model-BPEpnNx2.js",
+    "assets/index-Cpbe4zAg.js"
+  ],
+  "jsFiles": 32
+}

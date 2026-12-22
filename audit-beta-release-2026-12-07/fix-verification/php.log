@@ -1,0 +1,32 @@
+npm notice run jedna-kula@1.0.0 qa:php
+npm notice run node scripts/check-php.mjs --wasm
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' -l public/api/analytics.php
+No syntax errors detected in public/api/analytics.php
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' -l public/api/feedback.php
+No syntax errors detected in public/api/feedback.php
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' -l scripts/cleanup-analytics.php
+No syntax errors detected in scripts/cleanup-analytics.php
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' tests/server/analytics.php accepted
+{"case":"accepted","passed":true,"errors":[]}
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' tests/server/analytics.php duplicate
+{"case":"duplicate","passed":true,"errors":[]}
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' tests/server/analytics.php private-path
+{"case":"private-path","passed":true,"errors":[]}
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' tests/server/analytics.php private-context
+{"case":"private-context","passed":true,"errors":[]}
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' tests/server/analytics.php expired-event
+{"case":"expired-event","passed":true,"errors":[]}
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' tests/server/analytics.php full
+{"case":"full","passed":true,"errors":[]}
+npm notice run jedna-kula@1.0.0 npx
+npm notice run 'php-wasm-cli' tests/server/analytics.php cleanup
+{"case":"cleanup","passed":true,"errors":[]}

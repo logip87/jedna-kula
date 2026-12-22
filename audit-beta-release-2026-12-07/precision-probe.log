@@ -1,0 +1,18 @@
+npm notice run jedna-kula@1.0.0 test:e2e
+npm notice run playwright test tests/e2e/critical/beta-precision-probe.spec.ts --workers=1
+[WebServer] npm notice run jedna-kula@1.0.0 build
+[WebServer] npm notice run tsc -b && vite build && node scripts/check-bundle.mjs
+[WebServer] (node:7935) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm notice run jedna-kula@1.0.0 preview
+[WebServer] npm notice run vite preview --host 0.0.0.0 --port 4173
+[WebServer] (node:7981) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:7982) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [mobile-chromium] › tests/e2e/critical/beta-precision-probe.spec.ts:3:1 › beta audit: current shot buttons remain usable for sixty precision throws (31.4s)
+
+  1 passed (35.7s)

@@ -1,0 +1,1157 @@
+{
+  "player": {
+    "id": "beginner",
+    "name": "beginner",
+    "preferredRole": "puenter",
+    "preferredHand": "prawa",
+    "createdAt": "2026-05-01",
+    "level": "beginner",
+    "audience": "athlete",
+    "trainingGoal": "next"
+  },
+  "lessons": [],
+  "sessions": [
+    {
+      "id": "beginner-0",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-12T11:00:00.000Z",
+      "completedAt": "2026-11-12T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-0-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-0-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-0-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-0-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-0-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-0-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    },
+    {
+      "id": "beginner-1",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-14T11:00:00.000Z",
+      "completedAt": "2026-11-14T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-1-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-1-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-1-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-1-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-1-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-1-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    },
+    {
+      "id": "beginner-2",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-16T11:00:00.000Z",
+      "completedAt": "2026-11-16T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-2-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-2-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-2-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-2-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-2-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-2-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    },
+    {
+      "id": "beginner-3",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-18T11:00:00.000Z",
+      "completedAt": "2026-11-18T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-3-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-3-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-3-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-3-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-3-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-3-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    },
+    {
+      "id": "beginner-4",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-20T11:00:00.000Z",
+      "completedAt": "2026-11-20T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-4-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-4-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-4-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-4-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-4-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-4-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    },
+    {
+      "id": "beginner-5",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-22T11:00:00.000Z",
+      "completedAt": "2026-11-22T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-5-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-5-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-5-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-5-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-5-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-5-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    },
+    {
+      "id": "beginner-6",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-24T11:00:00.000Z",
+      "completedAt": "2026-11-24T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-6-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-6-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-6-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-6-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-6-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-6-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    },
+    {
+      "id": "beginner-7",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-26T11:00:00.000Z",
+      "completedAt": "2026-11-26T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-7-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-7-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-7-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-7-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-7-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-7-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    },
+    {
+      "id": "beginner-8",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-28T11:00:00.000Z",
+      "completedAt": "2026-11-28T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-8-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-8-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-8-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-8-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-8-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-8-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    },
+    {
+      "id": "beginner-9",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-30T11:00:00.000Z",
+      "completedAt": "2026-11-30T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        },
+        {
+          "mode": "point",
+          "distance": 6
+        }
+      ],
+      "results": [
+        {
+          "id": "beginner-9-0",
+          "mode": "point",
+          "distance": 6,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-9-1",
+          "mode": "point",
+          "distance": 6,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-9-2",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-9-3",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-9-4",
+          "mode": "point",
+          "distance": 6,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "beginner-9-5",
+          "mode": "point",
+          "distance": 6,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 7
+    }
+  ],
+  "draft": null,
+  "awards": [
+    {
+      "id": "Pierwszy trening",
+      "name": "Pierwszy trening",
+      "description": "Pierwszy trening",
+      "unlockedAt": "2026-11-12T11:20:00.000Z"
+    },
+    {
+      "id": "Puenta 30 cm",
+      "name": "Puenta 30 cm",
+      "description": "Puenta 30 cm",
+      "unlockedAt": "2026-11-12T11:20:00.000Z"
+    },
+    {
+      "id": "perfect:2",
+      "name": "Perfect Week × 2",
+      "description": "2 ukończonych tygodni w serii.",
+      "unlockedAt": "2026-11-18T11:20:00.000Z"
+    },
+    {
+      "id": "5 treningów",
+      "name": "5 treningów",
+      "description": "5 treningów",
+      "unlockedAt": "2026-11-20T11:20:00.000Z"
+    },
+    {
+      "id": "10 trafień",
+      "name": "10 trafień",
+      "description": "10 trafień",
+      "unlockedAt": "2026-11-20T11:20:00.000Z"
+    },
+    {
+      "id": "10 treningów",
+      "name": "10 treningów",
+      "description": "10 treningów",
+      "unlockedAt": "2026-11-30T11:20:00.000Z"
+    }
+  ],
+  "coaching": {
+    "weeklyGoals": [],
+    "xpEvents": [
+      {
+        "id": "session:beginner-0",
+        "kind": "session",
+        "points": 35,
+        "earnedAt": "2026-11-12T11:20:00.000Z"
+      },
+      {
+        "id": "session:beginner-1",
+        "kind": "session",
+        "points": 35,
+        "earnedAt": "2026-11-14T11:20:00.000Z"
+      },
+      {
+        "id": "week:2026-11-09",
+        "kind": "week",
+        "points": 30,
+        "earnedAt": "2026-11-14T11:20:00.000Z"
+      },
+      {
+        "id": "session:beginner-2",
+        "kind": "session",
+        "points": 35,
+        "earnedAt": "2026-11-16T11:20:00.000Z"
+      },
+      {
+        "id": "session:beginner-3",
+        "kind": "session",
+        "points": 35,
+        "earnedAt": "2026-11-18T11:20:00.000Z"
+      },
+      {
+        "id": "week:2026-11-16",
+        "kind": "week",
+        "points": 30,
+        "earnedAt": "2026-11-18T11:20:00.000Z"
+      },
+      {
+        "id": "session:beginner-4",
+        "kind": "session",
+        "points": 45,
+        "earnedAt": "2026-11-20T11:20:00.000Z"
+      },
+      {
+        "id": "session:beginner-5",
+        "kind": "session",
+        "points": 45,
+        "earnedAt": "2026-11-22T11:20:00.000Z"
+      },
+      {
+        "id": "session:beginner-6",
+        "kind": "session",
+        "points": 45,
+        "earnedAt": "2026-11-24T11:20:00.000Z"
+      },
+      {
+        "id": "session:beginner-7",
+        "kind": "session",
+        "points": 45,
+        "earnedAt": "2026-11-26T11:20:00.000Z"
+      },
+      {
+        "id": "week:2026-11-23",
+        "kind": "week",
+        "points": 30,
+        "earnedAt": "2026-11-26T11:20:00.000Z"
+      },
+      {
+        "id": "session:beginner-8",
+        "kind": "session",
+        "points": 45,
+        "earnedAt": "2026-11-28T11:20:00.000Z"
+      },
+      {
+        "id": "session:beginner-9",
+        "kind": "session",
+        "points": 45,
+        "earnedAt": "2026-11-30T11:20:00.000Z"
+      }
+    ]
+  }
+}

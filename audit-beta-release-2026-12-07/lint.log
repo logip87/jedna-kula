@@ -1,0 +1,2 @@
+npm notice run jedna-kula@1.0.0 lint
+npm notice run eslint src tests scripts/qa-generate.ts *.ts

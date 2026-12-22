@@ -1,0 +1,15 @@
+{
+  "player": {
+    "id": "beginner",
+    "name": "beginner",
+    "preferredRole": "puenter",
+    "preferredHand": "prawa",
+    "createdAt": "2026-05-01",
+    "level": "beginner",
+    "audience": "athlete",
+    "trainingGoal": "next"
+  },
+  "lessons": [],
+  "sessions": [],
+  "draft": null
+}

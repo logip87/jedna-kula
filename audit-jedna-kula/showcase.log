@@ -1,0 +1,33 @@
+npm notice run jedna-kula@1.0.0 qa:browsers
+npm notice run playwright test --config playwright.showcase.config.ts --grep-invert adventure mission
+[WebServer] npm notice run jedna-kula@1.0.0 build
+[WebServer] npm notice run tsc -b && vite build && node scripts/check-bundle.mjs
+[WebServer] (node:11989) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm notice run jedna-kula@1.0.0 preview
+[WebServer] npm notice run vite preview --host 0.0.0.0 --port 4173
+[WebServer] (node:12020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:12031) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [mobile-chromium] › tests/accessibility/critical.spec.ts:15:3 › Critical accessibility › dashboard exposes names and skip link moves keyboard focus to main content @showcase @a11y (561ms)
+  ✓   2 [mobile-chromium] › tests/accessibility/critical.spec.ts:33:3 › Critical accessibility › throw results and mental lesson completion have accessible controls and keyboard activation @showcase @a11y (3.2s)
+  ✓   3 [mobile-chromium] › tests/agentic/generated/mental.spec.ts:3:1 › reviewed AI-assisted plan executes the persistence contract @showcase @agentic (2.2s)
+  ✓   4 [mobile-chromium] › tests/e2e/critical/core.spec.ts:3:1 › @showcase @smoke player can open the mobile app, start a training, undo, resume and save it (5.5s)
+  ✓   5 [mobile-chromium] › tests/e2e/critical/modules.spec.ts:3:1 › @showcase mental lesson is completed and persists (1.9s)
+  ✓   6 [mobile-chromium] › tests/e2e/critical/modules.spec.ts:11:1 › @showcase body practice resumes and saves progress (2.7s)
+  ✓   7 [mobile-chromium] › tests/e2e/critical/modules.spec.ts:38:1 › @showcase tactical decision can be made and is retained (1.9s)
+  ✓   8 [mobile-chromium] › tests/pwa/offline.spec.ts:7:5 › PWA production contracts › installed worker caches shell and manifest supports installable offline navigation @showcase @pwa (1.5s)
+  ✓   9 [mobile-chromium] › tests/pwa/offline.spec.ts:48:5 › PWA production contracts › full session records real throws and saves history with all networking disabled @showcase @pwa (4.3s)
+  ✓  10 [mobile-chromium] › tests/pwa/offline.spec.ts:61:5 › PWA production contracts › offline draft and result survive a new page in the same persistent browser context @showcase @pwa (5.0s)
+  ✓  11 [mobile-chromium] › tests/resilience/commit.spec.ts:50:1 › delayed commit acknowledgement holds the UI and rejects repeated clicks @showcase @resilience (2.7s)
+  ✓  12 [mobile-chromium] › tests/resilience/commit.spec.ts:79:3 › leaving during the delayed last throw commit preserves the chosen screen and persisted data @showcase @resilience (2.4s)
+  ✓  13 [mobile-chromium] › tests/resilience/commit.spec.ts:79:3 › leaving during the delayed final result commit preserves the chosen screen and persisted data @showcase @resilience (3.2s)
+  ✓  14 [mobile-chromium] › tests/security/input.spec.ts:8:5 › Local application security boundaries › XSS-like profile name is escaped and never becomes an executable element @showcase @security (1.1s)
+  ✓  15 [mobile-chromium] › tests/security/input.spec.ts:25:5 › Local application security boundaries › corrupted persisted data produces a controlled error without deleting evidence @showcase @security (186ms)
+  ✓  16 [mobile-chromium] › tests/security/input.spec.ts:46:5 › Local application security boundaries › forged import score is rejected before replacing profile or history @showcase @security (1.9s)
+
+  16 passed (45.0s)

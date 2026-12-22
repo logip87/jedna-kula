@@ -1,0 +1,20 @@
+{
+  "runs": 3,
+  "conditions": "Chromium; fresh context; 4x CPU; 100ms latency; 200kB/s; gzip; SW blocked",
+  "medianReadyMs": 1268,
+  "medianJsBytes": 152672,
+  "samples": [
+    {
+      "readyMs": 1268,
+      "jsBytes": 152672
+    },
+    {
+      "readyMs": 1274,
+      "jsBytes": 152672
+    },
+    {
+      "readyMs": 1267,
+      "jsBytes": 152672
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "unitPassed": 540,
+  "unitSkipped": 52,
+  "regressionPassed": 83,
+  "showcasePassed": 91,
+  "finalSmokePassed": 13,
+  "phpCasesPassed": 7,
+  "startupBytes": 469073,
+  "applicationPublished": false,
+  "remainingOperations": [
+    "hosting cron",
+    "mail delivery verification",
+    "physical PWA check",
+    "close legacy tabs on upgrade"
+  ]
+}

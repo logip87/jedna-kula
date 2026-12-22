@@ -1,0 +1,9 @@
+{
+  "areas": 12,
+  "findings": 9,
+  "linksChecked": 11,
+  "verdict": "NO-GO",
+  "canvasTypeScript": "no errors",
+  "applicationCodeChanged": false,
+  "testConfigurationsChanged": false
+}

@@ -1,0 +1,697 @@
+{
+  "meta": {
+    "title": "Jedna Kula — plan wdrożenia uproszczeń",
+    "date": "2 grudnia 2026",
+    "lead": "Najpierw usunąć tarcie w istniejącym przepływie. Większe łączenie ekranów rozbić na samodzielne zmiany. Wszystkie 33 pozycje VALIDATE pozostawić do bety.",
+    "boundary": "To plan, nie rozpoczęcie wdrożenia. Utworzono wyłącznie artefakt planistyczny; kod, testy i konfiguracja aplikacji pozostają bez zmian.",
+    "cost": "S: lokalna zmiana napisów, warunku lub ekspozycji. M: kilka widoków albo kontrakt danych i test zachowania. S–M: najpierw mała zmiana prezentacji; gdy wymaga zmiany modelu, wydzielić osobny PR. Są to względne koszty, nie zobowiązanie czasowe; etapów i podetapów nie sumować jako gotowej wyceny.",
+    "rhythm": "Jedna spójna zmiana na PR, z samodzielnym kryterium odbioru. Etapy 13 i 15 mają jawne podetapy i kilka PR; nie realizować ich jednym dużym refaktorem. Nie zbierać kilku niezależnych zmian do wspólnej publikacji tylko dlatego, że są małe.",
+    "freeze": "Zamrożenie VALIDATE obejmuje funkcje, parametry, algorytmy, reguły nagród, dostępność oraz ekspozycję. Wyjątkiem jest wyłącznie spójna etykieta w etapie 01, wskazana jako osobna rekomendacja IMPROVE E76; nie zmienia funkcji ani sposobu dostępu. Rozdzielenie etapów 02 i 07 dotyczy E36/E86, a nie niepewnej wartości całej samooceny E41.",
+    "target": "Przed betą pozostaje pięć obecnych zakładek. Dzisiaj jest krótsze, sesja ma jeden fokus, Postęp prowadzi do historii i mapy, a ustawienia danych są zebrane w jednym miejscu. Cztery zakładki i likwidacja osobnych centrów to wariant docelowy zależny od wyników bety.",
+    "first": "Zacząć od 01 → 02 → 03 → 04. Potem 05–06 jako krótkie porządki oraz 07 jako osobna poprawka jakości danych. Etapy 08–12 można przygotowywać według zależności. 13–15 dopiero po stabilizacji wcześniejszych zmian.",
+    "guardrails": [
+      "Nie usuwać i nie przeliczać historii, profili, odznak, XP ani zaliczeń misji.",
+      "Nie zmieniać definicji trafienia, warunków porównania, progu próbki ani planu benchmarków przy zmianie prezentacji.",
+      "Powtórzenie, wznowienie, cofnięcie zwykłego rzutu i zapis częściowej serii mają działać w każdym wydaniu.",
+      "Stare adresy zachować lub przekierować dopiero do równoważnej funkcji, po zapewnieniu jej nowego miejsca.",
+      "Współdzielony komponent nie oznacza wspólnego algorytmu ani ujednolicenia domyślnych parametrów bez odrębnej decyzji.",
+      "Nie dodawać nowych paneli, rankingów, odznak, obowiązkowych ankiet ani nowego onboardingu."
+    ],
+    "gate": [
+      "Każdy PR sprawdzić względem przypisanych pozycji audytu i listy VALIDATE. Nie przemycać zmiany zakresu.",
+      "Dla zmian tekstu i układu: przegląd odpowiednich ekranów, odnośników, klawiatury i telefonu. Bez testów odwzorowujących implementację.",
+      "Dla zmiany zachowania: istniejący właściwy test jednostkowy/integracyjny i jeden scenariusz przepływu. Uzupełniać tylko rzeczywistą lukę.",
+      "TypeScript, lint i build według wymagań repozytorium. Przed publikacją dotkniętej ścieżki: start → zapis rzutu → wyjście → wznowienie → koniec → historia.",
+      "Zmiana modelu lub odczytu danych dodatkowo wymaga starego zapisu, eksportu/importu i kontroli zgodności.",
+      "Gdy znika dostęp, zmieniają się warunki sesji albo wartości wyników, zatrzymać dany etap i wycofać zmianę. Nie kompensować regresji kolejnymi elementami UI."
+    ],
+    "beta": "Rozpocząć z odrębnymi scenariuszami dla regularnego gracza, juniora, osoby wracającej i użytkowników specjalistycznych trybów. Oceniać decyzję i wykonanie na boisku, nie tylko otwarcie. Po 5., 15. i około 30. użyciu rdzenia sprawdzić dalszą wartość; rzadkie tryby badać przy adekwatnej okazji. Nie uruchamiać teraz eksperymentów zmieniających ekspozycję VALIDATE. W przyszłym eksperymencie zapisać wariant i datę, aby nie porównywać różnych interfejsów jako tej samej bazy.",
+    "reference": "Źródło decyzji: audit-uproszczenie/dane-audytu.json. Identyfikatory E01–E110 odpowiadają pozycjom ukończonego audytu. Plan nie zmienia ich klasyfikacji."
+  },
+  "steps": [
+    {
+      "id": "01",
+      "wave": "A · szybkie uproszczenia",
+      "title": "Nazwy trzech różnych sposobów gry",
+      "impact": "Wysoki",
+      "cost": "S",
+      "refs": [
+        "E76"
+      ],
+      "scope": [
+        "W menu, nagłówkach i linkach używać spójnie: Licznik meczu (/match), Trening decyzji (/coach/match), Trening w parze (/adventure/duel).",
+        "Zachować wszystkie dotychczasowe adresy, miejsca wejścia i reguły tych trybów."
+      ],
+      "done": [
+        "Ta sama nazwa w każdym punkcie wejścia i na ekranie docelowym.",
+        "Z samej nazwy można odróżnić liczenie wyniku od ćwiczenia decyzji i pracy w parze."
+      ],
+      "check": [
+        "Przejść z głównego menu, Więcej i linków kontekstowych; sprawdzić etykiety dostępności.",
+        "Krótka próba rozumienia nazw bez otwierania ekranów. Bez nowych testów jednostkowych samych napisów."
+      ],
+      "depends": "Brak",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "02",
+      "wave": "A · szybkie uproszczenia",
+      "title": "Jedna wskazówka przy rzucie",
+      "impact": "Wysoki",
+      "cost": "S–M",
+      "refs": [
+        "E36"
+      ],
+      "scope": [
+        "Usunąć powtarzany blok Następny plan z widoku zwykłej serii.",
+        "Wybrany fokus mentalny pokazać jako główną wskazówkę; ogólną wskazówkę techniczną pozostawić w rozwijanych szczegółach, gdy fokus jest aktywny.",
+        "Przy braku wybranego fokusu pozostawić obecny cue techniczny. Warunki celu, dystans i zasady testu nie są wskazówką i zostają widoczne."
+      ],
+      "done": [
+        "Podczas zwykłego rzutu widoczna jest jedna główna wskazówka.",
+        "Wybór fokusu i jego przypięcie do sesji działają jak wcześniej; zmienia się wyłącznie prezentacja."
+      ],
+      "check": [
+        "Puenta bez lekcji, strzał z lekcją, lob i wznowiona sesja na telefonie.",
+        "Wykorzystać istniejące testy fokusu i wznowienia; nie zmieniać algorytmu rekomendacji."
+      ],
+      "depends": "Brak",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "03",
+      "wave": "A · szybkie uproszczenia",
+      "title": "Jedno ogłoszenie rekordu i jedna interpretacja wyniku",
+      "impact": "Wysoki",
+      "cost": "S–M",
+      "refs": [
+        "E39"
+      ],
+      "scope": [
+        "Zostawić wynik trafienia/próby i istniejące porównanie w głównym podsumowaniu.",
+        "Usunąć drugi komunikat tego samego rekordu z rozwiniętych szczegółów; inne rekordy, pełną punktację i rzuty pozostawić dostępne.",
+        "Zachować położenie Zapisz wynik przed opcjonalną samooceną."
+      ],
+      "done": [
+        "Nie ma dwóch komunikatów o tym samym rekordzie tej samej sesji.",
+        "Żaden wynik, rodzaj pomiaru ani porównanie testowe nie zmienia wartości."
+      ],
+      "check": [
+        "Porównać render zwykłej sesji z rekordem, bez rekordu, lobu i niepełnej serii.",
+        "Sprawdzić zapis pełnego treningu i odczyt historii istniejącym scenariuszem. Testy benchmarków tylko jeśli dotknięto współdzielonego podsumowania."
+      ],
+      "depends": "Brak",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "04",
+      "wave": "A · szybkie uproszczenia",
+      "title": "Odciążyć Dzisiaj z pełnej analizy",
+      "impact": "Wysoki",
+      "cost": "S–M",
+      "refs": [
+        "E01",
+        "E44"
+      ],
+      "scope": [
+        "Pełny blok Aktualna forma zostawić w Postępie; na Dzisiaj zachować istniejącą krótką informację Czy robię postęp? i link.",
+        "Usunąć z Dzisiaj powtórzoną listę ostatnich wyników i porównanie obszarów; zachować pojedynczy link do ostatniego zapisu.",
+        "Nie przebudowywać selektora ani domyślnych ustawień. Wznowienie i szybkie powtórzenie są już wdrożone — zachować je.",
+        "Kafle i komunikaty należące do VALIDATE, m.in. Jedna kula dnia oraz istniejący status regularności, pozostają w obecnej postaci."
+      ],
+      "done": [
+        "Dzisiaj nie powtarza pełnego bloku Aktualna forma ani listy kilku wyników.",
+        "Aktualna forma z datami i próbą pozostaje dostępna w Postępie; komunikaty powrotu po przerwie i zakresu juniora nie znikają.",
+        "Nowy użytkownik, gracz z historią i osoba z otwartą sesją zachowują dotychczasową drogę startu."
+      ],
+      "check": [
+        "Zrzuty 375×667 i 390×844 dla pustego stanu, historii i szkicu.",
+        "Istniejący scenariusz start → rzut → wyjście → wznowienie → zapis. Porównać ustawienia sesji przed i po zmianie."
+      ],
+      "depends": "Po 03; 01–02 mogą być niezależne",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "05",
+      "wave": "A · szybkie uproszczenia",
+      "title": "Zapisywanie preferencji bez imienia",
+      "impact": "Średni",
+      "cost": "S",
+      "refs": [
+        "E90"
+      ],
+      "scope": [
+        "Zdjąć obowiązek podania imienia w pełnym profilu oraz blokadę zapisu zależną od pustej nazwy.",
+        "Zachować dotychczasowe pola i ich wartości; wieku i ręki z VALIDATE nie przenosić i nie usuwać."
+      ],
+      "done": [
+        "Cel i grupa zapisują się bez imienia.",
+        "Profil z imieniem i istniejące powitanie nadal działają; pusty podpis nie tworzy artefaktu w interfejsie."
+      ],
+      "check": [
+        "Zapis i ponowne otwarcie profilu pustego oraz istniejącego.",
+        "Użyć istniejącej walidacji kopii danych do sprawdzenia profilu bez imienia. Nie zmieniać domyślnych ustawień grupy ani poziomu."
+      ],
+      "depends": "Brak",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "06",
+      "wave": "A · szybkie uproszczenia",
+      "title": "Usunąć szum techniczny i zapowiedzi",
+      "impact": "Niski–średni",
+      "cost": "S",
+      "refs": [
+        "E08",
+        "E98",
+        "E103",
+        "E110"
+      ],
+      "scope": [
+        "Usunąć z podstawowego UI Pokaż lokalne liczniki i surowy JSON analityki; zgodę i jej przełącznik zachować.",
+        "Usunąć zapowiedź przyszłych konsultantów; pozostawić krótki, uczciwy status pochodzenia treści.",
+        "Ograniczyć powtarzane slogany w powłoce; marka, instrukcje i komunikaty błędów zostają.",
+        "Usunięcie niemontowanego TrainingIntent wykonać jako osobny porządek kodu dopiero po potwierdzeniu braku importów; zachować IntentFields."
+      ],
+      "done": [
+        "Ustawienia pokazują czynności użytkownika, a nie diagnostykę autora.",
+        "Nie giną źródła zasad, informacje o autorstwie ani możliwość wyłączenia pomiaru."
+      ],
+      "check": [
+        "Przegląd Ustawień i Więcej; kontrola referencji komponentu.",
+        "TypeScript i lint po usunięciu nieużywanego kodu. Nie dodawać testów odwzorowujących usuwane akapity."
+      ],
+      "depends": "Po 01; można opublikować oddzielnie od 02–05",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "07",
+      "wave": "B · poprawki o ograniczonym zakresie",
+      "title": "Świadoma odpowiedź o stresie w module mentalnym",
+      "impact": "Wysoki",
+      "cost": "M",
+      "refs": [
+        "E86"
+      ],
+      "scope": [
+        "Usunąć domyślne deklaracje 3/5 przed i po module; stan początkowy oznacza brak odpowiedzi.",
+        "Umożliwić wykonanie i zakończenie modułu bez oceny stresu. Nie przebudowywać samooceny zwykłego treningu z E41 VALIDATE.",
+        "Obsłużyć brak odpowiedzi w zapisie i podglądzie. Jeśli obecny model wymaga pary wartości, rozszerzyć kontrakt osobną małą zmianą przed UI.",
+        "Stare odpowiedzi zachować; nie da się retrospektywnie ustalić, które były świadome."
+      ],
+      "done": [
+        "Zakończenie modułu bez dotykania ocen nie zapisuje deklaracji 3/5.",
+        "Świadome odpowiedzi pozostają odróżnialne od braku odpowiedzi. Moduł i istniejące naliczenia aktywności kończą się jak wcześniej."
+      ],
+      "check": [
+        "Znaczący test: brak odpowiedzi, odpowiedź tylko przed, tylko po i obie odpowiedzi.",
+        "Sprawdzić trwałość, odczyt starego modułu oraz eksport/import, jeśli zmienia się struktura danych."
+      ],
+      "depends": "Po A; może wyprzedzić 05–06, jeśli priorytetem jest jakość zbieranych danych",
+      "rollback": "Cofnąć UI i model łącznie tylko przy zachowaniu odczytu nowych zapisów bez oceny; nie przywracać fałszywych deklaracji."
+    },
+    {
+      "id": "08",
+      "wave": "B · poprawki o ograniczonym zakresie",
+      "title": "Zastąpić drugi pulpit prostym wprowadzeniem",
+      "impact": "Średni",
+      "cost": "S–M",
+      "refs": [
+        "E06",
+        "E07",
+        "E93"
+      ],
+      "scope": [
+        "Treść podstaw zachować w istniejącym BeginnerGuide, dostępnym z pomocy.",
+        "Usunąć rozbudowaną powłokę /start; stary adres kierować do zachowanego wprowadzenia, bez utraty linku do pierwszego ćwiczenia.",
+        "Zachować jedną pomijalną zachętę do profilu; nie montować dodatkowego formularza TrainingIntent."
+      ],
+      "done": [
+        "Osoba nowa w sporcie znajduje podstawy i rozpoczyna pierwszą serię.",
+        "Stały gracz nie trafia do drugiego pulpitu proponującego niezależny plan.",
+        "Stary adres /start ma sensowny cel i nie kończy się błędem."
+      ],
+      "check": [
+        "Stary adres i link Pierwsze kroki z Więcej.",
+        "Sprawdzić działanie pominięcia zachęty i przejście do pierwszego treningu."
+      ],
+      "depends": "Po 05–06",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "09",
+      "wave": "B · poprawki o ograniczonym zakresie",
+      "title": "Jedna sekcja ochrony danych",
+      "impact": "Wysoki",
+      "cost": "M",
+      "refs": [
+        "E94",
+        "E96",
+        "E102"
+      ],
+      "scope": [
+        "Zebrać obecny eksport, import i informację o pamięci w sekcji Twoje dane.",
+        "Szczegóły wersji kopii i odzysk sprzed importu umieścić niżej; usunięcie historii w osobnej dalszej części z obecnym potwierdzeniem.",
+        "Opis autora i produktu przenieść do istniejącego obszaru informacji o aplikacji; nie tworzyć nowego modułu produktu.",
+        "Nie zmieniać serializacji kopii ani logiki zastępowania danych."
+      ],
+      "done": [
+        "Pobierz kopię i Przywróć kopię są łatwe do odróżnienia.",
+        "Podgląd zastąpienia, anulowanie, odzysk oraz potwierdzenie kasowania nadal istnieją.",
+        "Tekst kopii nie obiecuje objęcia oddzielnego licznika /match."
+      ],
+      "check": [
+        "Eksport/import danych z historią, testem i szkicem przy użyciu istniejących scenariuszy.",
+        "Anulowanie importu i kasowania; przegląd klawiaturą i na telefonie."
+      ],
+      "depends": "Po 06; niezależnie od 07–08",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "10",
+      "wave": "B · poprawki o ograniczonym zakresie",
+      "title": "Postęp jako domyślne wejście do historii i analizy",
+      "impact": "Wysoki",
+      "cost": "M",
+      "refs": [
+        "E50",
+        "E53",
+        "E49"
+      ],
+      "scope": [
+        "W Postępie pogrupować istniejące wejścia do historii i mapy kierunków; zachować ich ekrany i stare adresy.",
+        "Mapę udostępnić z kontekstu analizy; dotychczasowego wejścia w Przygodzie nie wycofywać przed porządkowaniem całej powłoki.",
+        "Wykres siedmiu różnych treningów przenieść do szczegółów ostatnich wyników; pozostawić jego objaśnienie i linki do sesji.",
+        "Nie przenosić skal Skill Tree, procentu rutyny ani historii specjalistycznych do nowego wspólnego wskaźnika."
+      ],
+      "done": [
+        "Gracz znajduje pełną historię i mapę z Postępu bez przechodzenia przez Przygodę.",
+        "Porównywalność, daty i liczebności są nadal widoczne. Żaden wynik nie zostaje przeliczony."
+      ],
+      "check": [
+        "Przejścia z Postępu i starych adresów; historia 30 i 100 zapisów.",
+        "Sprawdzić mapę bez kierunków, z oznaczonymi rzutami i z lądowaniem lobu; bez zmiany mechanizmu pomiaru."
+      ],
+      "depends": "Po 04",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "11",
+      "wave": "B · poprawki o ograniczonym zakresie",
+      "title": "Uprościć nazwanie przypomnienia testowego",
+      "impact": "Średni",
+      "cost": "S–M",
+      "refs": [
+        "E74"
+      ],
+      "scope": [
+        "Opisać działanie istniejącego terminu: przypomnienie w aplikacji 30 dni po pełnym teście.",
+        "Zaplanuj kolejny test zastąpić etykietą odpowiadającą rzeczywistemu stanowi, np. ponowne włączenie po pominięciu.",
+        "Zachować datę, Pomiń, sposób naliczania terminu i wszystkie trzy protokoły testowe."
+      ],
+      "done": [
+        "Użytkownik rozumie, czy przypomnienie jest aktywne i że nie dostanie powiadomienia poza aplikacją.",
+        "Nie można pomylić przycisku z dodawaniem terminu do kalendarza."
+      ],
+      "check": [
+        "Stan po pierwszym teście, pominięcie, ponowne włączenie i nowy pełny test.",
+        "Istniejące testy terminów; brak zmian w obliczaniu 30 dni."
+      ],
+      "depends": "Po 03",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "12",
+      "wave": "B · poprawki o ograniczonym zakresie",
+      "title": "Schować instrukcję powtarzaną w każdej próbie",
+      "impact": "Średni",
+      "cost": "M",
+      "refs": [
+        "E37"
+      ],
+      "scope": [
+        "Pełne ustawienie pokazać przed startem i przy rzeczywistej zmianie warunków; w kolejnych rzutach udostępniać je na żądanie.",
+        "Dystans, wielkość celu i sposób oceny aktualnej próby zostają widoczne. Dwa pomiary lobu nadal wymagane jak dziś.",
+        "Zmiany ograniczyć do zwykłej sesji; nie ingerować w zegar i etapy strzału precyzyjnego."
+      ],
+      "done": [
+        "Przyciski wyniku są łatwe do odnalezienia, a instrukcja dostępna w jednym miejscu.",
+        "Zmiana dystansu nie pozostawia ukrytej nieaktualnej instrukcji."
+      ],
+      "check": [
+        "Pierwszy rzut, kolejny rzut, zmiana dystansu oraz wznowienie lobu.",
+        "Sprawdzić obecne testy ustawienia lobu i zachowanie komunikatu zmiany dystansu."
+      ],
+      "depends": "Po 02 i 04",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "13",
+      "wave": "C · małe porcje większego łączenia",
+      "title": "Wspólna konfiguracja zwykłej serii: pilotaż",
+      "impact": "Wysoki",
+      "cost": "M na porcję",
+      "refs": [
+        "E09",
+        "E31",
+        "E32"
+      ],
+      "scope": [
+        "13a: spisać kontrakt obecnych ustawień dla Dzisiaj i Detail: drillId, trudność, cel, dystans, plan, kierunki. Jawnie wskazać różnice. To krótka część techniczna bez zmiany UI.",
+        "13b: współdzielić pola konfiguracji wyłącznie puenty podstawowej; zachować parametry wynikające z obecnego wejścia, nie normalizować dawnych danych.",
+        "13c: po przejściu odbioru powtórzyć dla strzału, następnie lobu. Każda technika jako oddzielna zmiana.",
+        "Testy, misje, presję, grę w parze i pozostałe VALIDATE wyłączyć z pilotażu."
+      ],
+      "done": [
+        "Zapis tej samej konfiguracji daje ten sam kontrakt sesji z obu wejść.",
+        "Jeśli domyślne warunki nadal różnią wejścia, są jawne i nie udają identycznej propozycji.",
+        "Istniejący szkic i wybór dystansu nie są nadpisywane przez zmianę widoku."
+      ],
+      "check": [
+        "Porównanie pól sesji z obu wejść dla jednej techniki, zamiast testu samego układu formularza.",
+        "Start, wznowienie, zapis i historia; osobno stały protokół testu jako kontrola braku regresji."
+      ],
+      "depends": "Po A i 12; 13a → 13b → 13c",
+      "rollback": "Cofać integrację jednej techniki, pozostawiając odczyt wszystkich dawnych sesji i szkiców."
+    },
+    {
+      "id": "14",
+      "wave": "C · małe porcje większego łączenia",
+      "title": "Powtórzenie i własne porównanie w jednym przepływie",
+      "impact": "Wysoki",
+      "cost": "M",
+      "refs": [
+        "E60"
+      ],
+      "scope": [
+        "W istniejącej historii/szczegółach sesji wykorzystać tę samą drogę odtworzenia warunków dla powtórzenia i Pokonaj siebie.",
+        "Na pierwszą porcję zachować ekran /coach/challenge jako działające wejście do tego samego mechanizmu.",
+        "Dopiero po sprawdzeniu zgodności usunąć zbędny krok pośredni; nie scalać definicji rekordu i wyzwania."
+      ],
+      "done": [
+        "Odtwarzane są dokładnie plan, dystans, cel i warunki odniesienia.",
+        "Przy otwartym szkicu następuje wznowienie, bez utworzenia drugiej sesji."
+      ],
+      "check": [
+        "Porównanie kontraktu powtórzenia ze starą funkcją; wynik niepełny i pełny.",
+        "Istniejące testy repeat i selfChallenge, uzupełnione tylko o wykrytą różnicę w zachowaniu."
+      ],
+      "depends": "Po 10 i pilotażu 13b",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    },
+    {
+      "id": "15",
+      "wave": "C · małe porcje większego łączenia",
+      "title": "Jedno wejście do poprawy słabszego elementu",
+      "impact": "Wysoki",
+      "cost": "M na porcję",
+      "refs": [
+        "E46"
+      ],
+      "scope": [
+        "15a: Do poprawy osadzić lub udostępnić bezpośrednio w Postępie, zachowując istniejący ekran i obliczenia.",
+        "15b: istniejący mikrocel trafień pokazać przy jego wariancie i użyć tego samego startu. Nie dodawać obowiązkowego celu.",
+        "Cel rutyny, tygodniowe wyzwania i pozostałe VALIDATE pozostawić w dotychczasowym przepływie; nie scalać ich w ramach tej zmiany."
+      ],
+      "done": [
+        "Nie trzeba oddzielnie szukać słabości i przypisanego do niej celu trafień.",
+        "Próbka, próg i ocena osiągnięcia celu nie zmieniają się. Cele rutyny pozostają dostępne."
+      ],
+      "check": [
+        "Brak danych, wariant bez celu, aktywny i osiągnięty cel oraz start przy otwartym szkicu.",
+        "Istniejące testy weaknesses i goalProgress; dokładny kontrakt treningu celu."
+      ],
+      "depends": "Po 10 i 13b; 15a przed 15b",
+      "rollback": "Cofnięcie pojedynczej zmiany widoku; dane pozostają zgodne."
+    }
+  ],
+  "later": [
+    {
+      "title": "Kontekst zawodów w tej samej drodze startu",
+      "refs": [
+        "E88"
+      ],
+      "reason": "Zachować obecny plan przedstartowy. Po pilotażu konfiguracji można połączyć jego wejście ze startem sesji bez przebudowy planera.",
+      "split": "Najpierw zgodność parametrów i priorytetu wznowienia; następnie wspólne rozpoczęcie. Obliczanie planu przed zawodami pozostaje osobne."
+    },
+    {
+      "title": "Cztery zakładki i usunięcie duplikatów Więcej",
+      "refs": [
+        "E04"
+      ],
+      "reason": "Zależy od E05: rola licznika meczu w głównej nawigacji jest VALIDATE. Do bety zachować obecne pięć zakładek.",
+      "split": "Po decyzji o liczniku: najpierw przeniesienie wejścia z pomiarem odnajdywania, później usunięcie powtórzonych linków."
+    },
+    {
+      "title": "Zwinięcie centrów Mój rozwój i Przygoda",
+      "refs": [
+        "E54",
+        "E64"
+      ],
+      "reason": "Dotyka skal, XP, konfiguracji i blokad misji: E55–E57, E65–E66. Nie przenosić tych funkcji przed badaniem.",
+      "split": "Po becie osobno przenieść dane wynikowe, potem wejścia do planów; dopiero na końcu wycofać powłoki i przekierować adresy."
+    },
+    {
+      "title": "Jedna rekomendacja oraz generator jako format sesji",
+      "refs": [
+        "E11",
+        "E30",
+        "E67",
+        "E29"
+      ],
+      "reason": "To większa ingerencja w budowanie planów i długość misji; pilotaż konfiguracji 13 nie upoważnia do zmiany wszystkich protokołów. Elementy presji i objętości z VALIDATE muszą pozostać bez zmian.",
+      "split": "Po kontraktach i becie: wspólna prezentacja propozycji → zgodne tworzenie zwykłej sesji → generator → gotowe sesje etapowe. Każda integracja oddzielnie."
+    },
+    {
+      "title": "Katalog według umiejętności i połączenie strzału seryjnego",
+      "refs": [
+        "E10",
+        "E17"
+      ],
+      "reason": "Rodziny sekwencji, presji i specjalistycznych ćwiczeń są objęte VALIDATE. Nie zmieniać im ekspozycji podczas zbierania punktu odniesienia.",
+      "split": "Najpierw jednoznaczne grupowanie bez ukrywania wariantów. Po becie decyzja o przeniesieniach; strzał seryjny łączyć dopiero przy zachowaniu 10 prób, instrukcji i historycznych identyfikatorów."
+    },
+    {
+      "title": "Jedno centrum mentalne i taktyczne",
+      "refs": [
+        "E82",
+        "E75",
+        "E43",
+        "E85"
+      ],
+      "reason": "Zmiana bibliotek wpływa na ekspozycję samoocen, quizu i trybów specjalnych. Najpierw proste poprawki 02 i 07, potem beta.",
+      "split": "Oddzielnie katalog mentalny i katalog decyzji. Zachować wykonanie na boisku, historię oraz rozróżnienie wiedzy, decyzji i trafienia."
+    },
+    {
+      "title": "Mój tydzień jako część Postępu",
+      "refs": [
+        "E61"
+      ],
+      "reason": "Nie przenosić wraz z celem tygodnia wyzwań i nagród E62–E63 przed ich walidacją.",
+      "split": "Po becie osobno przenieść ustawienie rytmu; los wyzwań i nagród zgodnie z decyzją badawczą."
+    },
+    {
+      "title": "Dalsze uproszczenie profilu i rozdzielenie grupy od objętości",
+      "refs": [
+        "E89",
+        "E92"
+      ],
+      "reason": "Rola samoopisu wymaga sprawdzenia, a wariant krótkiej ścieżki E65 jest VALIDATE. E91 wyklucza teraz usuwanie lub chowanie wieku i ręki.",
+      "split": "Najpierw opcjonalne imię (05). Po becie decyzja o polach; semantykę grupy i objętości zmieniać osobno z zachowaniem odczytu starych danych."
+    },
+    {
+      "title": "Dalsze porządki sytuacyjne",
+      "refs": [
+        "E80",
+        "E100",
+        "E105"
+      ],
+      "reason": "Średni wpływ, zależność od zakresu licznika, instalacji i struktury pomocy. Nie blokują codziennego treningu.",
+      "split": "Trzy osobne małe zmiany: domyślne nazwy stron meczu, oferta instalacji w odpowiednim momencie, szybka pomoc wewnątrz Zasad. Bez wspólnego dużego PR."
+    }
+  ],
+  "frozen": [
+    {
+      "id": "E05",
+      "name": "Mecz /match: obecność w głównej nawigacji",
+      "question": "Obserwować powroty w dni meczowe i czas odnalezienia po przeniesieniu; nie wnioskować z braku zdarzenia match_mode_start, które dotyczy innego trybu."
+    },
+    {
+      "id": "E18",
+      "name": "Puenta z pozycji kucającej /point-crouching",
+      "question": "Czy gracze świadomie wybierają pozycję i wracają do niej po 30 użyciach?"
+    },
+    {
+      "id": "E19",
+      "name": "Lob nad przeszkodą /lob-obstacle",
+      "question": "Czy ustawienie jest zrozumiałe bez pomocy i stosowane ponownie?"
+    },
+    {
+      "id": "E20",
+      "name": "Puenta losowa /point-random i strzał losowy /shoot-random",
+      "question": "Czy zmienne dystanse służą ćwiczeniu adaptacji, czy tylko urozmaiceniu bez celu?"
+    },
+    {
+      "id": "E21",
+      "name": "Drabina puenty /point-ladder i góra–dół /point-up-down",
+      "question": "Czy użytkownicy potrafią wskazać powód wyboru każdej z dwóch sekwencji?"
+    },
+    {
+      "id": "E22",
+      "name": "Korytarz /point-corridor",
+      "question": "Czy można poprawnie przygotować korytarz i ocenić przejście bez trenera?"
+    },
+    {
+      "id": "E23",
+      "name": "Puenta przed /point-before i za przeszkodę /point-behind",
+      "question": "Czy użytkownik dobiera ustawienie do konkretnego problemu na boisku?"
+    },
+    {
+      "id": "E24",
+      "name": "Jedna kula /point-one i Trzy kule /point-three",
+      "question": "Czy różnica jednej próby i trzech kul jest rzeczywiście stosowana, a nie tylko czytana?"
+    },
+    {
+      "id": "E25",
+      "name": "Drabina strzału /shoot-ladder i Strzał 3×3 /shoot-three",
+      "question": "Czy oba plany mają rozpoznawalne zastosowanie przy powtarzaniu treningów?"
+    },
+    {
+      "id": "E26",
+      "name": "Carreau challenge /shoot-carreau",
+      "question": "Czy zapis carreaux pomaga planować kolejne serie?"
+    },
+    {
+      "id": "E27",
+      "name": "Kula częściowo zasłonięta /shoot-covered",
+      "question": "Czy gracz prawidłowo ustawia i ocenia zadanie bez trenera?"
+    },
+    {
+      "id": "E28",
+      "name": "Lob: seria pięciu /lob-five i zmiana dystansu /lob-changing",
+      "question": "Czy użytkownik rozumie, dlaczego kompletne ćwiczenie 5/5 nie liczy się jak seria minimum 6?"
+    },
+    {
+      "id": "E41",
+      "name": "Samoocena stresu, rutyny i powrotu po błędzie",
+      "question": "Czy gracz potrafi wskazać decyzję podjętą dzięki historii odpowiedzi, także po 30 użyciach?"
+    },
+    {
+      "id": "E52",
+      "name": "Spokojna głowa: procent rutyny i liczba zastosowań",
+      "question": "Czy odczyt zmienia pracę nad rutyną, czy jest tylko licznikiem?"
+    },
+    {
+      "id": "E55",
+      "name": "Techniczne poziomy Skill Tree 1–10",
+      "question": "Czy po 30 użyciach skala pomaga wybrać trening lepiej niż trafienia, próba i porównanie testów? Czy nie jest odczytywana jako oficjalny poziom?"
+    },
+    {
+      "id": "E56",
+      "name": "Poziomy Taktyka, Mental i Regularność",
+      "question": "Czy użytkownik odróżnia wiedzę, samoocenę i wynik sportowy bez czytania długiego objaśnienia?"
+    },
+    {
+      "id": "E57",
+      "name": "XP, poziom aktywności i bonusy",
+      "question": "Czy XP pomaga wrócić do sensownego treningu po 30 użyciach, czy premiuje odhaczanie? Same wzrosty XP nie dowodzą wartości."
+    },
+    {
+      "id": "E62",
+      "name": "Tygodniowe wyzwanie: dystanse, trafienia, rutyna",
+      "question": "Czy wyzwanie wspiera indywidualny plan, czy skłania do przypadkowej liczby rzutów?"
+    },
+    {
+      "id": "E63",
+      "name": "Seria tygodni, Perfect Week i kamienie 2/4/8/12",
+      "question": "Czy przerwanie serii zniechęca do powrotu? Czy docenienie celu działa bez kolekcji?"
+    },
+    {
+      "id": "E65",
+      "name": "Ścieżka 10/15/20 i objętość 6/12 prób",
+      "question": "Czy wybór 10/15/20 zmienia ukończenie planu i czy użytkownik rozumie skutek przełączenia?"
+    },
+    {
+      "id": "E66",
+      "name": "Kolejność i blokady misji",
+      "question": "Czy ambitny klubowicz kończy plan, pomija go z powodu poziomu czy potrzebuje wyłącznie powtarzalnego zadania?"
+    },
+    {
+      "id": "E68",
+      "name": "Sprawdziany rozdziałów /coach/boss",
+      "question": "Czy sprawdzian wpływa na dalszy trening, czy jest wyłącznie odznaczeniem ukończenia?"
+    },
+    {
+      "id": "E69",
+      "name": "Próby mistrzowskie Mastery/Legendary /mastery",
+      "question": "Czy użytkownik odróżnia zaliczenie próby od trwałej poprawy i poziomu testowego?"
+    },
+    {
+      "id": "E70",
+      "name": "Jedna kula dnia /extras daily",
+      "question": "Czy po 30 użyciach prowadzi do świadomego treningu, czy zastępuje go odhaczeniem?"
+    },
+    {
+      "id": "E71",
+      "name": "Presja: /pressure, /shoot-match, /extras pressure i generator presja",
+      "question": "Czy gracze rozróżniają zastosowania i używają kilku protokołów w powtarzalnej pracy?"
+    },
+    {
+      "id": "E72",
+      "name": "Drabinka dystansów /extras ladder",
+      "question": "Czy osobny cel 7/10 jest przydatniejszy niż zwykłe porównanie serii?"
+    },
+    {
+      "id": "E77",
+      "name": "20 strzałów /adventure/precision",
+      "question": "Rekrutować osoby trenujące strzał precyzyjny; mierzyć ponowne użycie w ich cyklu treningowym, nie codziennie."
+    },
+    {
+      "id": "E78",
+      "name": "20 strzałów: ręczny zegar i 3 etapy zapisu",
+      "question": "Czy ręczny pomiar jest wykonywany wiarygodnie samodzielnie, a trzy kroki potrzebne bez zegara?"
+    },
+    {
+      "id": "E79",
+      "name": "We dwoje /adventure/duel",
+      "question": "Czy pary wracają do ćwiczenia, czy przekazywanie telefonu przeszkadza bardziej niż pomaga?"
+    },
+    {
+      "id": "E87",
+      "name": "Ciało do gry: moduły 5/10 min i wariant junior/dorosły",
+      "question": "Czy gracze wykonują moduł, czy tylko go zaliczają? Czy kierowana rozgrzewka pomaga po 30 użyciach?"
+    },
+    {
+      "id": "E91",
+      "name": "Wiek i ręka rzucająca",
+      "question": "Czy użytkownik wykorzystuje te informacje sam i oczekuje ich w kopii? Brak wpływu w kodzie nie dowodzi braku wszelkiej wartości."
+    },
+    {
+      "id": "E108",
+      "name": "Quiz: 5 pytań, pełny zestaw, wynik i wyjaśnienia",
+      "question": "Czy po poznaniu odpowiedzi użytkownicy wracają, przenoszą wiedzę na boisko i potrzebują pełnego zestawu?"
+    },
+    {
+      "id": "E109",
+      "name": "Szczegółowe regulaminy zawodów, kategorie MP i lokalne PDF",
+      "question": "Badać osoby startujące w tych formatach i zdarzenia w sezonie; nie usuwać dokumentu na podstawie małej liczby otwarć w krótkiej becie."
+    }
+  ],
+  "already": [
+    {
+      "id": "E48",
+      "name": "Średnie całej historii i carreaux/strzały",
+      "note": "Stan docelowy jest już w znacznej części wdrożony. Zachować i sprawdzić przy dotykaniu ekranu; nie otwierać osobnego projektu dla ponownego schowania."
+    },
+    {
+      "id": "E51",
+      "name": "Liczniki pełnych treningów, lekcji i modułów",
+      "note": "Stan docelowy jest już w znacznej części wdrożony. Zachować i sprawdzić przy dotykaniu ekranu; nie otwierać osobnego projektu dla ponownego schowania."
+    },
+    {
+      "id": "E58",
+      "name": "Odznaki treningowe i zdobyte kolekcje",
+      "note": "Stan docelowy jest już w znacznej części wdrożony. Zachować i sprawdzić przy dotykaniu ekranu; nie otwierać osobnego projektu dla ponownego schowania."
+    }
+  ]
+}

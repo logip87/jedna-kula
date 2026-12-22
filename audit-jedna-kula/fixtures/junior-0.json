@@ -1,0 +1,15 @@
+{
+  "player": {
+    "id": "junior",
+    "name": "junior",
+    "preferredRole": "puenter",
+    "preferredHand": "prawa",
+    "createdAt": "2026-05-01",
+    "level": "advanced",
+    "audience": "junior",
+    "trainingGoal": "next"
+  },
+  "lessons": [],
+  "sessions": [],
+  "draft": null
+}

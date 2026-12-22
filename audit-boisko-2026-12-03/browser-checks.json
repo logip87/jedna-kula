@@ -1,0 +1,424 @@
+{
+  "config": {
+    "argv": [
+      "/Users/plogasz/.nvm/versions/node/v24.18.0/bin/node",
+      "/Users/plogasz/Documents/trening-petanque/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "/private/tmp/jedna-kula-field-audit.config.ts",
+      "--grep",
+      "@pwa|@resilience|@a11y"
+    ],
+    "configFile": "/private/tmp/jedna-kula-field-audit.config.ts",
+    "rootDir": "/Users/plogasz/Documents/trening-petanque/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/jedna-kula-field-audit-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chromium",
+        "name": "mobile-chromium",
+        "testDir": "/Users/plogasz/Documents/trening-petanque/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "e2e/critical/**/*.spec.ts",
+          "accessibility/**/*.spec.ts",
+          "pwa/**/*.spec.ts",
+          "security/**/*.spec.ts",
+          "resilience/**/*.spec.ts",
+          "agentic/generated/**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/plogasz/Documents/trening-petanque/audit-boisko-2026-12-03/browser-checks.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "accessibility/critical.spec.ts",
+      "file": "accessibility/critical.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Critical accessibility",
+          "file": "accessibility/critical.spec.ts",
+          "line": 14,
+          "column": 6,
+          "specs": [
+            {
+              "title": "dashboard exposes names and skip link moves keyboard focus to main content",
+              "ok": true,
+              "tags": [
+                "showcase",
+                "a11y"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 638,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T10:38:46.051Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97d21e8764f5c148f8e5-d9fc1e2dd8a1c7d6d998",
+              "file": "accessibility/critical.spec.ts",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "throw results and mental lesson completion have accessible controls and keyboard activation",
+              "ok": true,
+              "tags": [
+                "showcase",
+                "a11y"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3155,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T10:38:46.875Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97d21e8764f5c148f8e5-241098da491ee7bbdb35",
+              "file": "accessibility/critical.spec.ts",
+              "line": 33,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "pwa/offline.spec.ts",
+      "file": "pwa/offline.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PWA production contracts",
+          "file": "pwa/offline.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "installed worker caches shell and manifest supports installable offline navigation",
+              "ok": true,
+              "tags": [
+                "showcase",
+                "pwa"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1459,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T10:38:50.040Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa4e2f43d0bffb93905d-e87b1b9e2bd3f0026c7d",
+              "file": "pwa/offline.spec.ts",
+              "line": 7,
+              "column": 5
+            },
+            {
+              "title": "full session records real throws and saves history with all networking disabled",
+              "ok": true,
+              "tags": [
+                "showcase",
+                "pwa"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4324,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T10:38:51.502Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa4e2f43d0bffb93905d-32abb907f9dbff3398de",
+              "file": "pwa/offline.spec.ts",
+              "line": 48,
+              "column": 5
+            },
+            {
+              "title": "offline draft and result survive a new page in the same persistent browser context",
+              "ok": true,
+              "tags": [
+                "showcase",
+                "pwa"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5056,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T10:38:55.831Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa4e2f43d0bffb93905d-c0c20d8bd07273a373e0",
+              "file": "pwa/offline.spec.ts",
+              "line": 61,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "resilience/commit.spec.ts",
+      "file": "resilience/commit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "delayed commit acknowledgement holds the UI and rejects repeated clicks",
+          "ok": true,
+          "tags": [
+            "showcase",
+            "resilience"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2702,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:39:00.898Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef099eb392eaebc93d64-c61544c84a2fc5dfb541",
+          "file": "resilience/commit.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "leaving during the delayed last throw commit preserves the chosen screen and persisted data",
+          "ok": true,
+          "tags": [
+            "showcase",
+            "resilience"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2344,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:39:03.604Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef099eb392eaebc93d64-a0d6d1085cfecf35e4dd",
+          "file": "resilience/commit.spec.ts",
+          "line": 79,
+          "column": 3
+        },
+        {
+          "title": "leaving during the delayed final result commit preserves the chosen screen and persisted data",
+          "ok": true,
+          "tags": [
+            "showcase",
+            "resilience"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3214,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:39:05.953Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef099eb392eaebc93d64-e1e368a4b1516a812856",
+          "file": "resilience/commit.spec.ts",
+          "line": 79,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T10:38:45.787Z",
+    "duration": 23422.504999999997,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

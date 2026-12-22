@@ -1,0 +1,28 @@
+npm notice run jedna-kula@1.0.0 qa:browsers
+npm notice run playwright test --config playwright.showcase.config.ts --project mobile-chromium --grep @a11y|@security|@pwa|@resilience
+[WebServer] npm notice run jedna-kula@1.0.0 build
+[WebServer] npm notice run tsc -b && vite build && node scripts/check-bundle.mjs
+[WebServer] (node:7604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm notice run jedna-kula@1.0.0 preview
+[WebServer] npm notice run vite preview --host 0.0.0.0 --port 4173
+[WebServer] (node:7650) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 1 worker
+
+(node:7651) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [mobile-chromium] › tests/accessibility/critical.spec.ts:15:3 › Critical accessibility › dashboard exposes names and skip link moves keyboard focus to main content @showcase @a11y (636ms)
+  ✓   2 [mobile-chromium] › tests/accessibility/critical.spec.ts:33:3 › Critical accessibility › throw results and mental lesson completion have accessible controls and keyboard activation @showcase @a11y (3.1s)
+  ✓   3 [mobile-chromium] › tests/pwa/offline.spec.ts:7:5 › PWA production contracts › installed worker caches shell and manifest supports installable offline navigation @showcase @pwa (1.5s)
+  ✓   4 [mobile-chromium] › tests/pwa/offline.spec.ts:48:5 › PWA production contracts › full session records real throws and saves history with all networking disabled @showcase @pwa (7.4s)
+  ✓   5 [mobile-chromium] › tests/pwa/offline.spec.ts:61:5 › PWA production contracts › offline draft and result survive a new page in the same persistent browser context @showcase @pwa (4.5s)
+  ✓   6 [mobile-chromium] › tests/resilience/commit.spec.ts:50:1 › delayed commit acknowledgement holds the UI and rejects repeated clicks @showcase @resilience (2.7s)
+  ✓   7 [mobile-chromium] › tests/resilience/commit.spec.ts:79:3 › leaving during the delayed last throw commit preserves the chosen screen and persisted data @showcase @resilience (4.4s)
+  ✓   8 [mobile-chromium] › tests/resilience/commit.spec.ts:79:3 › leaving during the delayed final result commit preserves the chosen screen and persisted data @showcase @resilience (5.2s)
+  ✓   9 [mobile-chromium] › tests/security/input.spec.ts:8:5 › Local application security boundaries › XSS-like profile name is escaped and never becomes an executable element @showcase @security (1.9s)
+  ✓  10 [mobile-chromium] › tests/security/input.spec.ts:27:5 › Local application security boundaries › corrupted persisted data produces a controlled error without deleting evidence @showcase @security (241ms)
+  ✓  11 [mobile-chromium] › tests/security/input.spec.ts:48:5 › Local application security boundaries › forged import score is rejected before replacing profile or history @showcase @security (1.9s)
+
+  11 passed (37.9s)

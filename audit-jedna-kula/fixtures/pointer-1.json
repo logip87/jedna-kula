@@ -1,0 +1,345 @@
+{
+  "player": {
+    "id": "pointer",
+    "name": "pointer",
+    "preferredRole": "puenter",
+    "preferredHand": "prawa",
+    "createdAt": "2026-05-01",
+    "level": "advanced",
+    "audience": "athlete",
+    "trainingGoal": "point"
+  },
+  "lessons": [],
+  "sessions": [
+    {
+      "id": "pointer-0",
+      "drillId": "point-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-30T11:00:00.000Z",
+      "completedAt": "2026-11-30T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        },
+        {
+          "mode": "point",
+          "distance": 7
+        }
+      ],
+      "results": [
+        {
+          "id": "pointer-0-0",
+          "mode": "point",
+          "distance": 7,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-1",
+          "mode": "point",
+          "distance": 7,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-2",
+          "mode": "point",
+          "distance": 7,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-3",
+          "mode": "point",
+          "distance": 7,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-4",
+          "mode": "point",
+          "distance": 7,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-5",
+          "mode": "point",
+          "distance": 7,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-6",
+          "mode": "point",
+          "distance": 7,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-7",
+          "mode": "point",
+          "distance": 7,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-8",
+          "mode": "point",
+          "distance": 7,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-9",
+          "mode": "point",
+          "distance": 7,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-10",
+          "mode": "point",
+          "distance": 7,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-11",
+          "mode": "point",
+          "distance": 7,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-12",
+          "mode": "point",
+          "distance": 7,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-13",
+          "mode": "point",
+          "distance": 7,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-14",
+          "mode": "point",
+          "distance": 7,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-15",
+          "mode": "point",
+          "distance": 7,
+          "result": "31–60 cm",
+          "points": 2,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-16",
+          "mode": "point",
+          "distance": 7,
+          "result": "61–100 cm",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-17",
+          "mode": "point",
+          "distance": 7,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-18",
+          "mode": "point",
+          "distance": 7,
+          "result": "0–30 cm",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "pointer-0-19",
+          "mode": "point",
+          "distance": 7,
+          "result": "Ponad 100 cm",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 30
+    }
+  ],
+  "draft": null,
+  "awards": [
+    {
+      "id": "Pierwszy trening",
+      "name": "Pierwszy trening",
+      "description": "Pierwszy trening",
+      "unlockedAt": "2026-11-30T11:20:00.000Z"
+    },
+    {
+      "id": "10 trafień",
+      "name": "10 trafień",
+      "description": "10 trafień",
+      "unlockedAt": "2026-11-30T11:20:00.000Z"
+    },
+    {
+      "id": "Puenta 30 cm",
+      "name": "Puenta 30 cm",
+      "description": "Puenta 30 cm",
+      "unlockedAt": "2026-11-30T11:20:00.000Z"
+    }
+  ],
+  "coaching": {
+    "weeklyGoals": [],
+    "xpEvents": [
+      {
+        "id": "session:pointer-0",
+        "kind": "session",
+        "points": 35,
+        "earnedAt": "2026-11-30T11:20:00.000Z"
+      }
+    ]
+  }
+}

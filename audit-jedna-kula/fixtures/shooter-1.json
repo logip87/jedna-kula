@@ -1,0 +1,345 @@
+{
+  "player": {
+    "id": "shooter",
+    "name": "shooter",
+    "preferredRole": "strzelec",
+    "preferredHand": "prawa",
+    "createdAt": "2026-05-01",
+    "level": "advanced",
+    "audience": "athlete",
+    "trainingGoal": "shoot"
+  },
+  "lessons": [],
+  "sessions": [
+    {
+      "id": "shooter-0",
+      "drillId": "shoot-basic",
+      "kind": "training",
+      "coach": {
+        "source": "manual"
+      },
+      "startedAt": "2026-11-30T11:00:00.000Z",
+      "completedAt": "2026-11-30T11:20:00.000Z",
+      "difficulty": "łatwy",
+      "targetSize": 100,
+      "boundary": 60,
+      "plan": [
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        },
+        {
+          "mode": "shoot",
+          "distance": 8
+        }
+      ],
+      "results": [
+        {
+          "id": "shooter-0-0",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Carreau",
+          "points": 5,
+          "hit": true,
+          "carreau": true,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-1",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Czyste trafienie",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-2",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Dotknięcie",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-3",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Czyste trafienie",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-4",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Carreau",
+          "points": 5,
+          "hit": true,
+          "carreau": true,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-5",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Pudło",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-6",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Carreau",
+          "points": 5,
+          "hit": true,
+          "carreau": true,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-7",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Czyste trafienie",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-8",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Dotknięcie",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-9",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Czyste trafienie",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-10",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Dotknięcie",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-11",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Pudło",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-12",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Carreau",
+          "points": 5,
+          "hit": true,
+          "carreau": true,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-13",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Pudło",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-14",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Dotknięcie",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-15",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Czyste trafienie",
+          "points": 3,
+          "hit": true,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-16",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Dotknięcie",
+          "points": 1,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-17",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Pudło",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-18",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Carreau",
+          "points": 5,
+          "hit": true,
+          "carreau": true,
+          "outside": false
+        },
+        {
+          "id": "shooter-0-19",
+          "mode": "shoot",
+          "distance": 8,
+          "result": "Pudło",
+          "points": 0,
+          "hit": false,
+          "carreau": false,
+          "outside": false
+        }
+      ],
+      "score": 45
+    }
+  ],
+  "draft": null,
+  "awards": [
+    {
+      "id": "Pierwszy trening",
+      "name": "Pierwszy trening",
+      "description": "Pierwszy trening",
+      "unlockedAt": "2026-11-30T11:20:00.000Z"
+    },
+    {
+      "id": "10 trafień",
+      "name": "10 trafień",
+      "description": "10 trafień",
+      "unlockedAt": "2026-11-30T11:20:00.000Z"
+    },
+    {
+      "id": "5 carreaux",
+      "name": "5 carreaux",
+      "description": "5 carreaux",
+      "unlockedAt": "2026-11-30T11:20:00.000Z"
+    }
+  ],
+  "coaching": {
+    "weeklyGoals": [],
+    "xpEvents": [
+      {
+        "id": "session:shooter-0",
+        "kind": "session",
+        "points": 35,
+        "earnedAt": "2026-11-30T11:20:00.000Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+Jedna Kula — naprawy po audycie bety, 7 grudnia 2026
+
+Status kodu: blokery i poprawki przed betą usunięte. Zmiany lokalne, bez publikacji.
+
+B1: atomowy zapis rewizji i stanu w IndexedDB. Nieaktualna karta oraz nieaktualny snapshot tego samego ekranu odmawiają zapisu. Import używa tej samej ochrony; konflikt nie nadpisuje również kopii odzyskiwania. Baza nadal w wersji 1; stare dane bez markerów są obsługiwane.
+F1: osobne klucze zdarzeń zapobiegają nadpisaniu kolejki między kartami, a potwierdzanie po ID nie usuwa nowych zdarzeń. Web Locks serializują wysyłkę. Timeout 10 s; awarie sieci, pamięci i samego Web Locks nie przerywają treningu. Serwer odrzuca duplikaty w tym samym dziennym pliku.
+F2: wyłącznie nazwy/wzorce ekranów, bez ID treningów i dowolnych ścieżek. Kontekst ma whitelistę. Wysyłka bez cookies i referrera. Informacja o zgodzie opisuje łączenie aktywności przez losowy identyfikator instalacji i rzeczywisty zakres pomiaru.
+D1: wycofanie zgody usuwa zdarzenia, liczniki i identyfikator oraz przerywa żądanie. Późna odpowiedź nie odtwarza kolejki; nowa zgoda ma osobną generację. Obsłużono odmowę w innej karcie.
+D2: wersja buildu wynika z hasha źródeł, zasobów, konfiguracji i lockfile. Jest widoczna w ustawieniach i formularzu. Serwer ma prywatne dzienne pliki 0600, limit 5 MB/dzień, retencję do 30 dni oraz skrypt do codziennego crona. Stary nieograniczony plik analityki jest usuwany przy migracji.
+D3: błąd startu udostępnia prywatny eksport surowych danych i kontakt, bez kasowania bazy.
+D4: dobrowolny szkic zgłoszenia przetrwa nawigację/reload, wygasa po 7 dniach, jest usuwany po sukcesie lub odznaczeniu opcji. Timeout 15 s pozwala ponowić wysyłkę. Bezpośredni e-mail pozostaje dostępny.
+D5: test geometrii czeka na właściwy numer rzutu. Progi 44 px i brak przewijania zostały zachowane. Oryginalny test przeszedł w pełnej regresji i showcase.
+L1: odczyt własnej bazy nie ma limitu importu 10 MB, nie serializuje jej do JSON i nie klonuje ponownie danych już sklonowanych przez IndexedDB. Zwykły zapis czyta tylko mały marker rewizji, zamiast dodatkowej kopii starej historii. Zachowano dotychczasowy format State; osobne rekordy sesji pozostają możliwą przyszłą optymalizacją.
+
+WERYFIKACJA
+- Vitest: 540 passed, 52 skipped.
+- Regresja mobilna: 83/83.
+- Pełny showcase z offline, security, accessibility i resilience: 91/91.
+- Ostatni smoke i scenariusze bety na końcowym buildzie: 13/13.
+- PHP: 3 kontrole składni i 7 wykonanych testów walidacji, deduplikacji, limitu i retencji. Lokalny PHP 8.5 WebAssembly, syntetyczne dane w katalogu tymczasowym; bez wiadomości do produkcji.
+- Lint, TypeScript (przez build), kontrola wygenerowanego testu i git diff --check: OK.
+- Końcowy budżet startowego JS: 469073 / 475000 B; gzip 152686 B.
+- Pomiar podczas napraw: mediana startu Dzisiaj 1268 ms, 3 próby istniejącym skryptem, CPU x4, RTT 100 ms, 200 kB/s, gzip, SW wyłączony.
+- Aktualizacja rzeczywistego starego buildu do nowego zachowała historię i szkic, a potem udostępniła treningi offline.
+- Nie dodano projektów Playwright ani macierzy urządzeń. Testy PHP dodano do istniejącego CI przez npm run qa:php.
+
+PRZED PUBLIKACJĄ
+1. Na hostingu ustawić prywatny JEDNA_KULA_ANALYTICS_DIR i codzienny cron uruchamiający scripts/cleanup-analytics.php z tą samą zmienną. Czyści dane również bez ruchu. Instrukcje są w README.
+2. Potwierdzić rzeczywiste doręczenie kontrolowanego zgłoszenia i instalację/uruchomienie z ikony na fizycznym telefonie. Testy lokalne nie zastępują tych dwóch kontroli.
+3. Podczas przejścia ze starego wydania zamknąć karty działające jeszcze na dawnym kodzie; dawne wydania nie mają kontroli rewizji. Nie usuwać danych witryny.
+
+Pierwotny raport NO-GO pozostaje zapisem stanu sprzed poprawek. Logi w tym katalogu dokumentują naprawioną wersję.
