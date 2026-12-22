@@ -199,6 +199,13 @@ test("first contact: experienced player changes discipline and distance without 
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Strzał", exact: true }).click();
+  const help = page.getByText("Jak ćwiczyć?", { exact: true });
+  const scoring = page.getByText(
+    /Samo dotknięcie daje 1 punkt, ale nie jest trafieniem/,
+  );
+  await help.click();
+  await expect(scoring).toBeVisible();
+  await help.click();
   await page.getByLabel("Odległość", { exact: true }).selectOption("8");
   await page
     .getByRole("button", { name: "ZACZNIJ TRENING", exact: true })
@@ -209,9 +216,7 @@ test("first contact: experienced player changes discipline and distance without 
   expect(draft.plan.every((a) => a.mode === "shoot" && a.distance === 8)).toBe(
     true,
   );
-  await expect(
-    page.getByText(/Samo dotknięcie daje 1 punkt, ale nie jest trafieniem/),
-  ).toBeVisible();
+  await expect(scoring).toHaveCount(0);
   for (const result of [
     "Carreau +5 pkt",
     "Czyste trafienie +3 pkt",
