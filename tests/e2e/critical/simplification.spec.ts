@@ -106,7 +106,7 @@ test.describe("remaining simplification stages", { tag: "@showcase" }, () => {
       page.getByRole("heading", { name: "Twoje dane", exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole("checkbox", { name: "Zbieraj anonimowe dane o użyciu" }),
+      page.getByRole("checkbox", { name: "Zbieraj dane o użyciu" }),
     ).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Pokaż lokalne liczniki" }),

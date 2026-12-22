@@ -290,7 +290,7 @@ test.describe("long-term training improvements", { tag: "@showcase" }, () => {
     await expect(start).toBeInViewport({ ratio: 1 });
     expect(await firstVisit.evaluate(() => window.scrollY)).toBe(0);
     await expect(
-      firstVisit.getByRole("region", { name: "Anonimowa analityka beta" }),
+      firstVisit.getByRole("region", { name: "Opcjonalny pomiar użycia" }),
     ).toHaveCount(0);
     await expect(
       firstVisit.getByRole("region", { name: "Uzupełnij profil" }),

@@ -2,7 +2,38 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
+// Reproducible for the same sources; a changed build is visible in diagnostics.
+function releaseVersion() {
+  const hash = createHash("sha256");
+  const scan = (directory: string) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true }).sort(
+      (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0),
+    )) {
+      const path = `${directory}/${entry.name}`;
+      if (entry.isDirectory()) scan(path);
+      else {
+        hash.update(path);
+        hash.update(readFileSync(path));
+      }
+    }
+  };
+  scan("src");
+  scan("public");
+  for (const file of [
+    "package.json",
+    "package-lock.json",
+    "index.html",
+    "vite.config.ts",
+  ])
+    hash.update(readFileSync(file));
+  return `1.0.0-beta.${hash.digest("hex").slice(0, 12)}`;
+}
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_APP_VERSION": JSON.stringify(releaseVersion()),
+  },
   build: { manifest: true },
   plugins: [
     react(),

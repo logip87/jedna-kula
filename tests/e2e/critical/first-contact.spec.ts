@@ -17,7 +17,7 @@ test("first contact: beginner starts without setup gates and understands the sav
     page.getByRole("region", { name: "Uzupełnij profil" }),
   ).toHaveCount(0);
   await expect(
-    page.getByRole("region", { name: "Anonimowa analityka beta" }),
+    page.getByRole("region", { name: "Opcjonalny pomiar użycia" }),
   ).toHaveCount(0);
   const start = page.getByRole("button", {
     name: "ZACZNIJ TRENING",
@@ -42,7 +42,7 @@ test("first contact: beginner starts without setup gates and understands the sav
   await start.click();
   await expect(page.getByText(/Zmierz odległość kuli od świnki/)).toBeVisible();
   await expect(
-    page.getByRole("region", { name: "Anonimowa analityka beta" }),
+    page.getByRole("region", { name: "Opcjonalny pomiar użycia" }),
   ).toHaveCount(0);
   for (const result of [
     "0–30 cm +3 pkt",

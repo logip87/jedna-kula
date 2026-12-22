@@ -102,6 +102,7 @@ import {
 } from "./features/development/model";
 import { BackupControls } from "./features/coaching/BackupControls";
 import { serializeBackup, downloadBackup } from "./features/coaching/backup";
+import { appVersion } from "./version";
 import {
   modeNames,
   recommendation,
@@ -2657,6 +2658,7 @@ export function SettingsPage() {
     <>
       <Back to="/more" />
       <Heading title="Ustawienia" />
+      <p className="muted small">Wersja aplikacji: {appVersion}</p>
       <InstallHelp />
       <section aria-labelledby="data-title">
         <h2 id="data-title">Twoje dane</h2>

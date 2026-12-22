@@ -18,11 +18,12 @@ export function AnalyticsConsent() {
   const [visible, setVisible] = useState(() => !measurementChoiceMade());
   if (!visible) return null;
   return (
-    <section className="notice" aria-label="Anonimowa analityka beta">
+    <section className="notice" aria-label="Opcjonalny pomiar użycia">
       <p>
-        Podczas testów zbieramy anonimowe informacje o użyciu aplikacji, aby
-        poprawiać jej działanie. Nie zbieramy wyników treningowych ani danych
-        osobowych.
+        Czy chcesz pomóc w testach, udostępniając zdarzenia o użyciu aplikacji?
+        Losowy identyfikator pozwala połączyć aktywność tej samej instalacji.
+        Nie wysyłamy profilu, wyników ani identyfikatorów treningów. Zdarzenia
+        przechowujemy do 30 dni. Wybór zmienisz w ustawieniach.
       </p>
       <button
         className="secondary"
@@ -32,7 +33,7 @@ export function AnalyticsConsent() {
           setVisible(false);
         }}
       >
-        Pomóż anonimowo
+        Włącz pomiar użycia
       </button>
       <button
         className="text-link"
@@ -284,28 +285,30 @@ export function MeasurementSettings() {
   const [enabled, setEnabled] = useState(measurementEnabled);
   return (
     <section className="card config">
-      <h2>Anonimowy pomiar użycia w becie</h2>
+      <h2>Opcjonalny pomiar użycia w becie</h2>
       <p>
-        Opcjonalne, anonimowe zdarzenia o otwarciach i użyciu modułów. Bez
-        imienia, wieku, profilu, wyników, historii, e-maila, lokalizacji i
-        fingerprintingu. Losowy identyfikator służy wyłącznie do odróżniania
-        anonimowej instalacji; zdarzenia wysyłamy do Jednej Kuli po odzyskaniu
-        sieci.
+        Opcjonalne zdarzenia o otwarciach i użyciu modułów. Bez imienia, wieku,
+        profilu, wyników, historii, e-maila, lokalizacji i fingerprintingu.
+        Losowy identyfikator pozwala połączyć aktywność tej samej instalacji.
+        Wysyłamy nazwę ekranu, czas, wersję aplikacji, typ urządzenia i rodzaj
+        użytej funkcji. Zdarzenia wysyłamy do Jednej Kuli po odzyskaniu sieci i
+        przechowujemy do 30 dni. Lokalne liczniki obejmują do 90 dni. Logi
+        hostingu są odrębne od tego pomiaru.
       </p>
       <label className="checkbox">
         <input
           type="checkbox"
           checked={enabled}
           onChange={(e) => {
-            enableMeasurement(e.target.checked);
-            setEnabled(e.target.checked);
+            setEnabled(enableMeasurement(e.target.checked));
           }}
         />
-        Zbieraj anonimowe dane o użyciu
+        Zbieraj dane o użyciu
       </label>
       <p className="muted small">
-        Wyłączenie usuwa lokalną kolejkę i liczniki. Nie są częścią kopii
-        treningów.
+        Wyłączenie usuwa lokalną kolejkę, identyfikator i liczniki. Wcześniej
+        wysłane zdarzenia wygasają po okresie przechowywania. Nie są częścią
+        kopii treningów.
       </p>
       <Link className="secondary" to="/">
         Wróć do treningu

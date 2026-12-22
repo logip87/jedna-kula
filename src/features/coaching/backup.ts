@@ -574,6 +574,11 @@ export function parseBackup(raw: string): State {
   )
     throw new Error("Nieobsługiwana wersja kopii. Dane nie zostały zmienione.");
   const data = versioned ? envelope.data : parsed;
+  return structuredClone(validateStoredState(data));
+}
+// IndexedDB already returns a detached structured clone. Its data is not an
+// uploaded file: validate it without a JSON round trip or the import size cap.
+export function validateStoredState(data: unknown): State {
   stateValidator(data, "dane");
   const state = data as State;
   if (new Set(state.sessions.map((s) => s.id)).size !== state.sessions.length)
@@ -698,7 +703,7 @@ export function parseBackup(raw: string): State {
     !/^\d{4}-\d{2}-\d{2}$/.test(coaching.competition.date)
   )
     fail("data zawodów");
-  return structuredClone(state);
+  return state;
 }
 export function downloadBackup(
   content: string,

@@ -205,6 +205,9 @@ test.describe("field training P1", { tag: "@showcase" }, () => {
         .click();
       clicks++;
       for (let i = 0; i < 20; i++) {
+        await expect(
+          page.getByText(`STRZAŁ ${i + 1} / 20`, { exact: true }),
+        ).toBeVisible();
         await inThumbView(page, page.locator(".precision-scores button"));
         await expect(
           page.getByRole("button", { name: "Gotowy do strzału", exact: true }),

@@ -52,6 +52,7 @@ import {
   flushAnalytics,
   trackEvent,
   transitionEvents,
+  syncAnalyticsConsent,
 } from "./features/product/analytics";
 import { AnalyticsConsent } from "./features/product/Product";
 import { awardSituations } from "./features/situations/model";
@@ -77,7 +78,8 @@ import {
 } from "lucide-react";
 import { registerSW } from "virtual:pwa-register";
 import { awardAchievements, type State } from "./domain";
-import { repository } from "./storage";
+import { repository, StaleStateError } from "./storage";
+import { DataRecovery } from "./DataRecovery";
 import { awardDevelopment } from "./features/development/model";
 import "./styles.css";
 import { Context } from "./app-context";
@@ -118,6 +120,7 @@ function App() {
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
   const [error, setError] = useState("");
+  const [conflict, setConflict] = useState(false);
   const [offline, setOffline] = useState(!navigator.onLine);
   const [update, setUpdate] = useState<
     ((reload?: boolean) => Promise<void>) | null
@@ -141,6 +144,11 @@ function App() {
     };
     window.addEventListener("online", on);
     window.addEventListener("offline", on);
+    const consentChanged = (event: StorageEvent) => {
+      if (!event.key || event.key.startsWith("jedna-kula-analytics-"))
+        syncAnalyticsConsent();
+    };
+    window.addEventListener("storage", consentChanged);
     const updater: (reload?: boolean) => Promise<void> = registerSW({
       onNeedRefresh: () => {
         if (updater) setUpdate(() => updater!);
@@ -149,10 +157,11 @@ function App() {
     return () => {
       window.removeEventListener("online", on);
       window.removeEventListener("offline", on);
+      window.removeEventListener("storage", consentChanged);
     };
   }, []);
   async function save(next: State, restoring = false) {
-    if (lock.current) return false;
+    if (lock.current || conflict) return false;
     lock.current = true;
     setBusy(true);
     try {
@@ -162,13 +171,18 @@ function App() {
           ? next
           : awardDevelopment(state!, awardSituations(state!, next)),
       );
-      if (restoring) await repository.restore(awarded);
-      else await repository.save(awarded);
+      if (restoring) await repository.restore(awarded, state!);
+      else await repository.save(awarded, state!);
       if (!restoring && state) transitionEvents(state, awarded);
       setState(awarded);
       setError("");
       return true;
-    } catch {
+    } catch (failure) {
+      if (failure instanceof StaleStateError) {
+        setConflict(true);
+        setError(failure.message);
+        return false;
+      }
       setError(
         "Nie udało się zapisać danych. Zwolnij miejsce i spróbuj ponownie. Twoja praca pozostaje otwarta; spróbuj zapisać ponownie.",
       );
@@ -184,6 +198,7 @@ function App() {
         <CircleDot size={40} />
         <h1>Jedna kula</h1>
         <p>{error || "Przygotowujemy Twój trening…"}</p>
+        {error && <DataRecovery />}
       </div>
     );
   const nav = [
@@ -199,7 +214,12 @@ function App() {
     route.pathname.startsWith("/history");
   return (
     <Context.Provider
-      value={{ state, save, restore: (next) => save(next, true), busy }}
+      value={{
+        state,
+        save,
+        restore: (next) => save(next, true),
+        busy: busy || conflict,
+      }}
     >
       <div className="app-shell">
         <a className="skip-link" href="#main-content">
@@ -251,16 +271,27 @@ function App() {
           {error && (
             <div className="error" role="alert">
               {error}
+              {conflict && (
+                <button className="secondary" onClick={() => location.reload()}>
+                  Wczytaj aktualne dane
+                </button>
+              )}
             </div>
           )}
-          {update && !state.draft && (
-            <div className="notice">
-              Nowa wersja jest gotowa.{" "}
-              <button className="secondary" onClick={() => void update(true)}>
-                Odśwież aplikację
-              </button>
-            </div>
-          )}
+          {update &&
+            !busy &&
+            !state.draft &&
+            !state.coaching?.practiceDraft &&
+            !state.adventure?.precisionDraft &&
+            !state.adventure?.duelDraft &&
+            !state.situations?.matchDraft && (
+              <div className="notice">
+                Nowa wersja jest gotowa.{" "}
+                <button className="secondary" onClick={() => void update(true)}>
+                  Odśwież aplikację
+                </button>
+              </div>
+            )}
           <main id="main-content" tabIndex={-1}>
             <ScreenBoundary key={route.pathname}>
               <Suspense fallback={<p role="status">Wczytywanie ekranu…</p>}>

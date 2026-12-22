@@ -1,16 +1,38 @@
-import { useState, useRef, type FormEvent } from "react";
+import { useState, useRef, useEffect, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Send } from "lucide-react";
 import { trackEvent } from "../product/analytics";
+import { readFeedbackDraft, saveFeedbackDraft } from "./draft";
+import { appVersion } from "../../version";
 
 export function Feedback() {
-  const [kind, setKind] = useState("idea");
-  const [message, setMessage] = useState("");
-  const [email, setEmail] = useState("");
+  const [savedDraft] = useState(readFeedbackDraft);
+  const [kind, setKind] = useState(savedDraft?.kind ?? "idea");
+  const [message, setMessage] = useState(savedDraft?.message ?? "");
+  const [email, setEmail] = useState(savedDraft?.email ?? "");
+  const [remember, setRemember] = useState(!!savedDraft);
+  const [draftError, setDraftError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const locked = useRef(false);
+  const request = useRef<AbortController | null>(null);
+  useEffect(() => {
+    setDraftError(
+      !saveFeedbackDraft(remember ? { kind, message, email } : null),
+    );
+  }, [remember, kind, message, email]);
+  useEffect(() => () => request.current?.abort(), []);
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if ((!remember || draftError) && (message || email)) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [remember, message, email, draftError]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (locked.current) return;
@@ -30,10 +52,14 @@ export function Feedback() {
     );
     locked.current = true;
     setBusy(true);
+    const controller = new AbortController();
+    request.current = controller;
+    const timer = setTimeout(() => controller.abort(), 15_000);
     try {
       const tokenResponse = await fetch("/api/feedback.php", {
         cache: "no-store",
         credentials: "same-origin",
+        signal: controller.signal,
       });
       if (!tokenResponse.ok)
         throw new Error(
@@ -47,6 +73,7 @@ export function Feedback() {
       const response = await fetch("/api/feedback.php", {
         method: "POST",
         credentials: "same-origin",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           kind,
@@ -67,15 +94,20 @@ export function Feedback() {
       trackEvent("feedback_submit", { module: "feedback" });
       setMessage("");
       setEmail("");
+      saveFeedbackDraft(null);
     } catch (failure) {
       setError(
-        failure instanceof TypeError || failure instanceof SyntaxError
-          ? "Nie udało się połączyć z serwerem. Treść pozostaje w formularzu — spróbuj ponownie."
-          : failure instanceof Error
-            ? failure.message
-            : "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
+        controller.signal.aborted
+          ? "Serwer nie potwierdził wysyłki w ciągu 15 sekund. Treść pozostaje w formularzu; możesz spróbować ponownie lub napisać e-mail."
+          : failure instanceof TypeError || failure instanceof SyntaxError
+            ? "Nie udało się połączyć z serwerem. Treść pozostaje w formularzu — spróbuj ponownie."
+            : failure instanceof Error
+              ? failure.message
+              : "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
       );
     } finally {
+      clearTimeout(timer);
+      if (request.current === controller) request.current = null;
       locked.current = false;
       setBusy(false);
     }
@@ -150,10 +182,33 @@ export function Feedback() {
               <input name="website" tabIndex={-1} autoComplete="off" />
             </label>
           </div>
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={remember}
+              disabled={busy}
+              onChange={(event) => setRemember(event.target.checked)}
+            />
+            Zachowaj szkic zgłoszenia na tym urządzeniu
+          </label>
+          <p className="muted small">
+            Po zaznaczeniu treść i e-mail zostaną zapisane lokalnie do 7 dni
+            oraz usunięte po wysłaniu lub wyłączeniu tej opcji. Bez zaznaczenia
+            opuszczenie formularza usuwa treść.
+          </p>
+          {draftError && (
+            <p role="alert">
+              Nie udało się zachować szkicu. Pozostaw formularz otwarty albo
+              skopiuj treść przed wyjściem.
+            </p>
+          )}
           <p className="muted small">
             Wyślemy treść zgłoszenia i podany e-mail na{" "}
             <b>p.logasz@gmail.com</b>. Nie dołączamy profilu ani wyników
             treningów.
+          </p>
+          <p className="muted small">
+            Wersja aplikacji: {appVersion}. Możesz podać ją w opisie problemu.
           </p>
           {error && (
             <p className="error" role="alert">
@@ -164,6 +219,9 @@ export function Feedback() {
             <Send size={20} />
             {busy ? "Wysyłanie…" : "Wyślij"}
           </button>
+          <a href="mailto:p.logasz@gmail.com">
+            Kontakt e-mail: p.logasz@gmail.com
+          </a>
         </form>
       )}
     </div>

@@ -54,6 +54,7 @@ describe.each<Mode>(["point", "shoot", "lob", "target", "boundary"])(
       expect(repeated.coaching?.xpEvents).toEqual(saved.coaching?.xpEvents);
       expect(repeated.awards).toEqual(saved.awards);
       const repo = createRepository(name);
+      expect(await repo.load()).toEqual(restored);
       await repo.save(saved);
       await repo.save(repeated);
       const final = await createRepository(name).load();

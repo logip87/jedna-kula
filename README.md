@@ -154,6 +154,18 @@ Podgląd: http://localhost:4173. Instalacja na telefonie wymaga HTTPS. Playwrigh
 
 ## Technologia i dokumentacja
 
+### Ochrona danych i pomiar w becie
+
+Zapis i import sprawdzają rewizję danych w jednej transakcji IndexedDB. Nieaktualna karta odmawia zapisu i proponuje wczytanie bieżących danych. Baza pozostaje w wersji 1; stare dane bez rewizji otrzymują ją przy pierwszym zapisie. Po aktualizacji należy zamknąć karty działające jeszcze na starszym kodzie — dawne wydania nie mają tej ochrony. Nie wolno usuwać danych witryny podczas aktualizacji.
+
+Walidacja własnej bazy nie korzysta z limitu pliku importu 10 MB ani konwersji całej historii do JSON. W razie błędu odczytu ekran startowy umożliwia pobranie surowej prywatnej kopii i kontakt z pomocą. Taki plik służy odzyskiwaniu, a nie zwykłemu importowi.
+
+Pomiar jest domyślnie wyłączony. Zgoda obejmuje losowy identyfikator instalacji, nazwę ekranu bez ID rekordu, czas, wersję buildu, typ urządzenia oraz dozwolony kontekst funkcji. Żądania analityki pomijają cookies i referrer. Każde zdarzenie ma własny klucz kolejki; potwierdzana jest konkretna partia. Web Locks serializują wysyłkę między kartami, a timeout wynosi 10 sekund. Wycofanie zgody przerywa żądanie i usuwa lokalne zdarzenia, liczniki oraz identyfikator. Zdarzenia i kolejka obejmują maksymalnie 30 dni; lokalne liczniki — 90 dni. Kod aplikacji nie wysyła profilu ani wyników. Logi hostingu pozostają osobną konfiguracją operatora.
+
+Serwer zapisuje dzienne pliki NDJSON poza katalogiem publicznym, z uprawnieniami 0600, limitem 5 MB dziennie oraz usuwaniem plików poza oknem retencji przy przyjmowaniu zdarzeń. Powtórzenie eventId w tym samym dziennym pliku nie dodaje drugiego wpisu. Historyczny nieograniczony plik `events.ndjson` jest usuwany przy przejściu na ten mechanizm. Przed włączeniem pomiaru na hostingu ustaw `JEDNA_KULA_ANALYTICS_DIR` poza katalogiem publicznym i dodaj codzienne zadanie cron uruchamiające `scripts/cleanup-analytics.php` z tą samą zmienną, aby retencja działała również bez ruchu. Skrypt jest narzędziem operatora; nie publikuj go jako strony WWW. Konfiguracja crona i faktyczne doręczenie poczty wymagają sprawdzenia na hostingu.
+
+Testy regresji bety są częścią istniejącego projektu `mobile-chromium`; nie wymagają dodatkowych konfiguracji Playwright. Testy PHP można uruchomić przez `php tests/server/analytics.php <przypadek>` dla `accepted`, `duplicate`, `private-path`, `private-context`, `expired-event`, `full` i `cleanup`. Używają wyłącznie syntetycznych danych w katalogu tymczasowym.
+
 React · TypeScript · Vite · Tailwind CSS · React Router · IndexedDB (`idb`) · Workbox · Vitest · Playwright · axe-core.
 
 - [Strategia testów i ryzyka](docs/TEST_STRATEGY.md)
