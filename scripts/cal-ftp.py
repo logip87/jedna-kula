@@ -81,10 +81,12 @@ def verify():
         raise RuntimeError("Brak buildu do porównania.")
     checked = 0
     for path in sorted(dist.rglob("*")):
-        # PHP executes on the server; .htaccess must not be publicly readable.
-        if not path.is_file() or path.name.startswith(".") or path.suffix == ".php":
+        relative = path.relative_to(dist)
+        # PHP executes on the server; hidden files and directories (including
+        # Vite's .vite/manifest.json) must not be publicly readable.
+        if not path.is_file() or any(part.startswith(".") for part in relative.parts) or path.suffix == ".php":
             continue
-        relative = path.relative_to(dist).as_posix()
+        relative = relative.as_posix()
         url = SITE_URL.rstrip("/") + "/" + urllib.parse.quote(relative, safe="/")
         request = urllib.request.Request(
             url + "?deploy-check=" + uuid.uuid4().hex,

@@ -21,7 +21,7 @@ Workflow `.github/workflows/quality.yml` publikuje po push do `main`, również 
 
 Job buduje commit, dla którego przeszły testy, i wykonuje istniejący algorytm backup → assets → .htaccess → index.html → sw.js. Renaming jest atomowy dla pojedynczego pliku; całe wieloplikowe wdrożenie nie jest atomowe. Nowy push nie anuluje aktywnego przebiegu `main`; concurrency dopuszcza tylko jedno wdrożenie produkcyjne naraz. Oczekujące przebiegi mogą zostać zastąpione nowszymi zgodnie z concurrency GitHub.
 
-Po wysyłce `python3 scripts/cal-ftp.py verify` porównuje SHA-256 wszystkich statycznych plików buildu przez HTTPS oraz sprawdza `/lessons`, `/training`, `/rules`. PHP i ukryte pliki są wyłączone z HTTP porównania: PHP jest wykonywane, a `.htaccess` nie powinien być publicznie czytelny. To kontrola zgodności publikacji, nie pełny test produkcyjnego UI ani aktualizacji PWA na fizycznym urządzeniu.
+Po wysyłce `python3 scripts/cal-ftp.py verify` porównuje SHA-256 wszystkich statycznych plików buildu przez HTTPS oraz sprawdza `/lessons`, `/training`, `/rules`. PHP oraz pliki w ukrytych katalogach i ukryte pliki są wyłączone z HTTP porównania: PHP jest wykonywane, a `.htaccess` i metadane `.vite/manifest.json` nie powinny być publicznie czytelne. To kontrola zgodności publikacji, nie pełny test produkcyjnego UI ani aktualizacji PWA na fizycznym urządzeniu.
 
 Backup jest zachowywany jako artefakt `production-backup-<sha>-<attempt>` przez 14 dni, także po failure. Nie zawiera hasła FTPS ani danych treningowych z urządzeń. Sprawdź kompletność kopii: jeśli błąd nastąpił podczas pobierania backupu, kopia może być niepełna, lecz skrypt nie rozpoczął jeszcze wysyłki. Po częściowej wysyłce nie uruchamiamy ślepego retry; należy sprawdzić log i stronę.
 
@@ -63,3 +63,7 @@ W katalogu projektu uruchom `npm run build`. Folder `dist` zawiera gotową stron
 
 Instrukcja FTP cal.pl: https://www.cal.pl/pomoc/jak-polaczyc-sie-z-serwerem-przez-ftp/
 Certyfikaty SSL cal.pl: https://www.cal.pl/certyfikatyssl
+
+### Testy weryfikatora publikacji
+
+`python3 -B -m unittest discover -s tests/server -p 'test_deploy_verify.py'` sprawdza pomijanie chronionych metadanych, porównanie publicznych plików, wykrycie błędnego SPA fallback i wymóg HTTPS. Testy używają katalogu tymczasowego oraz podstawionych odpowiedzi; nie łączą się z hostingiem ani FTPS. Uruchamia je job quality-gate.
