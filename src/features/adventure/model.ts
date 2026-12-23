@@ -1,6 +1,7 @@
 import { trainingRecommendations, weaknesses } from "../coaching/model";
 import {
   boundaryDistance,
+  scoringChoices,
   isCompleteSession,
   type State,
   type Session,
@@ -23,6 +24,7 @@ export interface PrecisionRound {
   timed: boolean;
 }
 export interface Duel {
+  shootScoring?: "three-point";
   id: string;
   startedAt: string;
   completedAt?: string;
@@ -244,7 +246,7 @@ export function addDuelScore(duel: Duel, points: number): Duel {
   if (
     duel.completedAt ||
     duel.scores.length >= duel.rounds * 2 ||
-    !(duel.mode === "point" ? [0, 1, 2, 3] : [0, 1, 3, 5]).includes(points)
+    !scoringChoices(duel.mode, duel.shootScoring).some((outcome) => outcome.points === points)
   )
     throw new Error("Nieprawidłowy wynik wyzwania");
   const result = {

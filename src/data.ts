@@ -105,7 +105,7 @@ export const drills: Drill[] = [
     description:
       "Zapisuj trafienia na stałym dystansie i sprawdzaj powtarzalność strzału.",
     instructions:
-      "Ustaw kulę na wybranej odległości. Carreau: Twoja kula zostaje w miejscu celu (5 pkt). Czyste trafienie usuwa cel (3 pkt). Dotknięcie bez usunięcia: 1 pkt.",
+      "Ustaw kulę na wybranej odległości. Carreau: 3 pkt. Trafienie z nieba: 2 pkt. Dotknięcie po ziemi: 1 pkt. Chybienie: 0 pkt.",
     mode: "shoot",
     distances,
     attempts: 6,
@@ -145,7 +145,7 @@ export const drills: Drill[] = [
     category: "Strzał",
     description: "Twoje zadanie: 3 trafienia na 5 prób.",
     instructions:
-      "Spróbuj uzyskać 3 czyste trafienia lub carreaux w 5 próbach. Jeśli się nie uda, możesz powtórzyć serię. Dotknięcie nie liczy się jako trafienie.",
+      "Spróbuj uzyskać 3 trafienia z nieba lub carreaux w 5 próbach. Jeśli się nie uda, możesz powtórzyć serię. Dotknięcie nie liczy się jako trafienie.",
     mode: "shoot",
     distances,
     attempts: 5,

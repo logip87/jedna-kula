@@ -97,7 +97,7 @@ test.describe("medium-value corrections", { tag: "@showcase" }, () => {
       .click();
     for (let i = 0; i < 6; i++)
       await page
-        .getByRole("button", { name: "Czyste trafienie +3 pkt", exact: true })
+        .getByRole("button", { name: "Trafienie z nieba +2 pkt", exact: true })
         .click();
     await page
       .getByRole("button", { name: "Zapisz wynik", exact: true })

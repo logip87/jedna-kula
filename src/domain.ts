@@ -97,6 +97,7 @@ export interface Attempt extends PlannedThrow {
   hit: boolean;
   carreau: boolean;
   outside: boolean;
+  shootScoring?: "three-point";
   landingHit?: boolean;
   decision?: string;
   decisionReview?: import("./features/situations/throw-scenarios").DecisionReview;
@@ -221,8 +222,24 @@ export const choices: Record<
     { label: "Ponad 100 cm od świnki", points: 0, hit: false },
   ],
 };
+export const currentChoices: typeof choices = {
+  ...choices,
+  shoot: [
+    { label: "Carreau", points: 3, hit: true, carreau: true },
+    { label: "Trafienie z nieba", points: 2, hit: true },
+    { label: "Dotknięcie po ziemi", points: 1, hit: false },
+    { label: "Chybienie", points: 0, hit: false },
+  ],
+};
+
+export const scoringChoices = (mode: Mode, shootScoring?: "three-point") =>
+  shootScoring ? currentChoices[mode] : choices[mode];
+
+export const attemptMaxPoints = (attempt: Attempt) =>
+  Math.max(...scoringChoices(attempt.mode, attempt.shootScoring).map((outcome) => outcome.points));
+
 export const maxPoints = (mode: Mode) =>
-  Math.max(...choices[mode].map((c) => c.points));
+  Math.max(...currentChoices[mode].map((c) => c.points));
 export const percent = (n: number, d: number) =>
   d ? Math.round((n / d) * 100) : 0;
 export function successfulAttempt(a: Attempt): boolean {
@@ -318,7 +335,7 @@ export function summarize(s: Session) {
       accuracy: percent(r.filter(successfulAttempt).length, r.length),
       score: percent(
         r.reduce((a, x) => a + x.points, 0),
-        r.reduce((a, x) => a + maxPoints(x.mode), 0),
+        r.reduce((a, x) => a + attemptMaxPoints(x), 0),
       ),
       attempts: r.length,
     };
@@ -328,7 +345,7 @@ export function summarize(s: Session) {
     points: s.results.reduce((a, x) => a + x.points, 0),
     percentage: percent(
       s.results.reduce((a, x) => a + x.points, 0),
-      s.results.reduce((a, x) => a + maxPoints(x.mode), 0),
+      s.results.reduce((a, x) => a + attemptMaxPoints(x), 0),
     ),
     hits: s.results.filter(successfulAttempt).length,
     misses: s.results.filter((x) => !successfulAttempt(x)).length,

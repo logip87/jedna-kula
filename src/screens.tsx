@@ -82,7 +82,7 @@ import { drills, lessons } from "./data";
 import {
   boundaryDistance,
   isCompletedTraining,
-  choices,
+  currentChoices,
   makePlan,
   summarize,
   stats,
@@ -504,7 +504,7 @@ export function Detail() {
           <details className="scoring-details">
             <summary>Jak liczymy punkty?</summary>
             <ul className="scoring">
-              {choices[d.mode].map((c) => (
+              {currentChoices[d.mode].map((c) => (
                 <li key={c.label}>
                   <span>{c.label}</span>
                   <b>{c.points} pkt</b>
@@ -874,12 +874,13 @@ export function Active() {
   );
   async function record(index: number) {
     if (!item) return;
-    const c = choices[mode][index];
+    const c = currentChoices[mode][index];
     const a = {
       ...item,
       mode,
       id: crypto.randomUUID(),
       result: c.label,
+      ...(mode === "shoot" ? { shootScoring: "three-point" as const } : {}),
       points: c.points,
       hit: c.hit,
       carreau: !!c.carreau,
@@ -1224,7 +1225,7 @@ export function Active() {
             )}
 
             <div className="result-grid">
-              {choices[mode].map((c, i) => (
+              {currentChoices[mode].map((c, i) => (
                 <button
                   key={c.label}
                   disabled={

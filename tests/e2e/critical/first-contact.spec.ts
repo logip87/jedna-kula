@@ -218,12 +218,12 @@ test("first contact: experienced player changes discipline and distance without 
   );
   await expect(scoring).toHaveCount(0);
   for (const result of [
-    "Carreau +5 pkt",
-    "Czyste trafienie +3 pkt",
-    "Dotknięcie +1 pkt",
-    "Pudło +0 pkt",
-    "Czyste trafienie +3 pkt",
-    "Pudło +0 pkt",
+    "Carreau +3 pkt",
+    "Trafienie z nieba +2 pkt",
+    "Dotknięcie po ziemi +1 pkt",
+    "Chybienie +0 pkt",
+    "Trafienie z nieba +2 pkt",
+    "Chybienie +0 pkt",
   ]) {
     await page.getByRole("button", { name: result, exact: true }).click();
   }
@@ -231,7 +231,7 @@ test("first contact: experienced player changes discipline and distance without 
     page.getByText("3/6 trafień (50%)", { exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByText("Punkty: 12/30 · 40% możliwych punktów", { exact: true }),
+    page.getByText("Punkty: 8/18 · 44% możliwych punktów", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Zapisz wynik", exact: true }).click();
   await expect(

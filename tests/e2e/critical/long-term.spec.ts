@@ -167,7 +167,7 @@ test.describe("long-term training improvements", { tag: "@showcase" }, () => {
       expect(draft.results).toEqual([]);
       // Completing the alternative breaks the loop rather than repeating the same offer.
       const result =
-        mode === "shoot" ? "Czyste trafienie +3 pkt" : "0–30 cm +3 pkt";
+        mode === "shoot" ? "Trafienie z nieba +2 pkt" : "0–30 cm +3 pkt";
       for (let i = 0; i < draft.plan.length; i++)
         await page.getByRole("button", { name: result, exact: true }).click();
       await page

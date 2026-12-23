@@ -6,6 +6,7 @@ import {
   isCompletedTraining,
   makePlan,
   maxPoints,
+  currentChoices,
   stats,
   summarize,
   type Attempt,
@@ -387,8 +388,8 @@ describe("calculation audit: score matrix and mathematical invariants", () => {
       outside: 1,
     });
   });
-  const cases = (Object.keys(choices) as Mode[]).flatMap((mode) =>
-    choices[mode].flatMap((choice, index) =>
+  const cases = (Object.keys(currentChoices) as Mode[]).flatMap((mode) =>
+    currentChoices[mode].flatMap((choice, index) =>
       [1, 6, 10, 20].map((n) => ({ mode, choice, index, n })),
     ),
   );
@@ -397,6 +398,7 @@ describe("calculation audit: score matrix and mathematical invariants", () => {
     s.results = s.results.map((a) => ({
       ...a,
       result: choice.label,
+      ...(mode === "shoot" ? { shootScoring: "three-point" as const } : {}),
       points: choice.points,
       hit: choice.hit,
       carreau: !!choice.carreau,
@@ -436,7 +438,8 @@ describe("calculation audit: score matrix and mathematical invariants", () => {
         const results: Attempt[] = plan.map((p, i) => ({
           ...p,
           id: String(i),
-          result: choices[p.mode][0].label,
+          result: currentChoices[p.mode][0].label,
+          ...(p.mode === "shoot" ? { shootScoring: "three-point" as const } : {}),
           points: maxPoints(p.mode),
           hit: true,
           carreau: p.mode === "shoot",
