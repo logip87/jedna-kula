@@ -9,7 +9,9 @@ import os
 import ssl
 import subprocess
 import sys
+import time
 import uuid
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -72,6 +74,34 @@ def upload(ftp):
     print(f"Publikacja zakończona: {len(files)} plików. Zachowano stare zasoby.")
 
 
+class VerificationError(RuntimeError):
+    """A safe, actionable error from a public HTTPS check."""
+
+
+def verify_resource(route, expected, mismatch):
+    url = SITE_URL.rstrip("/") + route
+    for attempt in range(3):
+        request = urllib.request.Request(
+            url + "?deploy-check=" + uuid.uuid4().hex,
+            headers={"Cache-Control": "no-cache"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                if hashlib.sha256(response.read()).digest() == expected:
+                    return
+            reason = mismatch + route
+        except urllib.error.HTTPError as error:
+            reason = f"HTTPS {error.code}: {route}"
+            if error.code not in (404, 408, 429, 500, 502, 503, 504):
+                raise VerificationError(reason) from None
+        except (urllib.error.URLError, TimeoutError) as error:
+            reason = f"Brak odpowiedzi HTTPS ({type(error).__name__}): {route}"
+        if attempt < 2:
+            print(f"{reason}. Ponawiam weryfikację.", flush=True)
+            time.sleep(2 ** attempt)
+    raise VerificationError(reason)
+
+
 def verify():
     """Compare deployed static files with this build over verified HTTPS."""
     if urllib.parse.urlsplit(SITE_URL).scheme != "https":
@@ -87,20 +117,15 @@ def verify():
         if not path.is_file() or any(part.startswith(".") for part in relative.parts) or path.suffix == ".php":
             continue
         relative = relative.as_posix()
-        url = SITE_URL.rstrip("/") + "/" + urllib.parse.quote(relative, safe="/")
-        request = urllib.request.Request(
-            url + "?deploy-check=" + uuid.uuid4().hex,
-            headers={"Cache-Control": "no-cache"},
+        verify_resource(
+            "/" + urllib.parse.quote(relative, safe="/"),
+            hashlib.sha256(path.read_bytes()).digest(),
+            "Niezgodny plik po wdrożeniu: ",
         )
-        with urllib.request.urlopen(request, timeout=30) as response:
-            deployed = response.read()
-        if hashlib.sha256(deployed).digest() != hashlib.sha256(path.read_bytes()).digest():
-            raise RuntimeError("Niezgodny plik po wdrożeniu: " + relative)
         checked += 1
+    entry_digest = hashlib.sha256((dist / "index.html").read_bytes()).digest()
     for route in ("/lessons", "/training", "/rules"):
-        with urllib.request.urlopen(SITE_URL.rstrip("/") + route, timeout=30) as response:
-            if response.read() != (dist / "index.html").read_bytes():
-                raise RuntimeError("Nieprawidłowy SPA fallback: " + route)
+        verify_resource(route, entry_digest, "Nieprawidłowy SPA fallback: ")
     print(f"HTTPS: {checked} plików zgodnych z buildem; 3 trasy SPA poprawne.")
 
 
@@ -188,6 +213,9 @@ if __name__ == "__main__":
         sys.exit(main())
     except (EOFError, KeyboardInterrupt):
         print("\nPrzerwano konfigurację.", file=sys.stderr)
+        sys.exit(1)
+    except VerificationError as error:
+        print(str(error), file=sys.stderr)
         sys.exit(1)
     except Exception as error:
         # FTP server messages may contain account information but never print
