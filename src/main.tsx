@@ -82,6 +82,7 @@ import { repository, StaleStateError } from "./storage";
 import { DataRecovery } from "./DataRecovery";
 import { awardDevelopment } from "./features/development/model";
 import "./styles.css";
+import { restoreTextSize } from "./textSize";
 import { Context } from "./app-context";
 function App() {
   const route = useLocation();
@@ -392,6 +393,7 @@ function App() {
     </Context.Provider>
   );
 }
+restoreTextSize();
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <InstallProvider>

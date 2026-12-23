@@ -145,7 +145,7 @@ export function RulesHome() {
         <Search size={22} />
         <input
           aria-label="Znajdź zasadę"
-          placeholder="Znajdź zasadę, np. świnka na aucie"
+          placeholder="Znajdź zasadę"
           value={query}
           onChange={(e) =>
             setParams(e.target.value ? { q: e.target.value } : {}, {

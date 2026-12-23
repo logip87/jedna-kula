@@ -182,9 +182,7 @@ export function DuelTraining() {
             </label>
           )}
           <p>
-            Każda osoba gra jedną kulę w rundzie. Zbierzcie i ustawcie cel po
-            każdym rzucie, aby warunki były porównywalne. To wyzwanie
-            treningowe, nie mecz do 13.
+            Rzucajcie na zmianę po jednej kuli. Po każdym rzucie odtwórzcie ustawienie celu.
           </p>
           <button
             className="primary"

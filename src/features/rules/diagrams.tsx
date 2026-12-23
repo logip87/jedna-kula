@@ -24,10 +24,10 @@ export function BoundaryDiagrams() {
               stroke="white"
               strokeWidth="3"
             />
-            <text x="30" y="111" fontSize="12">
+            <text x="30" y="111" fontSize="var(--type-note)">
               GRA
             </text>
-            <text x="143" y="111" fontSize="12">
+            <text x="143" y="111" fontSize="var(--type-note)">
               AUT
             </text>
           </svg>
@@ -83,7 +83,7 @@ export function ShootingDiagrams() {
                 stroke="#1d1c18"
                 strokeWidth="2"
               />
-              <text x={45 + i * 85} y="135" textAnchor="middle" fontSize="17">
+              <text x={45 + i * 85} y="135" textAnchor="middle" fontSize="var(--type-body)">
                 {n} m
               </text>
             </g>
@@ -97,10 +97,10 @@ export function ShootingDiagrams() {
             strokeWidth="3"
           />
           <circle cx="540" cy="85" r="8" fill="#1d1c18" />
-          <text x="540" y="157" textAnchor="middle" fontSize="16">
+          <text x="540" y="157" textAnchor="middle" fontSize="var(--type-control)">
             cel: Ø 1 m
           </text>
-          <text x="170" y="30" textAnchor="middle" fontSize="16">
+          <text x="170" y="30" textAnchor="middle" fontSize="var(--type-control)">
             kółka do rzutu: Ø 50 cm
           </text>
         </svg>

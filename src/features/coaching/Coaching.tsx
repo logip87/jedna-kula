@@ -52,7 +52,7 @@ export function Weaknesses() {
           [...goals].reverse().find((g) => !goalProgress(state, g).complete) ??
           goals.at(-1);
         return (
-          <section className="card" key={r.key}>
+          <section className="card coaching-action" key={r.key}>
             <p className="eyebrow">PRIORYTET {i + 1}</p>
             <h2>
               {modeNames[r.mode]} {r.distance} m · {r.rate}%
@@ -214,7 +214,7 @@ export function Generator() {
       <section className="card config">
         <fieldset>
           <legend>Mam…</legend>
-          <div className="filters">
+          <div className="filters generator-times">
             {([10, 20, 30, 45, 60] as const).map((n) => (
               <button
                 key={n}
@@ -357,7 +357,7 @@ export function SelfChallenge() {
         ← Dzisiaj
       </Link>
       <h1 className="sr-only">Pokonaj siebie</h1>
-      <section className="card">
+      <section className="card coaching-action">
         <Trophy size={28} />
         {session && previous ? (
           <>

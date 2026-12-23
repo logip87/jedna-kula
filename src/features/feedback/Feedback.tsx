@@ -167,7 +167,7 @@ export function Feedback() {
               onChange={(e) => setEmail(e.target.value)}
               maxLength={254}
               disabled={busy}
-              placeholder="Jeśli chcesz otrzymać odpowiedź"
+              placeholder="np. gracz@example.com"
             />
           </label>
           <div className="feedback-trap" aria-hidden="true">

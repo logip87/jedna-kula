@@ -285,7 +285,7 @@ export function MissionPath() {
       )}
       {config.audience === "junior" && (
         <Link className="button" to="/coach/boss">
-          Sprawdzian rozdziałus — sprawdź rozdziały
+          Sprawdziany rozdziałów
         </Link>
       )}
       <section className="mission-current">
@@ -296,10 +296,6 @@ export function MissionPath() {
             "6 prób",
             config.audience === "junior" ? "6 prób" : "12 prób",
           )}
-        </p>
-        <p className="muted">
-          Po co to robisz? Budujesz podstawy i zapisujesz dane do porównania
-          kolejnych treningów.
         </p>
         <Link className="primary" to={`/adventure/mission/${currentIndex + 1}`}>
           Zobacz zadanie <ArrowRight size={18} />
@@ -573,6 +569,7 @@ export function NextTraining() {
                 dystansu. To jeden z ważniejszych obszarów do pracy w Twoich
                 ostatnich wynikach.
               </p>
+              <p>Nie porównujemy różnych dystansów na podstawie pojedynczego rzutu.</p>
             </details>
           </>
         ) : (
@@ -593,10 +590,6 @@ export function NextTraining() {
             </div>
           </>
         )}
-        <p className="muted">
-          Trafienie oznacza tę samą rzecz co w statystykach treningu. Nie
-          porównujemy różnych dystansów na podstawie pojedynczego rzutu.
-        </p>
       </section>
       <fieldset className="adventure-switch">
         <legend>Ile masz czasu?</legend>
