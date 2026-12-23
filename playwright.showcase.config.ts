@@ -15,7 +15,7 @@ export default defineConfig({
   // Every browser check uses the same representative phone.  Cross-browser,
   // desktop and visual-layout matrices are intentionally outside this suite.
   fullyParallel: false,
-  workers: 1,
+  workers: process.env.CI ? 2 : 1,
   retries: 0,
   forbidOnly: !!process.env.CI,
   timeout: 30_000,
