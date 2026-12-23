@@ -40,7 +40,8 @@ class VerifyDeployment(unittest.TestCase):
         project = patch.object(deploy, "PROJECT", self.root)
         site = patch.object(deploy, "SITE_URL", "https://example.invalid")
         network = patch.object(deploy.urllib.request, "urlopen", self.respond)
-        for replacement in (project, site, network):
+        delay = patch.object(deploy.time, "sleep")
+        for replacement in (project, site, network, delay):
             replacement.start()
             self.addCleanup(replacement.stop)
 
@@ -65,6 +66,22 @@ class VerifyDeployment(unittest.TestCase):
         self.responses["assets/app.hash.js"] = b"stale release"
         with self.assertRaisesRegex(RuntimeError, "assets/app.hash.js"):
             deploy.verify()
+
+    def test_stale_spa_response_is_retried_with_a_new_cache_key(self):
+        requests = []
+
+        def respond(request, timeout):
+            url = urllib.parse.urlsplit(request.full_url)
+            if url.path == "/training":
+                requests.append(url.query)
+                if len(requests) == 1:
+                    return io.BytesIO(b"stale entry point")
+            return self.respond(request, timeout)
+
+        with patch.object(deploy.urllib.request, "urlopen", respond):
+            deploy.verify()
+        self.assertEqual(len(set(requests)), 2)
+        self.assertTrue(all(query.startswith("deploy-check=") for query in requests))
 
     def test_wrong_spa_fallback_fails_verification(self):
         self.responses["training"] = b"not the entry point"
