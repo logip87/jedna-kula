@@ -1,3 +1,5 @@
+import { revealConfirmation } from "./revealConfirmation";
+import { applyTextSize } from "./textSize";
 import { InstallHelp } from "./InstallHelp";
 import { usePauseWhenHidden } from "./usePauseWhenHidden";
 import { repeatTraining } from "./features/coaching/repeat";
@@ -80,7 +82,7 @@ import { drills, lessons } from "./data";
 import {
   boundaryDistance,
   isCompletedTraining,
-  choices,
+  currentChoices,
   makePlan,
   summarize,
   stats,
@@ -285,7 +287,6 @@ export function Library() {
               >
                 <div className="drill-top">
                   <h3>{drill.name}</h3>
-                  <span className="tag">{drill.category}</span>
                 </div>
                 <div className="recommendation-why">
                   <b>Dlaczego to widzisz</b>
@@ -503,7 +504,7 @@ export function Detail() {
           <details className="scoring-details">
             <summary>Jak liczymy punkty?</summary>
             <ul className="scoring">
-              {choices[d.mode].map((c) => (
+              {currentChoices[d.mode].map((c) => (
                 <li key={c.label}>
                   <span>{c.label}</span>
                   <b>{c.points} pkt</b>
@@ -873,12 +874,13 @@ export function Active() {
   );
   async function record(index: number) {
     if (!item) return;
-    const c = choices[mode][index];
+    const c = currentChoices[mode][index];
     const a = {
       ...item,
       mode,
       id: crypto.randomUUID(),
       result: c.label,
+      ...(mode === "shoot" ? { shootScoring: "three-point" as const } : {}),
       points: c.points,
       hit: c.hit,
       carreau: !!c.carreau,
@@ -1183,7 +1185,7 @@ export function Active() {
           )}
           {mode === "lob" && (
             <fieldset>
-              <legend>Pierwsze lądowanie w kole 50 cm?</legend>
+              <legend>Lądowanie w kole 50 cm?</legend>
               <div className="two-col">
                 <button
                   className={`secondary ${landing === true ? "selected" : ""}`}
@@ -1223,7 +1225,7 @@ export function Active() {
             )}
 
             <div className="result-grid">
-              {choices[mode].map((c, i) => (
+              {currentChoices[mode].map((c, i) => (
                 <button
                   key={c.label}
                   disabled={
@@ -2352,11 +2354,6 @@ export function Profile() {
           onStyle={setStyle}
           onGoal={setGoal}
         />
-        <p className="muted small">
-          Grupa i poziom to osobne informacje: junior też może grać na poziomie
-          mistrzowskim. Poziom określasz samodzielnie; pomaga dobrać punkt
-          wyjścia i nie jest oceną rankingową.
-        </p>
         <label>
           Jak masz na imię? (opcjonalnie)
           <input
@@ -2491,6 +2488,10 @@ export function More() {
   );
 }
 export function SettingsPage() {
+  const [largeText, setLargeText] = useState(() =>
+    document.documentElement.hasAttribute("data-large-text"),
+  );
+  const [temporary, setTemporary] = useState(false);
   const { state, save, busy } = useApp();
   const [confirm, setConfirm] = useState(false);
   const [persistent, setPersistent] = useState(false);
@@ -2498,9 +2499,24 @@ export function SettingsPage() {
     <>
       <Back to="/more" />
       <Heading title="Ustawienia" />
+      <label className="card adventure-checkbox">
+        <input
+          type="checkbox"
+          checked={largeText}
+          onChange={(event) => {
+            const enabled = event.currentTarget.checked;
+            setLargeText(enabled);
+            setTemporary(!applyTextSize(enabled));
+          }}
+        />
+        <strong>Większy tekst</strong>
+      </label>
+      {temporary && (
+        <p role="status">Ustawienie działa tylko do odświeżenia strony.</p>
+      )}
       <p className="muted small">Wersja aplikacji: {appVersion}</p>
       <InstallHelp />
-      <section aria-labelledby="data-title">
+      <section className="settings-data" aria-labelledby="data-title">
         <h2 id="data-title">Twoje dane</h2>
         <section className="card">
           <h2>Kopia Twoich danych</h2>
@@ -2545,7 +2561,7 @@ export function SettingsPage() {
       <details className="card rules-notes">
         <summary>Usuwanie historii treningów</summary>
         {confirm ? (
-          <div role="alert">
+          <div ref={revealConfirmation} tabIndex={-1} role="alert">
             <p>
               Czy usunąć całą historię treningów? Nie można tego cofnąć. Profil
               i lekcje zostaną.

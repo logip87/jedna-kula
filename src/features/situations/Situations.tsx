@@ -48,53 +48,46 @@ export function MatchMode() {
         </p>
       )}
       {!m && (
-        <>
-          <p className="notice">
-            Trening decyzji w singlu: do 6 sytuacji lub 13 punktów. Po analizie
-            sam wpisujesz wynik rozgrywki na podstawie ćwiczenia na boisku lub
-            swojej symulacji. Aplikacja nie wylicza trafień ani szans wygranej.
-          </p>
-          <section className="card config">
-            <h2>Wynik początkowy</h2>
-            <label>
-              Twoje punkty
-              <select
-                value={own}
-                onChange={(e) => setOwn(Number(e.target.value))}
-              >
-                {Array.from({ length: 13 }, (_, n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Punkty rywala
-              <select
-                value={opponent}
-                onChange={(e) => setOpponent(Number(e.target.value))}
-              >
-                {Array.from({ length: 13 }, (_, n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <button
-              className="button"
-              disabled={busy}
-              onClick={() =>
-                void save(
-                  startMatch(
-                    state,
-                    [own, opponent],
-                    params.get("case") ?? undefined,
-                  ),
-                )
-              }
+        <section className="card config compact-controls">
+          <h2>Wynik początkowy</h2>
+          <label>
+            Twoje punkty
+            <select
+              value={own}
+              onChange={(e) => setOwn(Number(e.target.value))}
             >
-              Zacznij trening decyzji
-            </button>
-          </section>
-        </>
+              {Array.from({ length: 13 }, (_, n) => (
+                <option key={n}>{n}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Punkty rywala
+            <select
+              value={opponent}
+              onChange={(e) => setOpponent(Number(e.target.value))}
+            >
+              {Array.from({ length: 13 }, (_, n) => (
+                <option key={n}>{n}</option>
+              ))}
+            </select>
+          </label>
+          <button
+            className="button"
+            disabled={busy}
+            onClick={() =>
+              void save(
+                startMatch(
+                  state,
+                  [own, opponent],
+                  params.get("case") ?? undefined,
+                ),
+              )
+            }
+          >
+            Zacznij trening decyzji
+          </button>
+        </section>
       )}
       {m && scenario && (
         <>
@@ -112,7 +105,7 @@ export function MatchMode() {
           <TacticBoard scenario={scenario} />
           <h2>{scenario.title}</h2>
           <p>{scenario.description}</p>
-          <h2>{scenario.own === 0 ? "Co obserwujesz?" : "Co grasz?"}</h2>
+          <h2 className="tactic-question">{scenario.own === 0 ? "Co obserwujesz?" : "Co grasz?"}</h2>
           <CountBeforeChoice
             key={`${m.id}:${m.ends.length}`}
             own={scenario.own}

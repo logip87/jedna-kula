@@ -20,12 +20,31 @@
   --surface: #fffdf8;
   --gold-soft: #f7e6b1;
   --focus: #8f6500;
-  --bottom-nav-height: 73px;
+  --bottom-nav-height: 81px;
+  font-size: max(100%, 16px);
+  --type-note: 0.875rem;
+  --type-control: 1rem;
+  --type-body: 1.0625rem;
+  --type-guide: 1.125rem;
+  --type-heading: 1.25rem;
+  --type-title: 1.5rem;
+  --type-result: 2rem;
+  --type-total: 3rem;
+  --type-score: 4rem;
+}
+:root[data-large-text] {
+  font-size: max(112.5%, 18px);
+  --type-note: max(16px, 0.875rem);
+  --bottom-nav-height: 85px;
+}
+small {
+  font-size: var(--type-note);
 }
 * {
   box-sizing: border-box;
 }
 body {
+  font-size: var(--type-body);
   margin: 0;
 }
 a {
@@ -34,8 +53,10 @@ a {
 }
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
+  font-size: var(--type-control);
 }
 button,
 a,
@@ -72,19 +93,19 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: 40px;
+  font-size: var(--type-title);
   font-weight: 780;
   letter-spacing: -1.6px;
   line-height: 1.14;
 }
 h2 {
-  font-size: 24px;
+  font-size: var(--type-heading);
   font-weight: 740;
   letter-spacing: -0.7px;
   line-height: 1.25;
 }
 h3 {
-  font-size: 20px;
+  font-size: var(--type-heading);
   font-weight: 720;
   letter-spacing: -0.4px;
 }
@@ -98,10 +119,10 @@ svg {
   color: var(--muted);
 }
 .small {
-  font-size: 14px;
+  font-size: var(--type-note);
 }
 .eyebrow {
-  font-size: 11px;
+  font-size: var(--type-note);
   letter-spacing: 1.6px;
   font-weight: 750;
   color: #534a3b;
@@ -138,13 +159,13 @@ svg {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 25px;
+  font-size: var(--type-title);
   font-weight: 800;
   letter-spacing: -1px;
 }
 .brand small {
   display: block;
-  font-size: 9px;
+  font-size: var(--type-note);
   letter-spacing: 1.9px;
   color: #d3cec2;
   margin-top: 5px;
@@ -172,7 +193,7 @@ svg {
   align-items: center;
   padding: 0 17px;
   color: #dedad1;
-  font-size: 15px;
+  font-size: var(--type-control);
   font-weight: 600;
   border-radius: 13px;
 }
@@ -182,7 +203,7 @@ svg {
 }
 .sidebar-bottom {
   margin-top: auto;
-  font-size: 14px;
+  font-size: var(--type-note);
   line-height: 1.7;
   color: #d7d2c7;
   border-top: 1px solid #595044;
@@ -193,7 +214,7 @@ svg {
   color: white;
 }
 .local-indicator {
-  font-size: 11px;
+  font-size: var(--type-note);
   margin-top: 24px;
   display: flex;
   gap: 7px;
@@ -217,7 +238,7 @@ svg {
   align-items: center;
 }
 .desktop-label {
-  font-size: 11px;
+  font-size: var(--type-note);
   letter-spacing: 1.7px;
   color: #534a3b;
   font-weight: 700;
@@ -248,7 +269,7 @@ main {
   outline: none;
 }
 .wave {
-  font-size: 36px;
+  font-size: var(--type-result);
   color: #534a3b;
   margin-left: 4px;
 }
@@ -260,10 +281,10 @@ main {
   padding: 13px 16px;
   border-radius: 16px;
   color: #534a3b;
-  font-size: 13px;
+  font-size: var(--type-note);
 }
 .streak b {
-  font-size: 18px;
+  font-size: var(--type-guide);
 }
 .hero {
   background: var(--gold);
@@ -283,7 +304,7 @@ main {
   width: 58%;
 }
 .pill {
-  font-size: 11px;
+  font-size: var(--type-note);
   letter-spacing: 1px;
   font-weight: 750;
   display: inline-flex;
@@ -295,7 +316,7 @@ main {
   color: #4e3f2b;
 }
 .hero h2 {
-  font-size: 58px;
+  font-size: var(--type-heading);
   font-weight: 850;
   line-height: 1.03;
   letter-spacing: -2.8px;
@@ -306,7 +327,7 @@ main {
 }
 .hero p {
   color: #4b4031;
-  font-size: 16px;
+  font-size: var(--type-control);
 }
 .hero .button {
   margin-top: 24px;
@@ -319,7 +340,7 @@ main {
   align-items: center;
   gap: 7px;
   color: #594c3b;
-  font-size: 12px;
+  font-size: var(--type-note);
   margin-top: 15px;
 }
 .hero-art {
@@ -348,7 +369,7 @@ main {
   border-radius: 25px;
   padding: 10px 14px;
   transform: rotate(5deg);
-  font-size: 12px;
+  font-size: var(--type-note);
   font-weight: 650;
   color: #4b3e2c;
 }
@@ -359,7 +380,7 @@ main {
   background: var(--ink);
   color: var(--gold);
   transform: rotate(-10deg);
-  font-size: 17px;
+  font-size: var(--type-body);
   letter-spacing: -0.4px;
   font-weight: 800;
   line-height: 1.15;
@@ -378,7 +399,7 @@ main {
   justify-content: center;
   gap: 12px;
   font-weight: 720;
-  font-size: 16px;
+  font-size: var(--type-control);
 }
 .button.cream {
   background: var(--ink);
@@ -395,22 +416,22 @@ main {
   margin: 34px 0 18px;
 }
 .section-title .eyebrow {
-  font-size: 10px;
+  font-size: var(--type-note);
   margin-bottom: 7px;
 }
 .section-title h2 {
-  font-size: 23px;
+  font-size: var(--type-heading);
 }
 .section-title > a {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 14px;
+  font-size: var(--type-note);
   min-height: 44px;
   font-weight: 600;
 }
 .section-title > span {
-  font-size: 13px;
+  font-size: var(--type-note);
 }
 .today-grid {
   display: grid;
@@ -442,26 +463,26 @@ main {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: var(--type-note);
   font-weight: 750;
   letter-spacing: 1px;
   color: #5d4e3b;
 }
 .plan-index {
-  font-size: 35px;
+  font-size: var(--type-result);
   font-weight: 800;
   line-height: 1;
   color: #534a3b;
   letter-spacing: -2px;
 }
 .plan-card h3 {
-  font-size: 30px;
+  font-size: var(--type-heading);
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -1.1px;
 }
 .plan-card .muted {
-  font-size: 15px;
+  font-size: var(--type-control);
   margin-top: 15px;
   max-width: 350px;
 }
@@ -491,7 +512,7 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
+  font-size: var(--type-note);
   color: #534a3b;
   gap: 10px;
 }
@@ -530,13 +551,13 @@ main {
 }
 .quick b {
   display: block;
-  font-size: 14px;
+  font-size: var(--type-note);
   font-weight: 750;
   line-height: 1.3;
 }
 .quick small {
   display: block;
-  font-size: 12px;
+  font-size: var(--type-note);
   margin-top: 5px;
   color: #534a3b;
 }
@@ -564,10 +585,10 @@ main {
   gap: 25px;
 }
 .routine-card .eyebrow {
-  font-size: 10px;
+  font-size: var(--type-note);
 }
 .routine-card h3 {
-  font-size: 18px;
+  font-size: var(--type-heading);
 }
 .routine {
   display: flex;
@@ -575,7 +596,7 @@ main {
   gap: 24px;
 }
 .routine span {
-  font-size: 12px;
+  font-size: var(--type-note);
   text-transform: uppercase;
   color: #4b4338;
   font-weight: 800;
@@ -583,7 +604,7 @@ main {
 }
 .routine small {
   display: block;
-  font-size: 10px;
+  font-size: var(--type-note);
   color: #534a3b;
   margin-bottom: 6px;
 }
@@ -598,14 +619,14 @@ main {
 }
 .history-item h3,
 .history-item h2 {
-  font-size: 17px;
+  font-size: var(--type-heading);
 }
 .history-item .muted {
-  font-size: 13px;
+  font-size: var(--type-note);
   margin-top: 6px;
 }
 .history-item > b {
-  font-size: 16px;
+  font-size: var(--type-control);
   white-space: nowrap;
 }
 .desktop-footer {
@@ -615,7 +636,7 @@ main {
   display: flex;
   justify-content: space-between;
   color: #534a3b;
-  font-size: 12px;
+  font-size: var(--type-note);
 }
 .bottom-nav {
   display: none;
@@ -636,10 +657,10 @@ main {
   flex-direction: row;
   padding: 24px;
   text-align: left;
-  font-size: 14px;
+  font-size: var(--type-note);
 }
 .empty h1 {
-  font-size: 28px;
+  font-size: var(--type-title);
 }
 .sr-only {
   position: absolute;
@@ -666,7 +687,7 @@ main {
 }
 .page-heading .muted {
   margin-top: 13px;
-  font-size: 16px;
+  font-size: var(--type-control);
   max-width: 650px;
 }
 .action-group {
@@ -701,7 +722,7 @@ main {
   padding: 12px 16px;
   min-height: 48px;
   color: #50493f;
-  font-size: 14px;
+  font-size: var(--type-control);
   font-weight: 600;
 }
 .secondary {
@@ -721,7 +742,7 @@ main {
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--type-control);
   font-weight: 600;
 }
 .filters button.selected,
@@ -762,23 +783,23 @@ main {
   gap: 10px;
 }
 .tag {
-  font-size: 12px;
+  font-size: var(--type-note);
   color: #534a3b;
   font-weight: 600;
 }
 .drill-card h2 {
-  font-size: 23px;
+  font-size: var(--type-heading);
 }
 .drill-card p {
-  font-size: 15px;
+  font-size: var(--type-control);
   margin-top: 12px;
   flex: 1;
 }
 .drill-card .card-footer {
-  font-size: 12px;
+  font-size: var(--type-note);
 }
 .drill-level {
-  font-size: 12px;
+  font-size: var(--type-note);
   font-weight: 650;
   color: #534a3b;
   margin-top: 20px;
@@ -807,7 +828,7 @@ main {
   padding-top: 0;
 }
 .recommendation-card h3 {
-  font-size: 22px;
+  font-size: var(--type-heading);
 }
 .recommendation-why {
   display: flex;
@@ -818,17 +839,17 @@ main {
   border-radius: 12px;
   background: #fff0d8;
   color: #5b421a;
-  font-size: 13px;
+  font-size: var(--type-note);
   line-height: 1.4;
 }
 .recommendation-why b {
-  font-size: 11px;
+  font-size: var(--type-note);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .recommendation-why small {
   color: #7a603f;
-  font-size: 11px;
+  font-size: var(--type-note);
 }
 .library-all-title {
   margin-top: 0;
@@ -837,7 +858,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 14px;
+  font-size: var(--type-note);
   font-weight: 600;
   margin-bottom: 20px;
   min-height: 44px;
@@ -849,7 +870,7 @@ main {
   align-items: start;
 }
 .instructions p {
-  font-size: 16px;
+  font-size: var(--type-guide);
   margin-top: 15px;
 }
 .instructions .routine {
@@ -862,7 +883,7 @@ main {
   text-align: center;
   padding: 20px;
   color: #534a3b;
-  font-size: 17px;
+  font-size: var(--type-guide);
   margin: 23px 0;
   font-weight: 650;
 }
@@ -876,7 +897,7 @@ main {
   justify-content: space-between;
   padding: 14px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 15px;
+  font-size: var(--type-control);
 }
 .scoring b {
   color: #564630;
@@ -889,7 +910,7 @@ main {
   min-height: 48px;
   display: list-item;
   align-content: center;
-  font-size: 16px;
+  font-size: var(--type-control);
 }
 .config {
   display: flex;
@@ -898,7 +919,7 @@ main {
   height: fit-content;
 }
 .drill-name {
-  font-size: 26px;
+  font-size: var(--type-title);
   margin-bottom: 16px;
   overflow-wrap: anywhere;
 }
@@ -919,13 +940,13 @@ main {
   margin-top: 0;
 }
 .config .small {
-  font-size: 14px;
+  font-size: var(--type-note);
 }
 label {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 15px;
+  font-size: var(--type-control);
   font-weight: 650;
 }
 select,
@@ -937,7 +958,7 @@ input:not([type="checkbox"]) {
   background: var(--surface);
   min-height: 52px;
   color: var(--ink);
-  font-size: 16px;
+  font-size: var(--type-control);
 }
 label.checkbox {
   display: flex;
@@ -945,7 +966,7 @@ label.checkbox {
   align-items: center;
   line-height: 1.6;
   gap: 13px;
-  font-size: 14px;
+  font-size: var(--type-note);
   min-height: 48px;
 }
 input[type="checkbox"] {
@@ -961,13 +982,13 @@ input[type="checkbox"] {
   background: #fff0d8;
   border-radius: 16px;
   margin-bottom: 20px;
-  font-size: 15px;
+  font-size: var(--type-control);
 }
 .onboarding {
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 14px;
+  font-size: var(--type-note);
   margin-top: 22px;
   background: #ebece4;
   border-color: #d8d4ca;
@@ -1009,7 +1030,7 @@ input[type="checkbox"] {
   justify-content: space-between;
   align-items: center;
   color: #534a3b;
-  font-size: 15px;
+  font-size: var(--type-control);
   margin-bottom: 28px;
   gap: 15px;
 }
@@ -1027,7 +1048,7 @@ input[type="checkbox"] {
 .session-progress {
   display: flex;
   justify-content: space-between;
-  font-size: 16px;
+  font-size: var(--type-control);
   margin-bottom: 14px;
   font-weight: 650;
 }
@@ -1055,19 +1076,19 @@ progress::-moz-progress-bar {
 }
 .distance > span {
   display: block;
-  font-size: 13px;
+  font-size: var(--type-note);
   font-weight: 600;
   letter-spacing: 1px;
   color: #534a3b;
 }
 .distance strong {
-  font-size: 96px;
+  font-size: var(--type-score);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -5px;
 }
 .distance small {
-  font-size: 33px;
+  font-size: var(--type-result);
   letter-spacing: 0;
 }
 .distance-change {
@@ -1092,18 +1113,18 @@ progress::-moz-progress-bar {
 }
 .distance-change-card > span {
   display: block;
-  font-size: 16px;
+  font-size: var(--type-control);
   font-weight: 650;
 }
 .distance-change-card strong {
   display: block;
   margin-top: 8px;
-  font-size: 96px;
+  font-size: var(--type-score);
   line-height: 1.1;
   font-weight: 800;
 }
 .distance-change-card small {
-  font-size: 36px;
+  font-size: var(--type-result);
 }
 @keyframes distance-change-fade {
   0%,
@@ -1118,11 +1139,11 @@ progress::-moz-progress-bar {
 .active-training .cue {
   margin: 22px 0;
   background: #f5f2ea;
-  font-size: 18px;
+  font-size: var(--type-guide);
 }
 .result-title {
   text-align: center;
-  font-size: 22px;
+  font-size: var(--type-heading);
   margin: 20px 0 18px;
 }
 .result-grid {
@@ -1144,15 +1165,15 @@ progress::-moz-progress-bar {
   padding: 13px;
 }
 .result-button > span {
-  font-size: 16px;
+  font-size: var(--type-control);
   font-weight: 650;
 }
 .result-button b {
-  font-size: 32px;
+  font-size: var(--type-result);
   font-weight: 750;
 }
 .result-button small {
-  font-size: 14px;
+  font-size: var(--type-control);
 }
 .result-button.best {
   background: var(--gold);
@@ -1176,7 +1197,7 @@ progress::-moz-progress-bar {
   border: 0;
   min-height: 48px;
   color: #534a3b;
-  font-size: 14px;
+  font-size: var(--type-note);
   font-weight: 600;
 }
 fieldset {
@@ -1185,7 +1206,7 @@ fieldset {
   padding: 0;
 }
 fieldset legend {
-  font-size: 17px;
+  font-size: var(--type-body);
   font-weight: 700;
   margin-bottom: 14px;
 }
@@ -1208,14 +1229,14 @@ fieldset > .secondary {
 }
 .scenario-board text {
   fill: #534a3b;
-  font-size: 10px;
+  font-size: var(--type-note);
   font-weight: 700;
 }
 .scenario-board figcaption {
   padding: 10px 14px;
   border-top: 1px solid #dedad1;
   color: #534a3b;
-  font-size: 13px;
+  font-size: var(--type-note);
   line-height: 1.4;
 }
 .two-col {
@@ -1238,17 +1259,17 @@ fieldset > .secondary {
 }
 .summary-hero strong {
   display: block;
-  font-size: 76px;
+  font-size: var(--type-total);
   line-height: 1.25;
   font-weight: 800;
   letter-spacing: -3px;
 }
 .summary-hero small {
-  font-size: 25px;
+  font-size: var(--type-title);
   letter-spacing: 0;
 }
 .summary-hero p {
-  font-size: 15px;
+  font-size: var(--type-control);
   color: #534532;
 }
 .metric-grid {
@@ -1266,16 +1287,16 @@ fieldset > .secondary {
   margin: 0;
 }
 .metric strong {
-  font-size: 42px;
+  font-size: var(--type-result);
   font-weight: 800;
   letter-spacing: -1px;
 }
 .metric small {
-  font-size: 18px;
+  font-size: var(--type-guide);
   letter-spacing: 0;
 }
 .metric span {
-  font-size: 14px;
+  font-size: var(--type-note);
   color: #534a3b;
 }
 .stat-row {
@@ -1284,13 +1305,13 @@ fieldset > .secondary {
   column-gap: 18px;
   row-gap: 9px;
   margin-top: 25px;
-  font-size: 15px;
+  font-size: var(--type-control);
 }
 .stat-row > b {
   min-width: 0;
 }
 .stat-row > span {
-  font-size: 13px;
+  font-size: var(--type-note);
   color: #534a3b;
   text-align: right;
 }
@@ -1313,6 +1334,13 @@ fieldset > .secondary {
 .card > h2 + p {
   margin-top: 14px;
 }
+.lesson-next > h2 + p {
+  margin-top: 0;
+}
+.card.lesson-next {
+  gap: 10px;
+  margin-bottom: 12px;
+}
 .lesson-progress {
   display: flex;
   align-items: center;
@@ -1320,10 +1348,10 @@ fieldset > .secondary {
   background: var(--sand);
   border: 1px solid #ebe4d2;
   border-radius: 18px;
-  padding: 24px;
-  margin-bottom: 24px;
+  padding: 14px;
+  margin-bottom: 12px;
   color: #534a3b;
-  font-size: 16px;
+  font-size: var(--type-control);
 }
 .lesson-progress progress {
   max-width: 240px;
@@ -1347,14 +1375,14 @@ fieldset > .secondary {
   flex: 1;
 }
 .lesson-card h2 {
-  font-size: 22px;
+  font-size: var(--type-heading);
 }
 .lesson-card p {
-  font-size: 15px;
+  font-size: var(--type-control);
   margin-top: 10px;
 }
 .lesson-number {
-  font-size: 36px;
+  font-size: var(--type-result);
   color: #534a3b;
   font-weight: 800;
   letter-spacing: -1.5px;
@@ -1372,11 +1400,11 @@ fieldset > .secondary {
   margin: auto;
 }
 .lesson-detail .card p {
-  font-size: 17px;
+  font-size: var(--type-body);
   margin-top: 14px;
 }
 .lesson-detail .cue.big {
-  font-size: 28px;
+  font-size: var(--type-title);
   padding: 30px;
   margin-bottom: 27px;
 }
@@ -1412,7 +1440,7 @@ fieldset > .secondary {
   padding: 19px;
   background: #ebece4;
   color: #534a3b;
-  font-size: 14px;
+  font-size: var(--type-note);
 }
 .achievement.unlocked {
   background: #eae3d1;
@@ -1434,12 +1462,12 @@ fieldset > .secondary {
   flex-direction: column;
   text-align: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: var(--type-note);
   color: #534a3b;
   min-height: 150px;
 }
 .recent-chart b {
-  font-size: 13px;
+  font-size: var(--type-note);
 }
 .chart-column {
   height: 100px;
@@ -1488,7 +1516,7 @@ fieldset > .secondary {
   border: 1px solid #d8b7ad;
   border-radius: 12px;
   background: #fff1ea;
-  font-size: 15px;
+  font-size: var(--type-control);
   font-weight: 650;
 }
 .card .secondary {
@@ -1505,14 +1533,14 @@ fieldset > .secondary {
   background: #ffe7dd;
   color: #833519;
   border-radius: 14px;
-  font-size: 15px;
+  font-size: var(--type-control);
 }
 .offline,
 .install {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--type-note);
   color: #4d463d;
 }
 .install {
@@ -1542,7 +1570,7 @@ fieldset > .secondary {
 }
 .timer strong {
   display: block;
-  font-size: 60px;
+  font-size: var(--type-total);
   font-weight: 800;
   letter-spacing: -2px;
 }
@@ -1554,14 +1582,14 @@ fieldset > .secondary {
   display: flex;
   gap: 9px;
   align-items: center;
-  font-size: 15px;
+  font-size: var(--type-control);
   margin-top: 16px;
   min-height: 44px;
   font-weight: 650;
 }
 .attempts {
   padding-left: 24px;
-  font-size: 15px;
+  font-size: var(--type-control);
   line-height: 2;
 }
 summary {
@@ -1571,7 +1599,7 @@ summary {
 }
 .save-status {
   text-align: center;
-  font-size: 13px;
+  font-size: var(--type-note);
   color: #534a3b;
   margin-top: 16px;
 }
@@ -1589,12 +1617,12 @@ summary {
   flex: 1;
 }
 .resume-card b {
-  font-size: 17px;
+  font-size: var(--type-body);
 }
 .resume-card small {
   display: block;
   color: #d9d5ca;
-  font-size: 13px;
+  font-size: var(--type-note);
   margin-top: 6px;
 }
 .resume-card .icon-box {
@@ -1632,12 +1660,12 @@ summary {
   flex: 1;
 }
 .beginner-guide summary b {
-  font-size: 17px;
+  font-size: var(--type-body);
 }
 .beginner-guide summary small {
   display: block;
   margin-top: 5px;
-  font-size: 14px;
+  font-size: var(--type-note);
   font-weight: 400;
   color: #534a3b;
 }
@@ -1670,10 +1698,10 @@ summary {
   margin: 20px 0 24px;
 }
 .guide-steps b {
-  font-size: 16px;
+  font-size: var(--type-control);
 }
 .guide-steps p {
-  font-size: 14px;
+  font-size: var(--type-note);
   margin-top: 10px;
   color: #534a3b;
 }
@@ -1695,7 +1723,7 @@ summary {
   color: #534a3b;
   padding: 9px 13px;
   border-radius: 12px;
-  font-size: 14px !important;
+  font-size: var(--type-note) !important;
   font-weight: 750;
 }
 .journey-steps {
@@ -1724,18 +1752,18 @@ summary {
   flex: 1;
 }
 .journey-steps small {
-  font-size: 10px;
+  font-size: var(--type-note);
   font-weight: 700;
   color: #534a3b;
 }
 .journey-steps b {
   display: block;
-  font-size: 15px;
+  font-size: var(--type-control);
   line-height: 1.4;
   margin-top: 7px;
 }
 .journey-steps p {
-  font-size: 13px;
+  font-size: var(--type-note);
   color: #534a3b;
   margin-top: 5px;
 }
@@ -1789,7 +1817,7 @@ summary {
   border-radius: 12px;
   background: white;
   padding: 12px 17px;
-  font-size: 14px;
+  font-size: var(--type-note);
   font-weight: 650;
 }
 .beginner-filter.selected {
@@ -1798,7 +1826,7 @@ summary {
   color: #534a3b;
 }
 .result-count {
-  font-size: 13px;
+  font-size: var(--type-note);
   color: #534a3b;
   margin: 0 0 18px;
 }
@@ -1836,7 +1864,7 @@ summary {
     min-height: 350px;
   }
   .hero h2 {
-    font-size: 50px;
+    font-size: var(--type-heading);
   }
   .hero-copy {
     width: 60%;
@@ -1845,11 +1873,11 @@ summary {
     width: 40%;
   }
   .art-note {
-    font-size: 10px;
+    font-size: var(--type-note);
     right: 0;
   }
   .art-sticker {
-    font-size: 15px;
+    font-size: var(--type-control);
     right: 8px;
   }
   .quick-grid {
@@ -1919,7 +1947,7 @@ summary {
   }
   .mobile-brand {
     display: flex;
-    font-size: 23px;
+    font-size: var(--type-heading);
     flex-shrink: 0;
     white-space: nowrap;
   }
@@ -1958,17 +1986,17 @@ summary {
   }
   .bottom-nav a {
     display: grid;
-    grid-template-rows: 24px 24px;
+    grid-template-rows: 24px auto;
     justify-items: center;
     align-content: center;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
-    height: 56px;
+    height: calc(var(--bottom-nav-height) - 17px);
     margin: 0;
     padding: 2px 2px;
     color: #534a3b;
-    font-size: 11px;
+    font-size: var(--type-note);
     font-weight: 600;
     border-radius: 14px;
     transition:
@@ -1991,8 +2019,8 @@ summary {
     place-items: center;
     width: 100%;
     min-width: 0;
-    height: 24px;
-    line-height: 12px;
+    height: 2.1em;
+    line-height: 1.05;
     text-align: center;
     white-space: normal;
   }
@@ -2001,7 +2029,7 @@ summary {
     background: var(--gold);
   }
   h1 {
-    font-size: 33px;
+    font-size: var(--type-title);
     letter-spacing: -1.2px;
   }
   .streak {
@@ -2021,29 +2049,29 @@ summary {
     width: 100%;
   }
   .hero h2 {
-    font-size: 46px;
+    font-size: var(--type-heading);
     letter-spacing: -2px;
     margin: 20px 0 14px;
   }
   .hero p {
-    font-size: 15px;
+    font-size: var(--type-control);
     max-width: 260px;
   }
   .pill {
-    font-size: 9px;
+    font-size: var(--type-note);
     letter-spacing: 0.5px;
     padding: 8px;
   }
   .hero .button {
     margin-top: 105px;
     width: 100%;
-    font-size: 16px;
+    font-size: var(--type-control);
     min-height: 54px;
     justify-content: space-between;
     padding: 15px 18px;
   }
   .hero-meta {
-    font-size: 11px;
+    font-size: var(--type-note);
     gap: 5px;
     justify-content: center;
     flex-wrap: wrap;
@@ -2064,7 +2092,7 @@ summary {
     display: none;
   }
   .art-sticker {
-    font-size: 12px;
+    font-size: var(--type-note);
     right: 21px;
     bottom: 8px;
     padding: 8px 10px;
@@ -2086,7 +2114,7 @@ summary {
     left: -88px;
     top: 33px;
     color: #534a3b;
-    font-size: 42px;
+    font-size: var(--type-result);
   }
   .beginner-guide {
     margin-top: 16px;
@@ -2098,10 +2126,10 @@ summary {
     min-height: 91px;
   }
   .beginner-guide summary b {
-    font-size: 16px;
+    font-size: var(--type-control);
   }
   .beginner-guide summary small {
-    font-size: 13px;
+    font-size: var(--type-note);
     line-height: 1.5;
     max-width: 220px;
   }
@@ -2122,29 +2150,29 @@ summary {
     gap: 20px;
   }
   .guide-steps p {
-    font-size: 15px;
+    font-size: var(--type-control);
     margin-top: 6px;
   }
   .guide-body .button {
     width: 100%;
-    font-size: 15px;
+    font-size: var(--type-control);
   }
   .section-title {
     margin: 28px 0 17px;
     align-items: flex-end;
   }
   .section-title h2 {
-    font-size: 21px;
+    font-size: var(--type-heading);
     letter-spacing: -0.6px;
   }
   .section-title .eyebrow {
-    font-size: 9px;
+    font-size: var(--type-note);
   }
   .section-title > span {
     display: none;
   }
   .section-title > a {
-    font-size: 12px;
+    font-size: var(--type-note);
     min-width: 80px;
     line-height: 1.4;
     justify-content: flex-end;
@@ -2165,7 +2193,7 @@ summary {
     gap: 5px;
   }
   .plan-top .tag {
-    font-size: 9px;
+    font-size: var(--type-note);
     letter-spacing: 0.6px;
     gap: 4px;
   }
@@ -2173,23 +2201,23 @@ summary {
     width: 15px;
   }
   .plan-index {
-    font-size: 28px;
+    font-size: var(--type-title);
   }
   .plan-card h3 {
-    font-size: 25px;
+    font-size: var(--type-heading);
     letter-spacing: -0.8px;
   }
   .plan-card .muted {
-    font-size: 14px;
+    font-size: var(--type-note);
     line-height: 1.55;
     min-height: 87px;
     margin-top: 13px;
   }
   .card-footer {
-    font-size: 12px;
+    font-size: var(--type-note);
   }
   .plan-card .card-footer {
-    font-size: 11px;
+    font-size: var(--type-note);
     margin-top: 20px;
     gap: 5px;
     padding-top: 14px;
@@ -2224,10 +2252,10 @@ summary {
     flex-basis: calc(100% - 34px);
   }
   .quick b {
-    font-size: 15px;
+    font-size: var(--type-control);
   }
   .quick small {
-    font-size: 12px;
+    font-size: var(--type-note);
     line-height: 1.4;
   }
   .quick > svg:last-child {
@@ -2254,23 +2282,23 @@ summary {
     padding: 13px;
   }
   .journey-steps b {
-    font-size: 15px;
+    font-size: var(--type-control);
   }
   .journey-steps p {
-    font-size: 13px;
+    font-size: var(--type-note);
   }
   .routine-card {
     padding: 23px 21px;
     gap: 22px;
   }
   .routine-card h3 {
-    font-size: 18px;
+    font-size: var(--type-heading);
   }
   .routine {
     gap: 15px;
   }
   .routine span {
-    font-size: 11px;
+    font-size: var(--type-note);
     letter-spacing: 0.4px;
   }
   .history-item {
@@ -2279,24 +2307,24 @@ summary {
   }
   .history-item h3,
   .history-item h2 {
-    font-size: 15px;
+    font-size: var(--type-heading);
     line-height: 1.4;
   }
   .history-item .muted {
-    font-size: 12px;
+    font-size: var(--type-note);
   }
   .history-item > b {
-    font-size: 14px;
+    font-size: var(--type-note);
   }
   .history-item > svg {
     width: 15px;
   }
   .empty.compact {
     padding: 22px 18px;
-    font-size: 14px;
+    font-size: var(--type-note);
   }
   .onboarding {
-    font-size: 13px;
+    font-size: var(--type-note);
     padding: 18px 16px;
   }
   .library-tools {
@@ -2312,12 +2340,12 @@ summary {
     margin-bottom: 17px;
   }
   .filters button {
-    font-size: 13px;
+    font-size: var(--type-control);
     padding: 10px 12px;
     min-height: 44px;
   }
   .config .filters button {
-    font-size: 14px;
+    font-size: var(--type-control);
     min-height: 48px;
   }
   .drill-grid {
@@ -2328,26 +2356,26 @@ summary {
     padding: 24px;
   }
   .drill-card h2 {
-    font-size: 24px;
+    font-size: var(--type-heading);
   }
   .drill-card p {
-    font-size: 16px;
+    font-size: var(--type-control);
   }
   .drill-card .card-footer {
-    font-size: 13px;
+    font-size: var(--type-note);
   }
   .drill-level {
-    font-size: 13px;
+    font-size: var(--type-note);
   }
   .tag {
-    font-size: 13px;
+    font-size: var(--type-note);
   }
   .detail-layout {
     grid-template-columns: 1fr;
     gap: 0;
   }
   .page-heading .muted {
-    font-size: 16px;
+    font-size: var(--type-control);
   }
   .metric-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2357,10 +2385,10 @@ summary {
     padding: 22px;
   }
   .metric strong {
-    font-size: 38px;
+    font-size: var(--type-result);
   }
   .metric span {
-    font-size: 14px;
+    font-size: var(--type-note);
   }
   .lesson-grid {
     grid-template-columns: 1fr;
@@ -2371,14 +2399,14 @@ summary {
     gap: 18px;
   }
   .lesson-card h2 {
-    font-size: 21px;
+    font-size: var(--type-heading);
   }
   .lesson-card p {
-    font-size: 15px;
+    font-size: var(--type-control);
   }
   .lesson-progress {
-    padding: 21px 18px;
-    font-size: 15px;
+    padding: 14px;
+    font-size: var(--type-control);
     gap: 12px;
     flex-wrap: wrap;
   }
@@ -2388,14 +2416,14 @@ summary {
     margin-top: 3px;
   }
   .lesson-detail .cue.big {
-    font-size: 25px;
+    font-size: var(--type-title);
     padding: 26px 22px;
   }
   .achievement-grid {
     gap: 11px;
   }
   .achievement {
-    font-size: 13px;
+    font-size: var(--type-note);
     padding: 18px 13px;
     gap: 9px;
     line-height: 1.5;
@@ -2408,7 +2436,7 @@ summary {
   }
   .stat-row > span {
     min-width: 96px;
-    font-size: 12px;
+    font-size: var(--type-note);
   }
   .header-actions {
     gap: 8px;
@@ -2418,12 +2446,12 @@ summary {
     min-width: 0;
   }
   .install {
-    font-size: 11px;
+    font-size: var(--type-note);
     padding: 11px 9px;
     min-height: 44px;
   }
   .offline {
-    font-size: 11px;
+    font-size: var(--type-note);
     gap: 4px;
   }
   .avatar {
@@ -2436,17 +2464,17 @@ summary {
     padding-bottom: 10px;
   }
   .session-top {
-    font-size: 14px;
+    font-size: var(--type-note);
   }
   .distance strong {
-    font-size: 86px;
+    font-size: var(--type-score);
   }
   .result-button {
     min-height: 118px;
     padding: 13px 10px;
   }
   .result-button > span {
-    font-size: 15px;
+    font-size: var(--type-control);
   }
   .active-training .distance {
     margin-top: 27px;
@@ -2455,16 +2483,16 @@ summary {
     gap: 8px;
   }
   .recent-chart b {
-    font-size: 12px;
+    font-size: var(--type-note);
   }
   .summary-hero strong {
-    font-size: 66px;
+    font-size: var(--type-total);
   }
   .summary-hero p {
-    font-size: 14px;
+    font-size: var(--type-note);
   }
   .card .secondary {
-    font-size: 14px;
+    font-size: var(--type-control);
   }
   .config .button {
     position: relative;
@@ -2486,22 +2514,22 @@ summary {
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   .mobile-brand {
-    font-size: 20px;
+    font-size: var(--type-heading);
   }
   .hero {
     padding: 24px 20px;
   }
   .hero h2 {
-    font-size: 41px;
+    font-size: var(--type-heading);
   }
   .plan-card {
     padding: 17px 14px;
   }
   .plan-card h3 {
-    font-size: 23px;
+    font-size: var(--type-heading);
   }
   .plan-card .muted {
-    font-size: 13px;
+    font-size: var(--type-note);
   }
   .achievement-grid {
     grid-template-columns: 1fr;
@@ -2531,7 +2559,7 @@ summary {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--type-note);
   color: #534a3b;
   margin: 12px 0 24px;
 }
@@ -2551,7 +2579,7 @@ summary {
   padding: 12px 0;
   background: transparent;
   min-width: 0;
-  font-size: 16px;
+  font-size: var(--type-control);
 }
 .rules-search button {
   min-width: 44px;
@@ -2574,7 +2602,7 @@ summary {
   color: #efbb32;
 }
 .rules-help-hero h2 {
-  font-size: clamp(25px, 4vw, 34px);
+  font-size: var(--type-heading);
   margin: 12px 38px 12px 0;
 }
 .rules-help-hero p {
@@ -2613,11 +2641,11 @@ summary {
   font-weight: 700;
 }
 .rules-category h2 {
-  font-size: 19px;
+  font-size: var(--type-heading);
   margin: 0 0 8px;
 }
 .rules-category p {
-  font-size: 13px;
+  font-size: var(--type-note);
   color: #534a3b;
   margin: 0 0 16px;
 }
@@ -2672,12 +2700,12 @@ summary {
   flex-shrink: 0;
 }
 .rule-list-card h2 {
-  font-size: 19px;
+  font-size: var(--type-heading);
   margin: 0 0 10px;
 }
 .rule-list-card p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--type-note);
   line-height: 1.6;
   color: #534a3b;
 }
@@ -2693,7 +2721,7 @@ summary {
 .rule-badges span {
   background: #ede3cf;
   color: #4d4233;
-  font-size: 11px;
+  font-size: var(--type-note);
   font-weight: 700;
   border-radius: 8px;
   padding: 6px 9px;
@@ -2710,7 +2738,7 @@ summary {
   margin: 20px 0;
 }
 .rule-answer h2 {
-  font-size: clamp(23px, 4vw, 32px);
+  font-size: var(--type-heading);
   line-height: 1.3;
   margin-bottom: 0;
 }
@@ -2718,14 +2746,14 @@ summary {
   background: #ede3cf;
 }
 .rule-action p:last-child {
-  font-size: 18px;
+  font-size: var(--type-guide);
   line-height: 1.6;
   margin-bottom: 0;
 }
 .rule-source {
   border-top: 1px solid #d5d0c4;
   padding: 16px 0;
-  font-size: 12px;
+  font-size: var(--type-note);
   line-height: 1.6;
   color: #534a3b;
   overflow-wrap: anywhere;
@@ -2749,7 +2777,7 @@ summary {
   color: #5d4a30;
 }
 .rule-title {
-  font-size: 26px;
+  font-size: var(--type-title);
   margin-bottom: 16px;
   overflow-wrap: anywhere;
 }
@@ -2761,7 +2789,7 @@ summary {
 }
 .rules-section-title {
   margin-top: 36px;
-  font-size: 25px;
+  font-size: var(--type-title);
 }
 .boundary-grid {
   display: grid;
@@ -2789,7 +2817,7 @@ summary {
 .figure-grid figcaption,
 .shoot-track figcaption {
   padding: 12px;
-  font-size: 13px;
+  font-size: var(--type-note);
 }
 .boundary-grid small,
 .figure-grid small {
@@ -2818,7 +2846,7 @@ summary {
   margin-top: 12px;
 }
 .jack-decision h2 {
-  font-size: 20px;
+  font-size: var(--type-heading);
   margin-bottom: 12px;
 }
 .jack-choices {
@@ -2831,7 +2859,7 @@ summary {
   background: white;
   border-radius: 12px;
   padding: 14px 8px;
-  font-size: 14px;
+  font-size: var(--type-control);
   min-height: 52px;
 }
 .jack-choices button[aria-pressed="true"] {
@@ -2849,7 +2877,7 @@ summary {
 .remaining-boules select {
   min-width: 70px;
   min-height: 48px;
-  font-size: 18px;
+  font-size: var(--type-guide);
   padding: 8px;
 }
 .jack-result {
@@ -2862,11 +2890,11 @@ summary {
   align-items: center;
 }
 .jack-result strong {
-  font-size: 42px;
+  font-size: var(--type-result);
   white-space: nowrap;
 }
 .jack-result small {
-  font-size: 16px;
+  font-size: var(--type-control);
 }
 .jack-result p {
   margin: 0;
@@ -2893,7 +2921,7 @@ summary {
     min-height: 190px;
   }
   .rules-category h2 {
-    font-size: 17px;
+    font-size: var(--type-heading);
   }
   .boundary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2989,7 +3017,7 @@ summary {
   color: #efbb32;
 }
 .adventure-hero h2 {
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: var(--type-heading);
   line-height: 1.2;
   max-width: 620px;
 }
@@ -3029,7 +3057,7 @@ summary {
   margin: 20px 0;
 }
 .adventure-explainer h2 {
-  font-size: 20px;
+  font-size: var(--type-heading);
 }
 .mission-current {
   margin: 24px 0;
@@ -3037,8 +3065,11 @@ summary {
   border-radius: 24px;
   background: #efbb32;
 }
+.mission-current > .primary {
+  margin-top: 12px;
+}
 .mission-current h2 {
-  font-size: 30px;
+  font-size: var(--type-heading);
   margin: 8px 0;
 }
 .mission-upcoming {
@@ -3061,7 +3092,7 @@ summary {
 .mission-all > summary {
   cursor: pointer;
   font-weight: 750;
-  font-size: 18px;
+  font-size: var(--type-guide);
 }
 .data-status {
   display: flex;
@@ -3114,11 +3145,11 @@ summary {
   color: #534a3b;
 }
 .adventure-module h3 {
-  font-size: 22px;
+  font-size: var(--type-heading);
   margin: 20px 0 8px;
 }
 .adventure-module p {
-  font-size: 14px;
+  font-size: var(--type-note);
   line-height: 1.6;
   color: #534a3b;
 }
@@ -3187,7 +3218,7 @@ summary {
   flex-shrink: 0;
 }
 .mission-passport b {
-  font-size: 22px;
+  font-size: var(--type-heading);
 }
 .mission-passport p {
   line-height: 1.6;
@@ -3246,12 +3277,12 @@ summary {
 }
 .mission-path small {
   color: #534a3b;
-  font-size: 11px;
+  font-size: var(--type-note);
   font-weight: 700;
   letter-spacing: 1px;
 }
 .mission-path h2 {
-  font-size: 23px;
+  font-size: var(--type-heading);
   margin: 10px 0;
 }
 .mission-path p {
@@ -3273,7 +3304,7 @@ summary {
 .recommendation-card h2,
 .precision-result h2,
 .duel-result h2 {
-  font-size: 30px;
+  font-size: var(--type-heading);
   line-height: 1.25;
 }
 .recommendation-card p,
@@ -3337,14 +3368,14 @@ summary {
   background: #ffe3d5;
 }
 .error-map strong {
-  font-size: 32px;
+  font-size: var(--type-result);
 }
 .error-map b {
-  font-size: 13px;
+  font-size: var(--type-note);
 }
 .error-map small {
   color: #534a3b;
-  font-size: 12px;
+  font-size: var(--type-note);
   margin-top: 4px;
 }
 .direction-picker {
@@ -3374,10 +3405,10 @@ summary {
   border-radius: 12px;
   min-height: 70px;
   padding: 10px 4px;
-  font-size: 12px;
+  font-size: var(--type-control);
 }
 .direction-picker button > span {
-  font-size: 23px;
+  font-size: var(--type-heading);
 }
 .direction-picker button[aria-pressed="true"] {
   background: #1d1c18;
@@ -3468,7 +3499,7 @@ summary {
   flex-shrink: 0;
 }
 .precision-shot strong {
-  font-size: 40px;
+  font-size: var(--type-result);
 }
 .precision-shot small {
   color: #534a3b;
@@ -3488,10 +3519,10 @@ summary {
 }
 .precision-scores button strong {
   display: block;
-  font-size: 40px;
+  font-size: var(--type-result);
 }
 .precision-scores button span {
-  font-size: 14px;
+  font-size: var(--type-control);
 }
 .precision-breakdown {
   display: grid;
@@ -3503,7 +3534,7 @@ summary {
   padding: 14px;
   background: white;
   border-radius: 12px;
-  font-size: 12px;
+  font-size: var(--type-note);
 }
 .precision-breakdown b,
 .precision-breakdown span {
@@ -3537,13 +3568,13 @@ summary {
   border-color: #1d1c18;
 }
 .duel-scoreboard small {
-  font-size: 16px;
+  font-size: var(--type-control);
   font-weight: 700;
   overflow-wrap: anywhere;
   text-align: center;
 }
 .duel-scoreboard strong {
-  font-size: 46px;
+  font-size: var(--type-total);
 }
 .adventure-page progress {
   width: 100%;
@@ -3573,7 +3604,7 @@ summary {
     height: 160px;
   }
   .precision-shot strong {
-    font-size: 30px;
+    font-size: var(--type-result);
   }
   .precision-breakdown {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3582,7 +3613,7 @@ summary {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .direction-picker button {
-    font-size: 12px;
+    font-size: var(--type-control);
     min-height: 65px;
   }
 }
@@ -3619,10 +3650,10 @@ summary {
     grid-template-rows: repeat(3, 115px);
   }
   .error-map strong {
-    font-size: 28px;
+    font-size: var(--type-title);
   }
   .error-map b {
-    font-size: 11px;
+    font-size: var(--type-note);
   }
   .precision-shot {
     flex-direction: column;
@@ -3637,7 +3668,7 @@ summary {
     gap: 8px;
   }
   .precision-scores button strong {
-    font-size: 30px;
+    font-size: var(--type-result);
   }
   .recommendation-card,
   .tactic-feedback,
@@ -3661,7 +3692,7 @@ summary {
   color: white;
   padding: 15px 20px;
   min-height: 54px;
-  font-size: 15px;
+  font-size: var(--type-control);
   font-weight: 750;
   line-height: 1.5;
   text-align: center;
@@ -3704,7 +3735,7 @@ summary {
   gap: 18px;
 }
 .coach-main h2 {
-  font-size: clamp(30px, 5vw, 44px);
+  font-size: var(--type-heading);
 }
 .coach-main .eyebrow {
   color: #efbb32;
@@ -3841,7 +3872,7 @@ summary {
 .coach-guided {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 16px;
 }
 @media (max-width: 600px) {
   .coach-main {
@@ -3893,10 +3924,10 @@ summary {
   gap: 14px;
 }
 .development-skill-title strong {
-  font-size: 20px;
+  font-size: var(--type-heading);
 }
 .development-skill-title small {
-  font-size: 14px;
+  font-size: var(--type-note);
   color: var(--muted);
 }
 .development-skills progress,
@@ -3908,7 +3939,7 @@ summary {
 }
 .development-skills p {
   margin-bottom: 12px;
-  font-size: 14px;
+  font-size: var(--type-note);
 }
 .development-menu {
   display: grid;
@@ -3926,10 +3957,10 @@ summary {
   flex: 1;
 }
 .week-card h2 {
-  font-size: 16px;
+  font-size: var(--type-heading);
 }
 .week-card h2 strong {
-  font-size: 36px;
+  font-size: var(--type-result);
   margin-right: 6px;
 }
 .week-card fieldset,
@@ -3975,7 +4006,7 @@ summary {
   padding: 6px 16px;
 }
 .mastery-card p {
-  font-size: 14px;
+  font-size: var(--type-note);
 }
 .development-milestones {
   display: flex;
@@ -3987,16 +4018,20 @@ summary {
   padding: 8px 12px;
   border-radius: 12px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--type-note);
 }
 .development-milestones .earned {
   background: var(--gold);
   color: var(--charcoal);
   font-weight: 700;
 }
+.coach-guided h1 {
+  font-size: var(--type-title);
+}
 .development-practice-step {
-  font-size: 24px;
-  font-weight: 600;
+  font-size: var(--type-guide);
+  font-weight: 500;
+  line-height: 1.55;
 }
 .card.development-xp {
   padding: 16px 20px 8px;
@@ -4021,7 +4056,7 @@ summary {
   gap: 16px;
 }
 .product-summary .summary-hero strong {
-  font-size: clamp(2.25rem, 7vw, 4rem);
+  font-size: var(--type-total);
 }
 .product-summary-grid {
   display: grid;
@@ -4061,7 +4096,7 @@ summary {
 .product-counters {
   max-width: 100%;
   overflow: auto;
-  font-size: 12px;
+  font-size: var(--type-note);
 }
 .product-today .coach-main {
   margin-top: 8px;
@@ -4196,7 +4231,7 @@ summary {
   gap: 16px;
 }
 .training-picker h2 {
-  font-size: clamp(26px, 4vw, 36px);
+  font-size: var(--type-heading);
 }
 .training-choice-grid {
   display: grid;
@@ -4227,13 +4262,13 @@ summary {
   display: block;
 }
 .training-choice b {
-  font-size: 16px;
+  font-size: var(--type-control);
   line-height: 1.35;
 }
 .training-choice small {
   margin-top: 6px;
   color: #625c50;
-  font-size: 13px;
+  font-size: var(--type-note);
   line-height: 1.45;
 }
 .training-choice[aria-pressed="true"] {
@@ -4256,7 +4291,7 @@ summary {
   padding-top: 20px;
 }
 .training-setup h3 {
-  font-size: 22px;
+  font-size: var(--type-heading);
 }
 .training-fields {
   display: grid;
@@ -4325,7 +4360,7 @@ summary {
 .form-chart li {
   flex: 1;
   text-align: center;
-  font-size: 14px;
+  font-size: var(--type-note);
   font-weight: 700;
 }
 .form-chart li > div {
@@ -4352,14 +4387,14 @@ summary {
   place-items: center;
   min-height: 44px;
   padding: 0 8px;
-  font-size: 14px;
+  font-size: var(--type-note);
   font-weight: 700;
   border-radius: 12px;
   border: 1px solid var(--border);
   text-decoration: none;
 }
 .current-form-rate {
-  font-size: 42px;
+  font-size: var(--type-result);
   line-height: 1.15;
 }
 .current-form-area p {
@@ -4376,7 +4411,7 @@ summary {
 }
 .history-month h2 {
   text-transform: capitalize;
-  font-size: 20px;
+  font-size: var(--type-heading);
 }
 .history-more {
   margin-top: 20px;
@@ -4401,20 +4436,20 @@ summary {
     gap: 12px;
   }
   .training-picker h2 {
-    font-size: 22px;
+    font-size: var(--type-heading);
   }
   .training-picker .training-setup {
     gap: 10px;
     padding-top: 12px;
   }
   .training-picker .training-setup h3 {
-    font-size: 18px;
+    font-size: var(--type-heading);
   }
   .training-picker .training-fields {
     gap: 10px;
   }
   .training-picker .training-fields label {
-    font-size: 14px;
+    font-size: var(--type-note);
     gap: 4px;
   }
   .training-picker .training-fields select {
@@ -4425,7 +4460,7 @@ summary {
     padding: 10px;
   }
   .training-extra-links .training-choice b {
-    font-size: 14px;
+    font-size: var(--type-note);
   }
   .training-choice-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4437,7 +4472,7 @@ summary {
   .training-choice small {
     display: block;
     margin-top: 3px;
-    font-size: 12px;
+    font-size: var(--type-note);
     line-height: 1.3;
   }
 }
@@ -4518,7 +4553,7 @@ summary {
 }
 .match-side h2 {
   overflow-wrap: anywhere;
-  font-size: 26px;
+  font-size: var(--type-heading);
   margin: 0;
   display: flex;
   align-items: center;
@@ -4533,7 +4568,7 @@ summary {
   background: var(--border);
 }
 .match-score {
-  font-size: clamp(64px, 12vw, 100px);
+  font-size: var(--type-score);
   font-weight: 800;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -4548,11 +4583,11 @@ summary {
   justify-self: center;
   align-self: center;
   font-weight: 700;
-  font-size: 32px;
+  font-size: var(--type-result);
   color: var(--muted);
 }
 .match-entry-heading {
-  font-size: 20px;
+  font-size: var(--type-heading);
   margin-bottom: 8px;
 }
 .match-actions {
@@ -4590,14 +4625,14 @@ summary {
   border: 1px solid #af7c16;
   border-radius: 50%;
   color: #694600;
-  font-size: 21px;
+  font-size: var(--type-heading);
   font-weight: 800;
 }
 .match-balls button:active {
   background: var(--gold);
 }
 .match-hint {
-  font-size: 13px;
+  font-size: var(--type-note);
   margin-bottom: 24px;
   text-align: center;
 }
@@ -4621,7 +4656,7 @@ summary {
     gap: 12px 20px;
   }
   .match-side h2 {
-    font-size: 22px;
+    font-size: var(--type-heading);
   }
 }
 @media (max-width: 359px) {
@@ -4648,7 +4683,7 @@ summary {
   display: grid;
   align-content: center;
   margin: 8px 0;
-  font-size: 15px;
+  font-size: var(--type-control);
   line-height: 1.4;
 }
 .throw-controls .undo {
@@ -4669,11 +4704,11 @@ summary {
     margin-top: 6px;
   }
   .active-training .distance strong {
-    font-size: 40px;
+    font-size: var(--type-result);
     letter-spacing: -1px;
   }
   .active-training .distance small {
-    font-size: 22px;
+    font-size: var(--type-heading);
   }
   .active-training .cue {
     display: grid;
@@ -4681,12 +4716,12 @@ summary {
     min-height: 72px;
     margin: 12px 0;
     padding: 12px;
-    font-size: 16px;
+    font-size: var(--type-guide);
     line-height: 1.4;
   }
   .throw-controls .result-title {
     margin: 8px 0 12px;
-    font-size: 20px;
+    font-size: var(--type-heading);
   }
   .throw-controls .result-grid,
   .field-duel .result-grid {
@@ -4700,7 +4735,7 @@ summary {
     border-color: #817765;
   }
   .throw-controls .result-button b {
-    font-size: 28px;
+    font-size: var(--type-title);
   }
   .active-training .throw-target {
     margin: 6px 0;
@@ -4719,13 +4754,13 @@ summary {
   .active-training .direction-picker button {
     min-height: 56px;
     padding: 6px 2px;
-    font-size: 12px;
+    font-size: var(--type-control);
   }
   .field-precision .page-heading {
     margin-bottom: 16px;
   }
   .field-precision .page-heading h1 {
-    font-size: 26px;
+    font-size: var(--type-title);
   }
   .field-duel .duel-scoreboard {
     margin: 12px 0;
@@ -4734,7 +4769,7 @@ summary {
     padding: 10px;
   }
   .field-duel .duel-scoreboard strong {
-    font-size: 30px;
+    font-size: var(--type-result);
   }
   .field-precision .precision-shot {
     flex-direction: row;
@@ -4808,7 +4843,7 @@ summary {
     height: 20px;
   }
   .product-today .training-choice b {
-    font-size: 15px;
+    font-size: var(--type-control);
   }
 }
 @media (max-width: 700px) {
@@ -4839,7 +4874,7 @@ summary {
   min-height: 44px;
   padding: 4px;
   flex-shrink: 0;
-  font-size: 13px;
+  font-size: var(--type-note);
   font-weight: 650;
   color: var(--ink);
   text-decoration: underline;
@@ -4858,18 +4893,18 @@ summary {
 }
 .product-summary .compact-result p {
   margin: 4px 0;
-  font-size: 14px;
+  font-size: var(--type-note);
   line-height: 1.4;
 }
 .product-summary .compact-result .eyebrow {
-  font-size: 10px;
+  font-size: var(--type-note);
   margin: 0 0 6px;
 }
 .product-summary .compact-result .result-main {
-  font-size: 20px;
+  font-size: var(--type-heading);
 }
 .compact-result .result-main b {
-  font-size: 26px;
+  font-size: var(--type-title);
   letter-spacing: -0.5px;
 }
 .compact-result .result-main span {
@@ -4882,7 +4917,7 @@ summary {
   margin: 0;
 }
 .install-help h2 {
-  font-size: 18px;
+  font-size: var(--type-heading);
   margin-bottom: 4px;
 }
 .install-help > .rules-notes {
@@ -4895,11 +4930,11 @@ summary {
 .install-help > .rules-notes > summary {
   min-height: 44px;
   align-content: center;
-  font-size: 14px;
+  font-size: var(--type-note);
 }
 @media (max-width: 700px) {
   .training-picker-heading h2 {
-    font-size: 20px;
+    font-size: var(--type-heading);
   }
   .product-summary .compact-result {
     padding: 10px 12px;
@@ -4921,4 +4956,75 @@ summary {
 /* Updating throw feedback must not anchor the viewport to content below it. */
 .active-training {
   overflow-anchor: none;
+}
+
+.settings-data .card > h2 + p {
+  margin-top: 8px;
+}
+.settings-data .config > h2 + p {
+  margin-top: 0;
+}
+.settings-data .config {
+  gap: 8px;
+}
+.coaching-action > .button {
+  margin-top: 20px;
+}
+details.recommendation-why {
+  margin: 12px 0;
+  padding: 0 12px;
+  font-size: var(--type-control);
+}
+details.recommendation-why summary {
+  align-content: center;
+  min-height: 48px;
+}
+details.recommendation-why p {
+  padding-bottom: 12px;
+}
+
+.throw-controls .save-status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.tactic-question {
+  margin-top: 12px;
+}
+
+.precision-score-title {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 480px) {
+  .filters.generator-times {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 0;
+  }
+
+  .generator-times button {
+    padding-inline: 4px;
+  }
+
+  .mental-filters {
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .mental-filters label {
+    margin: 0;
+  }
+
+  .mental-filters + .mental-competency {
+    margin-top: 16px;
+  }
+
+  .field-precision .precision-progress {
+    margin: 4px 0;
+  }
+
+  .field-precision .precision-shot {
+    margin-top: 8px;
+  }
 }

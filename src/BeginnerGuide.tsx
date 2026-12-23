@@ -93,10 +93,10 @@ export function BeginnerGuide({ expanded = false }: { expanded?: boolean }) {
           />
           <circle cx="328" cy="90" r="13" fill="#6d6355" />
           <circle cx="350" cy="77" r="7" fill="#c55732" />
-          <text x="45" y="140" fill="#564d42" fontSize="15">
+          <text x="45" y="140" fill="#564d42" fontSize="var(--type-control)">
             Koło
           </text>
-          <text x="300" y="140" fill="#564d42" fontSize="15">
+          <text x="300" y="140" fill="#564d42" fontSize="var(--type-control)">
             Kula + świnka
           </text>
         </svg>
@@ -112,9 +112,7 @@ export function BeginnerGuide({ expanded = false }: { expanded?: boolean }) {
             <b>02 · Spróbuj 6 razy</b>
             <p>
               Ustaw świnkę 6 m od koła, w którym stoisz. Przygotuj kule i
-              miarkę. Rzuć 6 razy; po każdym rzucie zmierz odległość swojej kuli
-              od świnki i zaznacz wynik w aplikacji. Możesz ponownie używać tych
-              samych kul.
+              miarkę. Rzuć 6 razy.
             </p>
           </div>
           <div>

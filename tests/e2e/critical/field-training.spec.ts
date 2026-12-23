@@ -150,7 +150,7 @@ test.describe("field training P1", { tag: "@showcase" }, () => {
   }) => {
     await beginTraining(page, "shoot-basic");
     const result = page.getByRole("button", {
-      name: "Pudło +0 pkt",
+      name: "Chybienie +0 pkt",
       exact: true,
     });
     await result.dblclick();

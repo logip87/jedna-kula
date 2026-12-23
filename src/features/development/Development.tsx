@@ -1,3 +1,4 @@
+import { revealConfirmation } from "../../revealConfirmation";
 import { AccuracyGoalDetails } from "./AccuracyGoalDetails";
 import { MentalFilters } from "../mental/Filters";
 import { mentalCueText } from "../mental/cue";
@@ -923,7 +924,7 @@ export function PracticeActive() {
         </button>
       </div>
       {confirm && (
-        <div className="notice">
+        <div className="notice" ref={revealConfirmation} tabIndex={-1} role="alert">
           <p>
             Przerwany moduł nie zostanie zaliczony. Możesz wrócić do tego modułu
             później.

@@ -182,12 +182,14 @@ export function PrecisionTraining() {
             />
             Ćwicz z limitem 15 minut
           </label>
-          <p className="muted small">
-            Bez zegara uczysz się figur. Z zegarem: „Gotowy do strzału”
+          <details>
+            <summary>Jak działa limit czasu?</summary>
+            <p className="muted small">Bez zegara uczysz się figur. Z zegarem: „Gotowy do strzału”
             uruchamia pomiar przygotowania, „Rzut oddany” go zatrzymuje.
             Zbieranie kul i wpisywanie wyniku nie zużywa tego czasu. To ręczny
             pomiar treningowy.
           </p>
+          </details>
           <button className="primary" disabled={busy} onClick={start}>
             Rozpocznij serię 20 strzałów
           </button>
@@ -227,6 +229,7 @@ export function PrecisionTraining() {
         subtitle={`${shot.distance} m do brzegu koła celu · ${precisionTotal(round)} pkt`}
       />
       <progress
+        className="precision-progress"
         max={20}
         value={round.scores.length}
         aria-label="Postęp serii strzałów"
@@ -298,7 +301,7 @@ export function PrecisionTraining() {
         </button>
       ) : (
         <>
-          <h2>Wynik strzału</h2>
+          <h2 className="precision-score-title">Wynik strzału</h2>
           <p>
             Pierwsze lądowanie musi być całkowicie wewnątrz koła. Za nieważny
             strzał wpisz 0.

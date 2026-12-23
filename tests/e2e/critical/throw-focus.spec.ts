@@ -58,7 +58,7 @@ test.describe("one focus during ordinary throws", { tag: "@showcase" }, () => {
     );
     await expect(page.getByText(/^Wskazówka techniczna:/)).toBeHidden();
     await page
-      .getByRole("button", { name: "Pudło +0 pkt", exact: true })
+      .getByRole("button", { name: "Chybienie +0 pkt", exact: true })
       .click();
     await expect(page.getByText("Rzut 2 / 6", { exact: true })).toBeVisible();
     await page.goto("/");

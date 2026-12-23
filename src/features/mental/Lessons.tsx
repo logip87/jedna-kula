@@ -43,16 +43,6 @@ export function LessonList() {
   return (
     <>
       <h1 className="sr-only">Trening mentalny</h1>
-      <section className="card">
-        <h2>Plan → Oddech → Wykonanie → Reset</h2>
-        <p>{routineDescription}</p>
-        <p className="muted">
-          Każdy poziom jest dostępny niezależnie od wieku i profilu.
-        </p>
-        <Link className="secondary" to="/coach/practice/mental">
-          Ćwiczenia mentalne w praktyce
-        </Link>
-      </section>
       <div className="lesson-progress">
         <BookOpen />
         <b>
@@ -64,15 +54,23 @@ export function LessonList() {
           max={mentalLessons.length}
         />
       </div>
-      <section className="card config">
-        <p className="eyebrow">
-          {pending ? "TWOJE ZADANIE NA BOISKO" : "NASTĘPNY TEMAT"}
-        </p>
+      <section className="card config lesson-next">
+        {pending && <p className="eyebrow">TWOJE ZADANIE NA BOISKO</p>}
         <h2>{next.title}</h2>
         {recommendation && !pending && <p>{recommendation.reason}</p>}
         <p>{next.exercise}</p>
         <Link className="button" to={`/lessons/${next.id}`}>
           Otwórz temat
+        </Link>
+      </section>
+      <section className="card">
+        <h2>Plan → Oddech → Wykonanie → Reset</h2>
+        <p>{routineDescription}</p>
+        <p className="muted">
+          Każdy poziom jest dostępny niezależnie od wieku i profilu.
+        </p>
+        <Link className="secondary" to="/coach/practice/mental">
+          Ćwiczenia mentalne w praktyce
         </Link>
       </section>
       <section className="card">

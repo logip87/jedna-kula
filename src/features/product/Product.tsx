@@ -1,5 +1,5 @@
 import { SessionScoringMeaning } from "../coaching/ScoringMeaning";
-import { maxPoints, summarize } from "../../domain";
+import { attemptMaxPoints, summarize } from "../../domain";
 import { usesSimpleTrainingPresentation } from "./presentation";
 import { TestSummary } from "../coaching/TestSummary";
 import { useEffect, useState, type ReactNode } from "react";
@@ -72,7 +72,7 @@ function PracticeSummary({
   const simplePresentation = usesSimpleTrainingPresentation(session);
   const points = summarize(session);
   const maximum = session.results.reduce(
-    (total, a) => total + maxPoints(a.mode),
+    (total, a) => total + attemptMaxPoints(a),
     0,
   );
   const firstResult = !state.sessions.some(

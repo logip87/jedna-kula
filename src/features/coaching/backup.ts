@@ -5,7 +5,7 @@ import { bossChapters, matchScore } from "../situations/model";
 import type { MatchTraining } from "../situations/types";
 import { masteryDrills } from "../development/model";
 import { practiceModules, practiceSteps } from "../development/practices";
-import { choices, type State, type Session } from "../../domain";
+import { scoringChoices, type State, type Session } from "../../domain";
 import { drills, lessons } from "../../data";
 
 export const backupVersion = 6;
@@ -104,6 +104,7 @@ const attempt = object({
   points: number(0, 5, true),
   hit: bool,
   carreau: bool,
+  shootScoring: optional(choice(["three-point"])),
   outside: bool,
   landingHit: optional(bool),
   decision: optional(text),
@@ -204,6 +205,7 @@ const precision = object({
   timed: bool,
 });
 const duel = object({
+  shootScoring: optional(choice(["three-point"])),
   id: text,
   startedAt: date,
   completedAt: optional(date),
@@ -393,7 +395,7 @@ function validateSession(s: Session) {
   for (const a of s.results) {
     if (a.decisionReview && !a.decision) fail("ocena decyzji bez zagrania");
     if (
-      !choices[a.mode].some(
+      !scoringChoices(a.mode, a.shootScoring).some(
         (c) =>
           c.points === a.points &&
           c.hit === a.hit &&

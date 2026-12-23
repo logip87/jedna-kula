@@ -2,7 +2,7 @@ import { ProgressionInfo } from "../product/ProgressionInfo";
 import { useEffect, useState } from "react";
 import { Users, Trophy, RotateCcw } from "lucide-react";
 import { useApp } from "../../app-context";
-import { choices } from "../../domain";
+import { maxPoints, scoringChoices } from "../../domain";
 import { addDuelScore, type Duel } from "./model";
 import { AdventureBack, AdventureHeading } from "./ui";
 import { useThrowInput } from "../../useThrowInput";
@@ -28,7 +28,7 @@ export function DuelTraining() {
   }, [draft?.id]);
   const history = state.adventure?.duelHistory ?? [];
   const last = history.at(-1);
-  const max = rounds * 2 * (mode === "point" ? 3 : 5);
+  const max = rounds * 2 * maxPoints(mode);
   const start = async () => {
     if (draft) return;
     await save({
@@ -41,6 +41,7 @@ export function DuelTraining() {
           names: [first.trim(), second.trim()],
           kind,
           mode,
+          ...(mode === "shoot" ? { shootScoring: "three-point" as const } : {}),
           distance,
           rounds,
           target: Math.min(max, Math.max(1, target)),
@@ -182,9 +183,7 @@ export function DuelTraining() {
             </label>
           )}
           <p>
-            Każda osoba gra jedną kulę w rundzie. Zbierzcie i ustawcie cel po
-            każdym rzucie, aby warunki były porównywalne. To wyzwanie
-            treningowe, nie mecz do 13.
+            Rzucajcie na zmianę po jednej kuli. Po każdym rzucie odtwórzcie ustawienie celu.
           </p>
           <button
             className="primary"
@@ -274,7 +273,7 @@ export function DuelTraining() {
         aria-label="Postęp treningu w parze"
       />
       <div className="result-grid">
-        {choices[draft.mode].map((c) => (
+        {scoringChoices(draft.mode, draft.shootScoring).map((c) => (
           <button
             className="result-button"
             key={c.label}
